@@ -60,7 +60,7 @@ http.createServer((req, res) => {
       const coda = ultimo.coda + inVolo + (ultimo.fase === 'riposo' ? 0 : 1);
       inviati++;
       messaggi.push({ testo, nome, email, quando: new Date().toISOString() });
-      motore.stdin.write('LANCIA\n');
+      motore.stdin.write('LANCIA ' + testo.replace(/[\r\n]+/g, ' ') + '\n');
       console.log(`messaggio ${messaggi.length} da ${nome}: "${testo}"`);
       return json(res, 200, { ok: true, coda });
     });

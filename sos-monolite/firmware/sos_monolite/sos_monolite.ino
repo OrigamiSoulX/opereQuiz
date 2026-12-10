@@ -93,7 +93,7 @@ static void nuovoMessaggio() {
   f.close();
 
   // 2. lancio di luce: subito, oppure in coda se un lancio è già in corso
-  bool subito = monolite.lancia(millis());
+  bool subito = monolite.lancia(millis(), (const uint8_t*)testo.c_str(), testo.length());   // la firma di luce nasce dal testo
   int davanti = subito ? 0 : monolite.inCoda();
   rispondi(200, String("{\"ok\":true,\"coda\":") + davanti + "}");
 }
@@ -170,7 +170,7 @@ void loop() {
     FastLED.show();
     ledcWrite(PIN_UV, monolite.uv);
     if (monolite.suonoCarica) { monolite.suonoCarica = false; if (audioPronto) lettore.play(1); }   // 0001.mp3 rombo
-    if (monolite.suonoMorse)  { monolite.suonoMorse = false;  if (audioPronto) lettore.play(2); }   // 0002.mp3 Morse
+    if (monolite.suonoFirma)  { monolite.suonoFirma = false;  if (audioPronto) lettore.play(2); }   // 0002.mp3 firma
   }
 
   if (ora - ultimoInoltro > 30000) { ultimoInoltro = ora; inoltra(); }
