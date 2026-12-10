@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Banco di prova S.O.S.</title>
+<style>
+html,body{margin:0;height:100%;background:#020203;font-family:system-ui,sans-serif;color:#9C9CAB}
+.banco{display:flex;gap:32px;align-items:center;justify-content:center;height:100%;padding:24px;box-sizing:border-box}
+.telefono{width:390px;height:844px;border:10px solid #1b1b22;border-radius:44px;overflow:hidden;flex:none;transform:scale(.92)}
+.telefono iframe,.monolite iframe{width:100%;height:100%;border:0;display:block}
+.monolite{width:640px;height:800px;flex:none}
+.didascalia{text-align:center;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="banco">
+  <div><div class="telefono"><iframe id="tel" src="/" title="Telecomando sul telefono"></iframe></div><div class="didascalia">telefono del visitatore</div></div>
+  <div><div class="monolite"><iframe src="/monolite" title="Monolite virtuale"></iframe></div><div class="didascalia">monolite (motore luci reale, LED simulati)</div></div>
+</div>
+</body>
+</html>

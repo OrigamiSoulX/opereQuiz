@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Monolite virtuale</title>
+<style>
+html,body{margin:0;height:100%;background:#050508;color:#9C9CAB;font-family:ui-monospace,Menlo,monospace;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+#info{position:absolute;left:16px;top:14px;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="info">monolite virtuale · in attesa del motore…</div>
+<script>
+// Disegna il monolite di fronte: 2 delle 4 strisce viste attraverso il plexiglass fumé,
+// l'anello sotto la base che illumina il pavimento, l'UV sui bordi.
+var STR = 4, LS = 120, LA = 150, N = STR * LS + LA;
+var c = document.getElementById('c'), g = c.getContext('2d'), info = document.getElementById('info');
+var stelle = []; for (var i = 0; i < 140; i++) stelle.push([Math.random(), Math.random() * 0.8, Math.random()]);
+var dati = null;
+function hex(s, i) { return parseInt(s.substr(i * 6, 2), 16); }
+function colore(s, i) { return [parseInt(s.substr(i * 6, 2), 16), parseInt(s.substr(i * 6 + 2, 2), 16), parseInt(s.substr(i * 6 + 4, 2), 16)]; }
+function disegna() {
+  var W = c.width = c.clientWidth * devicePixelRatio, H = c.height = c.clientHeight * devicePixelRatio;
+  g.fillStyle = '#050508'; g.fillRect(0, 0, W, H);
+  stelle.forEach(function (s) { g.fillStyle = 'rgba(255,255,255,' + (0.3 + s[2] * 0.6) + ')'; g.fillRect(s[0] * W, s[1] * H, 1.2 * devicePixelRatio, 1.2 * devicePixelRatio); });
+  var pav = H * 0.9, scala = (H * 0.72) / 225, mw = 100 * scala, mh = 225 * scala, x0 = (W - mw) / 2, y1 = pav - 8 * scala, y0 = y1 - mh;
+  g.fillStyle = '#0b0b10'; g.fillRect(0, pav, W, H - pav);
+  if (dati) {
+    var led = dati.led, ar = [0, 0, 0];
+    for (var a = 0; a < LA; a++) { var k = colore(led, STR * LS + a); ar[0] += k[0]; ar[1] += k[1]; ar[2] += k[2]; }
+    ar = ar.map(function (v) { return Math.round(v / LA); });
+    // alone ellittico: si disegna in uno spazio schiacciato in verticale
+    var sy = 0.22, cy = pav / sy;
+    var alone = g.createRadialGradient(W / 2, cy, 0, W / 2, cy, mw * 1.1);
+    var forza = Math.min(1, Math.max(ar[0], ar[2]) / 120);
+    alone.addColorStop(0, 'rgba(' + ar.map(function (v) { return Math.min(255, v * 2); }) + ',' + forza + ')'); alone.addColorStop(1, 'rgba(' + ar + ',0)');
+    g.save(); g.scale(1, sy); g.fillStyle = alone; g.fillRect(0, cy - mw * 1.1, W, mw * 2.2); g.restore();
+  }
+  g.fillStyle = '#030305'; g.fillRect(W / 2 - 20 * scala, y1, 40 * scala, pav - y1);
+  g.fillStyle = '#09090d'; g.fillRect(x0, y0, mw, mh);
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.strokeRect(x0, y0, mw, mh);
+  if (dati) {
+    var led = dati.led;
+    g.save(); g.beginPath(); g.rect(x0, y0, mw, mh); g.clip();
+    g.globalCompositeOperation = 'lighter';
+    [[0, 0.3], [1, 0.7]].forEach(function (p) {
+      var x = x0 + mw * p[1];
+      for (var i = 0; i < LS; i++) {
+        var k = colore(led, p[0] * LS + i); if (k[2] < 3) continue;
+        var y = y1 - (i + 0.5) * mh / LS;
+        g.fillStyle = 'rgba(' + k + ',0.45)'; g.shadowColor = 'rgb(' + k + ')'; g.shadowBlur = 26 * devicePixelRatio;
+        g.fillRect(x - 3 * devicePixelRatio, y - mh / LS / 2, 6 * devicePixelRatio, mh / LS + 1);
+      }
+    });
+    if (dati.uv > 0) { g.shadowBlur = 0; g.fillStyle = 'rgba(120,0,255,' + (dati.uv / 255 * 0.5) + ')'; g.fillRect(x0, y0, 3, mh); g.fillRect(x0 + mw - 3, y0, 3, mh); }
+    g.restore();
+    info.textContent = 'monolite virtuale · fase ' + dati.fase + ' · in coda ' + dati.coda + ' · UV ' + Math.round(dati.uv / 2.55) + '% · ' + (dati.mA / 1000).toFixed(1) + ' A';
+  }
+  requestAnimationFrame(disegna);
+}
+new EventSource('/eventi').onmessage = function (e) { dati = JSON.parse(e.data); };
+requestAnimationFrame(disegna);
+</script>
+</body>
+</html>
