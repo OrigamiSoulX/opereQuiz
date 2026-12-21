@@ -1,5 +1,8 @@
 # S.O.S. – il monolite che lancia messaggi nello spazio
 
+> **Versione 1, archiviata (21 dicembre 2026).** Il progetto è diventato *S.O.S. – Don't Panic*, dove il
+> monolite è il telefono: vedi [`../sos-dont-panic/`](../sos-dont-panic/). Questa cartella resta come archivio.
+
 Installazione per i [Messaggi nello Spazio](https://vitolecci.it/messaggi-nello-spazio/) di Vito Lecci:
 un monolite nero (25 × 100 × 225 cm) raccoglie i messaggi dei visitatori dal telefono e li
 "lancia" con un getto di luce viola. Poi partono davvero dalla parabola del Parco Astronomico Sidereus.

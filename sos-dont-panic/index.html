@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S.O.S. – Don't Panic</title>
+<meta name="claude:search" content="Prototipo interattivo dell'opera S.O.S. – Don't Panic. Lo schermo del telefono è un monolite nero: lo tieni premuto, scrivi un grido d'aiuto all'universo di 140 caratteri e il telefono trasmette S.O.S. in Morse con luce, suono e vibrazione. Il grido sale come una luce calda che diventa fredda e resta in cielo come una stella, con un contatore dei chilometri percorsi alla velocità della luce. Pagina nera e minimale, in italiano e inglese.">
+<meta name="description" content="Il telefono è il monolite. Tienilo premuto e lancia il tuo grido d'aiuto all'universo. / The phone is the monolith. Press and hold it, and send your cry for help to the universe.">
+<meta name="theme-color" content="#020203">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:"Space Grotesk";src:url("space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  /* Un solo mondo visivo, sempre scuro: una lastra nera 4:9 che occupa tutto il telefono.
+     La luce nasce calda sotto il dito e diventa fredda quando è lontana. Tutto il resto tace. */
+  color-scheme:dark;
+  --ground:#0c0b0a;   /* la stanza intorno alla lastra, su schermi larghi */
+  --mono:#020203;     /* la lastra */
+  --ink:#efe7da;      /* testo */
+  --dim:#b9b0a2;      /* testo secondario */
+  --warm:#ffd6a0;     /* luce alla partenza */
+  --cold:#d6e6ff;     /* luce in lontananza */
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:var(--display);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent}
+p,h2{margin:0}
+button{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
+button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* La lastra */
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+#slab{position:relative;height:86%;aspect-ratio:4/9;background:var(--mono);border-radius:6px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 30px 80px rgb(0 0 0/.6);--m:0}
+@media (max-width:600px),(max-aspect-ratio:3/5){#slab{height:100%;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+/* Bordo caldo che respira: un respiro ogni 10 secondi */
+#slab::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(255 214 160/.55),inset 0 0 26px rgb(255 214 160/.16);opacity:.35;animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.12}50%{opacity:.6}}
+/* Bordo che segue il Morse durante la trasmissione */
+#slab::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 44px 4px rgb(255 214 160/.5);opacity:var(--m)}
+
+/* Testi e comandi: si vede solo ciò che serve in quel momento */
+#bar{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));transition:opacity .6s}
+#bar strong{font-weight:500;font-size:18px;letter-spacing:.06em}
+#bar span{flex:1;color:var(--dim);font-size:14px}
+.ghost{background:none;border:1px solid rgb(255 255 255/.3);color:var(--ink);padding:0 16px;font-size:14px}
+.go{background:var(--warm);border:0;color:#1a120a;padding:0 22px;font-weight:500}
+.go:disabled{opacity:.4;cursor:default}
+#hint,#tools,#composer,#tx,#readout{position:absolute;z-index:2;left:8%;right:8%;display:none}
+#hint{top:62%;text-align:center;pointer-events:none;gap:6px;animation:fade 5s ease-in-out infinite}
+#hint b{font-weight:400;font-size:16px;letter-spacing:.02em}
+#hint span{font-size:13px;color:var(--dim)}
+@keyframes fade{0%,100%{opacity:.4}50%{opacity:.95}}
+#tools{bottom:calc(46px + env(safe-area-inset-bottom));justify-content:center;gap:8px;flex-wrap:wrap}
+#msg{position:absolute;z-index:2;left:8%;right:8%;bottom:calc(100px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--warm)}
+#note{position:absolute;z-index:2;left:4%;right:4%;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--dim);pointer-events:none;transition:opacity .6s}
+#composer{top:max(13%,72px);gap:12px}
+#composer label{font-size:15px;color:var(--warm)}
+textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(255 255 255/.06);border:1px solid rgb(255 214 160/.45);border-radius:14px;padding:12px;resize:none;user-select:text;-webkit-user-select:text}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center}
+#count{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+#tx{top:40%;text-align:center;gap:10px;justify-items:center}
+#glyphs{display:flex;gap:.5em;font-size:clamp(28px,9vw,44px);font-weight:500;line-height:1}
+#glyphs i{font-style:normal;color:rgb(255 214 160/.28);transition:color .09s}
+#glyphs i.on{color:var(--warm)}
+#glyphs i.gap{width:.35em}
+#tx span{font-size:14px;color:var(--dim)}
+#readout{top:35%;bottom:calc(40px + env(safe-area-inset-bottom));flex-direction:column;gap:12px;justify-content:flex-end}
+.rv{opacity:0;transition:opacity 1.4s}
+.rv.in{opacity:1}
+#km{display:grid;gap:2px}
+#km span{font-size:14px;color:var(--dim)}
+#km b{font-size:clamp(24px,7.4vw,38px);line-height:1.05;font-weight:500;color:var(--cold);font-variant-numeric:tabular-nums}
+#eta,#reply{font-size:14.5px;line-height:1.45;color:var(--ink)}
+#dp{display:grid;gap:2px;padding:6px 0}
+#dp b{font-size:clamp(28px,9.4vw,46px);line-height:1;font-weight:700;letter-spacing:.04em;color:var(--warm)}
+#dp span{font-size:14px;color:var(--dim)}
+#lights{font-size:13px;color:var(--dim)}
+#slab[data-state=idle] #hint{display:grid}
+#slab[data-state=idle] #tools{display:flex}
+#slab[data-state=compose] #composer{display:grid}
+#slab[data-state=transmit] #tx{display:grid}
+#slab[data-state=readout] #readout{display:flex}
+#slab[data-state=transmit] #bar,#slab[data-state=rise] #bar,#slab[data-state=transmit] #note,#slab[data-state=rise] #note{opacity:0;pointer-events:none}
+#slab:not([data-state=idle]) #msg{display:none}
+
+/* Informazioni */
+#about{position:absolute;z-index:3;inset:0;background:rgb(2 2 3/.94);padding:calc(64px + env(safe-area-inset-top)) 9% calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow-y:auto;touch-action:pan-y}
+#about[hidden]{display:none}
+#about h2{font-size:22px;font-weight:500;text-wrap:balance}
+#about p{font-size:15px;line-height:1.5;color:var(--ink);max-width:34em}
+#about button{align-self:flex-start;margin-top:6px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main id="stage">
+<div id="slab" data-state="idle" tabindex="0" role="button">
+  <canvas id="cv" aria-hidden="true"></canvas>
+
+  <header id="bar"><strong>S.O.S.</strong><span>Don't Panic</span><button id="lang" class="ghost" type="button">EN</button></header>
+
+  <p id="hint"><b id="hintMain"></b><span id="hintSub"></span></p>
+  <p id="msg" role="status"></p>
+  <div id="tools">
+    <button id="snd" class="ghost" type="button"></button>
+    <button id="torch" class="ghost" type="button" hidden></button>
+    <button id="info" class="ghost" type="button">?</button>
+  </div>
+
+  <form id="composer">
+    <label for="cry" id="cryLabel"></label>
+    <textarea id="cry" maxlength="140" rows="4" autocomplete="off"></textarea>
+    <div class="row"><span id="count">0/140</span><span class="row"><button type="button" class="ghost" id="cancel"></button><button type="submit" class="go" id="send" disabled></button></span></div>
+  </form>
+
+  <div id="tx" aria-hidden="true">
+    <p id="glyphs"><i>·</i><i>·</i><i>·</i><i class="gap"></i><i>–</i><i>–</i><i>–</i><i class="gap"></i><i>·</i><i>·</i><i>·</i></p>
+    <span id="txLabel"></span>
+  </div>
+
+  <div id="readout">
+    <p id="km" class="rv"><span id="kmLab"></span><b id="kmN"></b></p>
+    <p id="eta" class="rv"></p>
+    <p id="reply" class="rv"></p>
+    <p id="dp" class="rv"><b>DON'T PANIC</b><span id="gloss"></span></p>
+    <div class="row rv"><span id="lights"></span><button type="button" class="ghost" id="again"></button></div>
+  </div>
+
+  <p id="note"></p>
+  <p id="status" class="sr" aria-live="polite"></p>
+
+  <div id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+    <h2 id="aboutTitle">S.O.S. – Don't Panic</h2>
+    <div id="aboutBody" style="display:contents"></div>
+    <button id="closeAbout" class="ghost" type="button"></button>
+  </div>
+</div>
+</main>
+
+<script>
+'use strict';
+{
+/* ---------- Testi: italiano e inglese semplice ---------- */
+const T={
+it:{
+  hint:"Tieni premuto il monolite",sub:"Meglio al buio, con il suono acceso",
+  label:"Il tuo grido d'aiuto all'universo",ph:"Scrivi qui. Massimo 140 caratteri.",
+  cancel:"Annulla",send:"Trasmetti",again:"Un altro grido",
+  kmLab:"Il tuo grido ha percorso",
+  eta:y=>`Viaggia alla velocità della luce: 299.792 km al secondo. Nel ${y} sarà lontano quanto Proxima Centauri, la stella più vicina al Sole.`,
+  reply:y=>`Una risposta da lì non può arrivare prima del ${y}.`,
+  gloss:"Niente panico.",
+  lights:n=>n===1?"1 luce in questo cielo":`${n} luci in questo cielo`,
+  note:"Prototipo · nulla viene ancora trasmesso nello spazio",
+  tx:"Trasmissione in corso",
+  sndOn:"Suono: sì",sndOff:"Suono: no",torchOn:"Torcia: sì",torchOff:"Torcia: no",
+  noTorch:"Qui la torcia non si può usare. Lampeggia lo schermo.",
+  info:"Informazioni",close:"Chiudi",
+  aria:"Monolite. Tieni premuto per svegliarlo. Con la tastiera: Invio.",
+  stWake:"Il monolite è sveglio. Scrivi il tuo grido.",stTx:"Trasmissione di S.O.S. in corso.",stLand:"Il tuo grido è partito.",
+  about:[
+    "Il telefono è il monolite. Tienilo premuto, scrivi il tuo grido d'aiuto all'universo e guardalo partire.",
+    "Questo è un prototipo. Il telefono trasmette S.O.S. con luce, suono e vibrazione. Nessun messaggio viene ancora inviato nello spazio con un'antenna.",
+    "Quello che scrivi resta solo su questo telefono. Non viene inviato a nessuno.",
+    "La luce pulsa piano, meno di tre volte al secondo. Se sul telefono è attivo «Riduci movimento», la luce non lampeggia."
+  ]},
+en:{
+  hint:"Press and hold the monolith",sub:"Best in the dark, with sound on",
+  label:"Your cry for help to the universe",ph:"Write here. Maximum 140 characters.",
+  cancel:"Cancel",send:"Transmit",again:"Another cry",
+  kmLab:"Your cry has travelled",
+  eta:y=>`It travels at the speed of light: 299,792 km per second. In ${y} it will be as far away as Proxima Centauri, the nearest star to the Sun.`,
+  reply:y=>`An answer from there cannot arrive before ${y}.`,
+  gloss:"",
+  lights:n=>n===1?"1 light in this sky":`${n} lights in this sky`,
+  note:"Prototype · nothing is sent into space yet",
+  tx:"Transmitting",
+  sndOn:"Sound: on",sndOff:"Sound: off",torchOn:"Torch: on",torchOff:"Torch: off",
+  noTorch:"The torch cannot be used here. The screen flashes instead.",
+  info:"About",close:"Close",
+  aria:"Monolith. Press and hold to wake it. With a keyboard: Enter.",
+  stWake:"The monolith is awake. Write your cry.",stTx:"Transmitting S.O.S.",stLand:"Your cry has left.",
+  about:[
+    "The phone is the monolith. Press and hold it, write your cry for help to the universe, and watch it leave.",
+    "This is a prototype. The phone sends S.O.S. with light, sound and vibration. No message is sent into space with an antenna yet.",
+    "Your words stay only on this phone. They are not sent to anyone.",
+    "The light pulses slowly, less than three times per second. If “Reduce motion” is on, the light does not flash."
+  ]}
+};
+
+/* ---------- Costanti dell'opera ---------- */
+const C=299792.458;            // km al secondo
+const LY=4.2465;               // anni luce fino a Proxima Centauri
+const YEAR_MS=365.25*864e5;
+const HOLD_MS=1200;            // quanto tenere premuto
+const U=220;                   // unità Morse in ms: al massimo 2,3 lampi al secondo
+const ATT=70,REL=110;          // la luce sale e scende morbida, mai di colpo
+const RISE_MS=3200;
+const KEY='sos-proto-v1';
+
+const $=id=>document.getElementById(id);
+const slab=$('slab'),cv=$('cv'),cx=cv.getContext('2d'),cry=$('cry'),form=$('composer');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let lang=store.get('sos-lang',null)||((navigator.language||'en').toLowerCase().startsWith('it')?'it':'en');
+let stars=store.get(KEY,[]);if(!Array.isArray(stars))stars=[];
+let state='idle',last=null,timers=[];
+const later=(fn,ms)=>{timers.push(setTimeout(fn,ms))};
+const clearTimers=()=>{timers.forEach(clearTimeout);timers=[]};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* S.O.S. in Morse: nove accensioni */
+const ONS=[];
+{let t=0;[[1,1,1],[3,3,3],[1,1,1]].forEach((sym,li)=>{sym.forEach((n,si)=>{ONS.push([t,t+n*U]);t+=n*U+(si<2?U:0)});if(li<2)t+=3*U})}
+const TOTAL=ONS[ONS.length-1][1];
+function morseLevel(e){let m=0;for(const[a,b]of ONS){if(e<a)break;const v=Math.min(1,(e-a)/ATT)*Math.max(0,Math.min(1,1-(e-b)/REL));if(v>m)m=v}return m}
+/* Battiti mentre tieni premuto: sempre più vicini, come un cuore che si sveglia */
+const TICKS=[];
+{let t=0,g=230;while(t<HOLD_MS){TICKS.push(t);t+=g;g=Math.max(90,g*.8)}}
+
+function setState(s){state=s;slab.dataset.state=s}
+function say(t){$('status').textContent=t}
+
+/* ---------- Vibrazione (Android). Su iPhone non esiste: restano onde di luce e suono ---------- */
+const canVibe=typeof navigator.vibrate==='function';
+function buzz(p){if(canVibe)try{navigator.vibrate(p)}catch(e){}}
+
+/* ---------- Suono: lo accende la persona ---------- */
+let ac=null,master=null,hum=null,sound=false,holdOsc=null;
+function audioStart(){
+  try{
+    if(!ac){
+      ac=new (window.AudioContext||window.webkitAudioContext)();
+      master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+      hum=ac.createGain();hum.gain.value=0;hum.connect(master);
+      // Ronzio di fondo: una quinta che batte piano. Note abbastanza alte da sentirsi su un telefono.
+      [[196,1],[196.7,1],[294,.4]].forEach(([f,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(hum);o.start()});
+    }
+    if(ac.state==='suspended')ac.resume();
+    hum.gain.setTargetAtTime(sound?.04:0,ac.currentTime,.8);
+  }catch(e){ac=null}
+}
+function tone(f0,f1,dur,vol,delay=0){
+  if(!ac||!sound)return;
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;
+  o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
+}
+function holdToneStart(){
+  if(!ac||!sound)return;
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.frequency.setValueAtTime(196,t);o.frequency.exponentialRampToValueAtTime(392,t+HOLD_MS/1000);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+HOLD_MS/1000);
+  o.connect(g);g.connect(master);o.start();holdOsc={o,g};
+}
+function holdToneStop(done){
+  if(!holdOsc)return;
+  const{o,g}=holdOsc,t=ac.currentTime;holdOsc=null;
+  g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.setTargetAtTime(0,t,done?.25:.05);o.stop(t+(done?1.4:.4));
+}
+function morseSound(delayMs){
+  if(!ac||!sound)return;
+  const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+delayMs/1000;
+  o.frequency.value=660;g.gain.value=0;
+  for(const[a,b]of ONS){
+    g.gain.setValueAtTime(0,t0+a/1000);g.gain.linearRampToValueAtTime(.09,t0+a/1000+.012);
+    g.gain.setValueAtTime(.09,t0+b/1000);g.gain.linearRampToValueAtTime(0,t0+b/1000+.02);
+  }
+  o.connect(g);g.connect(master);o.start(t0);o.stop(t0+TOTAL/1000+.2);
+}
+
+/* ---------- Torcia vera: solo Android con Chrome, sito HTTPS, permesso della fotocamera ---------- */
+const torchEligible=/Android/i.test(navigator.userAgent)&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&window.isSecureContext;
+let torchOn=false,torchTrack=null;
+async function torchOpen(){
+  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});
+  const t=s.getVideoTracks()[0],caps=t.getCapabilities?t.getCapabilities():{};
+  if(!caps.torch){t.stop();throw new Error('no-torch')}
+  torchTrack=t;
+}
+function torchSet(v){if(torchTrack)torchTrack.applyConstraints({advanced:[{torch:v}]}).catch(()=>{})}
+function torchClose(){if(torchTrack){const t=torchTrack;torchTrack=null;t.applyConstraints({advanced:[{torch:false}]}).catch(()=>{}).then(()=>t.stop())}}
+
+/* ---------- Schermo sempre acceso durante la trasmissione ---------- */
+let lock=null;
+function lockOn(){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{lock=l}).catch(()=>{})}catch(e){}}
+function lockOff(){try{lock&&lock.release()}catch(e){}lock=null}
+
+/* ---------- Testi sullo schermo ---------- */
+function words(){
+  const t=T[lang];
+  $('hintMain').textContent=t.hint;$('hintSub').textContent=t.sub;
+  $('cryLabel').textContent=t.label;cry.placeholder=t.ph;
+  $('cancel').textContent=t.cancel;$('send').textContent=t.send;$('again').textContent=t.again;
+  $('note').textContent=t.note;$('txLabel').textContent=t.tx;$('gloss').textContent=t.gloss;
+  $('snd').textContent=sound?t.sndOn:t.sndOff;$('torch').textContent=torchOn?t.torchOn:t.torchOff;
+  $('info').setAttribute('aria-label',t.info);$('closeAbout').textContent=t.close;
+  $('lang').textContent=lang==='it'?'EN':'IT';$('lang').setAttribute('aria-label',lang==='it'?'English':'Italiano');
+  slab.setAttribute('aria-label',t.aria);
+  $('aboutBody').replaceChildren(...t.about.map(s=>{const p=document.createElement('p');p.textContent=s;return p}));
+  document.documentElement.lang=lang;
+  $('msg').textContent='';
+  readout(true);
+}
+const fmt=n=>Math.floor(n).toLocaleString(lang==='it'?'it-IT':'en-GB');
+let kmShown=0;
+function readout(all){
+  if(!last)return;
+  const t=T[lang],now=Date.now();
+  if(all||!still.matches||now-kmShown>=1000){kmShown=now;$('kmN').textContent=fmt((now-last.t)/1000*C)+' km'}
+  if(!all)return;
+  $('kmLab').textContent=t.kmLab;
+  $('eta').textContent=t.eta(new Date(last.t+LY*YEAR_MS).getFullYear());
+  $('reply').textContent=t.reply(new Date(last.t+2*LY*YEAR_MS).getFullYear());
+  $('lights').textContent=t.lights(stars.length);
+}
+
+/* ---------- Il gesto: tenere premuto ---------- */
+let hold=null,glow=0,gx=.5,gy=.5,ripples=[],bloom=null;
+function point(e){const r=slab.getBoundingClientRect();gx=(e.clientX-r.left)/r.width;gy=(e.clientY-r.top)/r.height}
+slab.addEventListener('pointerdown',e=>{
+  if(state!=='idle'||e.button||e.target.closest('button,#about'))return;
+  if(sound)audioStart();
+  point(e);hold={t:performance.now(),tick:0};
+  try{slab.setPointerCapture(e.pointerId)}catch(_){}
+  const pat=[];TICKS.forEach((t,i)=>{if(i)pat.push(t-TICKS[i-1]-18);pat.push(18)});buzz(pat);
+  holdToneStart();
+});
+slab.addEventListener('pointermove',e=>{if(hold)point(e)});
+function release(){if(!hold)return;hold=null;buzz(0);holdToneStop(false)}
+slab.addEventListener('pointerup',release);
+slab.addEventListener('pointercancel',release);
+slab.addEventListener('contextmenu',e=>e.preventDefault());
+slab.addEventListener('keydown',e=>{if(e.target===slab&&state==='idle'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(sound)audioStart();gx=.5;gy=.5;wake()}});
+
+function wake(){
+  hold=null;glow=1;bloom={t:performance.now()};
+  holdToneStop(true);tone(392,588,.9,.06);buzz([40,70,110]);
+  setState('compose');say(T[lang].stWake);
+  try{cry.focus({preventScroll:true})}catch(e){}
+}
+function toIdle(){
+  clearTimers();torchClose();lockOff();
+  cry.value='';$('count').textContent='0/140';$('send').disabled=true;
+  document.querySelectorAll('.rv').forEach(el=>el.classList.remove('in'));
+  setState('idle');
+}
+cry.addEventListener('input',()=>{$('count').textContent=cry.value.length+'/140';$('send').disabled=!cry.value.trim()});
+$('cancel').addEventListener('click',()=>{toIdle();slab.focus()});
+$('again').addEventListener('click',()=>{toIdle();slab.focus()});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const text=cry.value.trim();if(!text||state!=='compose')return;
+  cry.blur();
+  transmit({t:Date.now(),text,x:.12+Math.random()*.76,y:.13+Math.random()*.19});
+});
+
+/* ---------- Trasmissione: S.O.S. con luce, vibrazione, suono (e torcia, se accesa) ---------- */
+let txStart=0;
+async function transmit(star){
+  setState('transmit');say(T[lang].stTx);lockOn();
+  if(torchOn)await Promise.race([torchOpen().catch(()=>{}),wait(1500)]);
+  const lead=350;txStart=performance.now()+lead;
+  const pat=[];ONS.forEach(([a,b],i)=>{if(i)pat.push(a-ONS[i-1][1]);pat.push(b-a)});
+  later(()=>buzz(pat),lead);
+  morseSound(lead);
+  if(torchTrack)for(const[a,b]of ONS){later(()=>torchSet(true),lead+a);later(()=>torchSet(false),lead+b)}
+  later(()=>{txStart=0;slab.style.setProperty('--m',0);torchClose();rise(star)},lead+TOTAL+450);
+}
+let shot=null;
+function rise(star){
+  setState('rise');
+  tone(330,1320,RISE_MS/1000,.05);
+  if(still.matches)later(()=>land(star),600);else shot={s:performance.now(),star};
+}
+function land(star){
+  shot=null;stars.push(star);if(stars.length>500)stars=stars.slice(-500);store.set(KEY,stars);
+  last=star;buzz(120);tone(1320,1318,1.2,.04);
+  setState('readout');say(T[lang].stLand);readout(true);
+  // Il significato arriva un pezzo alla volta: distanza, attesa, risposta.
+  const steps=still.matches?[0,0,0,0,0]:[100,1800,4200,6400,8000];
+  document.querySelectorAll('.rv').forEach((el,i)=>later(()=>el.classList.add('in'),steps[i]));
+}
+
+/* ---------- Comandi ---------- */
+$('lang').addEventListener('click',()=>{lang=lang==='it'?'en':'it';store.set('sos-lang',lang);words()});
+$('snd').addEventListener('click',()=>{sound=!sound;audioStart();if(sound)tone(294,392,.5,.05);words()});
+if(torchEligible)$('torch').hidden=false;
+$('torch').addEventListener('click',async()=>{
+  if(torchOn){torchOn=false;words();return}
+  try{await torchOpen();torchClose();torchOn=true;words()}
+  catch(e){torchOn=false;words();$('msg').textContent=T[lang].noTorch}
+});
+$('info').addEventListener('click',()=>{$('about').hidden=false;$('closeAbout').focus()});
+$('closeAbout').addEventListener('click',()=>{$('about').hidden=true;$('info').focus()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('about').hidden)$('closeAbout').click()});
+
+/* ---------- Disegno ---------- */
+const W=[255,214,160],K=[214,230,255];
+const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+function size(){const r=slab.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d))}
+new ResizeObserver(size).observe(slab);
+const glyphs=[...document.querySelectorAll('#glyphs i:not(.gap)')];
+function disc(x,y,r,rgb,a){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+// Se un fotogramma fallisce, il successivo parte lo stesso: l'opera non si ferma mai.
+function frame(now){requestAnimationFrame(frame);try{draw(now)}catch(e){}}
+function draw(now){
+  const w=cv.width,h=cv.height,d=Math.min(2,devicePixelRatio||1),calm=still.matches;
+  cx.fillStyle='#020203';cx.fillRect(0,0,w,h);
+
+  // Il cielo: ogni grido lanciato da questo telefono resta come una stella
+  for(const s of stars){
+    const tw=calm?.7:.55+.3*Math.sin(now/2100+(s.t%97));
+    if(s===last)disc(s.x*w,s.y*h,9*d,K.join(),.25);
+    cx.fillStyle=`rgba(${K.join()},${tw})`;cx.beginPath();cx.arc(s.x*w,s.y*h,(s===last?2.1:1.5)*d,0,7);cx.fill();
+  }
+
+  // La luce sotto il dito
+  if(hold){
+    const e=now-hold.t;glow=Math.min(1,e/HOLD_MS);
+    while(hold.tick<TICKS.length&&e>=TICKS[hold.tick]){hold.tick++;if(!calm)ripples.push({t:now,x:gx,y:gy})}
+    if(glow>=1)wake();
+  }else if(state==='idle')glow=Math.max(0,glow-.035);
+  else if(state!=='compose')glow=Math.max(0,glow-.02);
+  if(glow>0){
+    const soft=state==='compose'?.45:1;
+    disc(gx*w,gy*h,w*(calm?.55:.16+.5*glow),W.join(),.55*glow*soft);
+  }
+  // Onde: quello che su Android si sente nella mano, qui si vede
+  ripples=ripples.filter(r=>now-r.t<900);
+  for(const r of ripples){const k=(now-r.t)/900;cx.strokeStyle=`rgba(${W.join()},${.5*(1-k)})`;cx.lineWidth=1.5*d;cx.beginPath();cx.arc(r.x*w,r.y*h,w*(.06+.5*k),0,7);cx.stroke()}
+  // Il risveglio
+  if(bloom){const k=Math.max(0,(now-bloom.t)/1100);if(k>=1)bloom=null;else if(!calm){cx.strokeStyle=`rgba(${W.join()},${.6*(1-k)})`;cx.lineWidth=2.5*d;cx.beginPath();cx.arc(gx*w,gy*h,Math.hypot(w,h)*k,0,7);cx.stroke()}}
+
+  // Morse: luce morbida, mai più di 2,3 lampi al secondo
+  if(txStart){
+    const e=now-txStart;
+    const m=e<0?0:calm?.5*Math.min(1,e/500):morseLevel(e);
+    if(m>0){const g=cx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*.75);g.addColorStop(0,`rgba(${W.join()},${.5*m})`);g.addColorStop(1,`rgba(${W.join()},${.14*m})`);cx.fillStyle=g;cx.fillRect(0,0,w,h)}
+    slab.style.setProperty('--m',m.toFixed(3));
+    glyphs.forEach((el,i)=>el.classList.toggle('on',e>=ONS[i][0]&&e<ONS[i][1]+REL));
+  }
+
+  // Il grido sale: caldo alla partenza, freddo in lontananza
+  if(shot){
+    const k=Math.max(0,Math.min(1,(now-shot.s)/RISE_MS)),e=1-(1-k)**3;
+    const sx=.5+(shot.star.x-.5)*e,sy=.56+(shot.star.y-.56)*e,rgb=mix(W,K,k).join();
+    cx.strokeStyle=`rgba(${rgb},${.35*(1-k)})`;cx.lineWidth=2*d;cx.beginPath();cx.moveTo(.5*w,.56*h);cx.lineTo(sx*w,sy*h);cx.stroke();
+    disc(sx*w,sy*h,(60-48*k)*d,rgb,.9);
+    if(k>=1)land(shot.star);
+  }
+
+  if(state==='readout')readout(false);
+}
+
+words();size();requestAnimationFrame(frame);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
