@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>S.O.S. – Don't Panic</title>
-<meta name="claude:search" content="Prototipo interattivo dell'opera S.O.S. – Don't Panic. Lo schermo del telefono è un monolite nero: lo tieni premuto, scrivi un grido d'aiuto all'universo di 140 caratteri e il telefono trasmette S.O.S. in Morse con luce, suono e vibrazione. Il grido sale come una luce calda che diventa fredda e resta in cielo come una stella, con un contatore dei chilometri percorsi alla velocità della luce. Pagina nera e minimale, in italiano e inglese.">
+<meta name="claude:search" content="Prototipo interattivo dell'opera di data art S.O.S. – Don't Panic. Lo schermo del telefono è un monolite nero: lo tieni premuto, scrivi un grido d'aiuto all'universo di 140 caratteri e il telefono trasmette S.O.S. in Morse con luce, suono e vibrazione. Il testo diventa una riga di bit che sale in una mappa di distanze vere, dalla Luna alle stelle più vicine, con un contatore dei chilometri percorsi alla velocità della luce. Pagina nera, minimale, con numeri piccoli da strumento di misura, in italiano e inglese.">
 <meta name="description" content="Il telefono è il monolite. Tienilo premuto e lancia il tuo grido d'aiuto all'universo. / The phone is the monolith. Press and hold it, and send your cry for help to the universe.">
 <meta name="theme-color" content="#020203">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,17 +13,19 @@
 <style>
 @font-face{font-family:"Space Grotesk";src:url("space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
 :root{
-  /* Un solo mondo visivo, sempre scuro: una lastra nera 4:9 che occupa tutto il telefono.
-     La luce nasce calda sotto il dito e diventa fredda quando è lontana. Tutto il resto tace. */
+  /* Data art: una lastra nera 4:9 che è anche uno strumento di misura.
+     In alto le stelle vere più vicine, in basso il righello del tempo-luce; il grido è una riga di bit che sale.
+     Il colore è un dato: caldo vicino alla Terra, freddo in lontananza. */
   color-scheme:dark;
   --ground:#0c0b0a;   /* la stanza intorno alla lastra, su schermi larghi */
-  --mono:#020203;     /* la lastra */
+  --slab:#020203;     /* la lastra */
   --ink:#efe7da;      /* testo */
   --dim:#b9b0a2;      /* testo secondario */
   --warm:#ffd6a0;     /* luce alla partenza */
   --cold:#d6e6ff;     /* luce in lontananza */
   --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --body:var(--display);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace; /* numeri e dati */
 }
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -35,9 +37,9 @@ button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px soli
 
 /* La lastra */
 #stage{position:fixed;inset:0;display:grid;place-items:center}
-#slab{position:relative;height:86%;aspect-ratio:4/9;background:var(--mono);border-radius:6px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 30px 80px rgb(0 0 0/.6);--m:0}
+#slab{position:relative;height:86%;aspect-ratio:4/9;background:var(--slab);border-radius:6px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 30px 80px rgb(0 0 0/.6);--m:0}
 @media (max-width:600px),(max-aspect-ratio:3/5){#slab{height:100%;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}}
-canvas{position:absolute;inset:0;width:100%;height:100%}
+#cv{position:absolute;inset:0;width:100%;height:100%}
 /* Bordo caldo che respira: un respiro ogni 10 secondi */
 #slab::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(255 214 160/.55),inset 0 0 26px rgb(255 214 160/.16);opacity:.35;animation:breathe 10s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.12}50%{opacity:.6}}
@@ -48,11 +50,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #bar{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));transition:opacity .6s}
 #bar strong{font-weight:500;font-size:18px;letter-spacing:.06em}
 #bar span{flex:1;color:var(--dim);font-size:14px}
-.ghost{background:none;border:1px solid rgb(255 255 255/.3);color:var(--ink);padding:0 16px;font-size:14px}
+.ghost{background:none;border:1px solid rgb(255 255 255/.3);color:var(--ink);padding:0 16px;font-size:14px;white-space:nowrap}
 .go{background:var(--warm);border:0;color:#1a120a;padding:0 22px;font-weight:500}
 .go:disabled{opacity:.4;cursor:default}
 #hint,#tools,#composer,#tx,#readout{position:absolute;z-index:2;left:8%;right:8%;display:none}
-#hint{top:62%;text-align:center;pointer-events:none;gap:6px;animation:fade 5s ease-in-out infinite}
+#hint{top:66%;text-align:center;pointer-events:none;gap:6px;animation:fade 5s ease-in-out infinite}
 #hint b{font-weight:400;font-size:16px;letter-spacing:.02em}
 #hint span{font-size:13px;color:var(--dim)}
 @keyframes fade{0%,100%{opacity:.4}50%{opacity:.95}}
@@ -61,32 +63,33 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #note{position:absolute;z-index:2;left:4%;right:4%;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--dim);pointer-events:none;transition:opacity .6s}
 #composer{top:max(13%,72px);gap:12px}
 #composer label{font-size:15px;color:var(--warm)}
-textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(255 255 255/.06);border:1px solid rgb(255 214 160/.45);border-radius:14px;padding:12px;resize:none;user-select:text;-webkit-user-select:text}
+#bits{display:block;width:100%;height:32px}
+#meta{font:11px/1.3 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums;margin-top:-6px}
+textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(14 13 12/.9);border:1px solid rgb(255 214 160/.45);border-radius:14px;padding:12px;resize:none;user-select:text;-webkit-user-select:text}
 .row{display:flex;gap:10px;justify-content:space-between;align-items:center}
 #count{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
-#tx{top:40%;text-align:center;gap:10px;justify-items:center}
-#glyphs{display:flex;gap:.5em;font-size:clamp(28px,9vw,44px);font-weight:500;line-height:1}
+#tx{top:74%;text-align:center;gap:10px;justify-items:center}
+#glyphs{display:flex;gap:.5em;font-size:clamp(22px,7vw,32px);font-weight:500;line-height:1}
 #glyphs i{font-style:normal;color:rgb(255 214 160/.28);transition:color .09s}
 #glyphs i.on{color:var(--warm)}
 #glyphs i.gap{width:.35em}
-#tx span{font-size:14px;color:var(--dim)}
-#readout{top:35%;bottom:calc(40px + env(safe-area-inset-bottom));flex-direction:column;gap:12px;justify-content:flex-end}
+#tx span{font:11px/1.3 var(--mono);color:var(--dim);letter-spacing:.04em}
+#readout{top:63%;bottom:calc(30px + env(safe-area-inset-bottom));flex-direction:column;gap:8px;justify-content:flex-start}
 .rv{opacity:0;transition:opacity 1.4s}
 .rv.in{opacity:1}
 #km{display:grid;gap:2px}
-#km span{font-size:14px;color:var(--dim)}
-#km b{font-size:clamp(24px,7.4vw,38px);line-height:1.05;font-weight:500;color:var(--cold);font-variant-numeric:tabular-nums}
-#eta,#reply{font-size:14.5px;line-height:1.45;color:var(--ink)}
-#dp{display:grid;gap:2px;padding:6px 0}
-#dp b{font-size:clamp(28px,9.4vw,46px);line-height:1;font-weight:700;letter-spacing:.04em;color:var(--warm)}
-#dp span{font-size:14px;color:var(--dim)}
-#lights{font-size:13px;color:var(--dim)}
+#km span{font:11px/1.3 var(--mono);color:var(--dim);letter-spacing:.04em}
+#km b{font:500 clamp(22px,7vw,34px)/1.05 var(--mono);color:var(--cold);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#eta{font-size:13.5px;line-height:1.42;color:var(--ink)}
+#dp{display:grid;gap:2px}
+#dp b{white-space:nowrap;font-size:clamp(20px,6.6vw,34px);line-height:1;font-weight:700;letter-spacing:.04em;color:var(--warm)}
+#dp span{font-size:13px;color:var(--dim)}
 #slab[data-state=idle] #hint{display:grid}
 #slab[data-state=idle] #tools{display:flex}
 #slab[data-state=compose] #composer{display:grid}
 #slab[data-state=transmit] #tx{display:grid}
 #slab[data-state=readout] #readout{display:flex}
-#slab[data-state=transmit] #bar,#slab[data-state=rise] #bar,#slab[data-state=transmit] #note,#slab[data-state=rise] #note{opacity:0;pointer-events:none}
+#slab[data-state=transmit] #note{opacity:0}
 #slab:not([data-state=idle]) #msg{display:none}
 
 /* Informazioni */
@@ -118,7 +121,9 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(255 255
 
   <form id="composer">
     <label for="cry" id="cryLabel"></label>
-    <textarea id="cry" maxlength="140" rows="4" autocomplete="off"></textarea>
+    <textarea id="cry" maxlength="140" rows="3" autocomplete="off"></textarea>
+    <canvas id="bits" aria-hidden="true"></canvas>
+    <p id="meta"></p>
     <div class="row"><span id="count">0/140</span><span class="row"><button type="button" class="ghost" id="cancel"></button><button type="submit" class="go" id="send" disabled></button></span></div>
   </form>
 
@@ -130,9 +135,7 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(255 255
   <div id="readout">
     <p id="km" class="rv"><span id="kmLab"></span><b id="kmN"></b></p>
     <p id="eta" class="rv"></p>
-    <p id="reply" class="rv"></p>
-    <p id="dp" class="rv"><b>DON'T PANIC</b><span id="gloss"></span></p>
-    <div class="row rv"><span id="lights"></span><button type="button" class="ghost" id="again"></button></div>
+    <div class="row rv"><p id="dp"><b>DON'T PANIC</b><span id="gloss"></span></p><button type="button" class="ghost" id="again"></button></div>
   </div>
 
   <p id="note"></p>
@@ -156,10 +159,11 @@ it:{
   label:"Il tuo grido d'aiuto all'universo",ph:"Scrivi qui. Massimo 140 caratteri.",
   cancel:"Annulla",send:"Trasmetti",again:"Un altro grido",
   kmLab:"Il tuo grido ha percorso",
-  eta:y=>`Viaggia alla velocità della luce: 299.792 km al secondo. Nel ${y} sarà lontano quanto Proxima Centauri, la stella più vicina al Sole.`,
-  reply:y=>`Una risposta da lì non può arrivare prima del ${y}.`,
+  eta:(y,y2)=>`Viaggia a 299.792 km al secondo. Nel ${y} sarà lontano quanto Proxima Centauri (4,2465 anni luce). Una risposta da lì non può arrivare prima del ${y2}.`,
   gloss:"Niente panico.",
-  lights:n=>n===1?"1 luce in questo cielo":`${n} luci in questo cielo`,
+  meta:(c,b)=>`${c} caratteri · ${b} byte · ${b*8} bit`,
+  earth:"Terra",moon:"Luna",sun:"Sole",nep:"orbita di Nettuno",ly:"a.l.",lyear:"1 anno luce",
+  ticks:["1 secondo luce","1 minuto luce","1 ora luce","1 giorno luce"],
   note:"Prototipo · nulla viene ancora trasmesso nello spazio",
   tx:"Trasmissione in corso",
   sndOn:"Suono: sì",sndOff:"Suono: no",torchOn:"Torcia: sì",torchOff:"Torcia: no",
@@ -170,6 +174,7 @@ it:{
   about:[
     "Il telefono è il monolite. Tienilo premuto, scrivi il tuo grido d'aiuto all'universo e guardalo partire.",
     "Questo è un prototipo. Il telefono trasmette S.O.S. con luce, suono e vibrazione. Nessun messaggio viene ancora inviato nello spazio con un'antenna.",
+    "Quello che vedi sono dati veri. Le stelle sono le più vicine al Sole, dal catalogo HYG, alla loro distanza reale. La riga di punti è il tuo testo scritto in bit. La sua altezza è la distanza che la luce ha davvero percorso da quando l'hai lanciato.",
     "Quello che scrivi resta solo su questo telefono. Non viene inviato a nessuno.",
     "La luce pulsa piano, meno di tre volte al secondo. Se sul telefono è attivo «Riduci movimento», la luce non lampeggia."
   ]},
@@ -178,10 +183,11 @@ en:{
   label:"Your cry for help to the universe",ph:"Write here. Maximum 140 characters.",
   cancel:"Cancel",send:"Transmit",again:"Another cry",
   kmLab:"Your cry has travelled",
-  eta:y=>`It travels at the speed of light: 299,792 km per second. In ${y} it will be as far away as Proxima Centauri, the nearest star to the Sun.`,
-  reply:y=>`An answer from there cannot arrive before ${y}.`,
+  eta:(y,y2)=>`It travels at 299,792 km per second. In ${y} it will be as far away as Proxima Centauri (4.2465 light years). An answer from there cannot arrive before ${y2}.`,
   gloss:"",
-  lights:n=>n===1?"1 light in this sky":`${n} lights in this sky`,
+  meta:(c,b)=>`${c} characters · ${b} bytes · ${b*8} bits`,
+  earth:"Earth",moon:"Moon",sun:"Sun",nep:"orbit of Neptune",ly:"ly",lyear:"1 light year",
+  ticks:["1 light second","1 light minute","1 light hour","1 light day"],
   note:"Prototype · nothing is sent into space yet",
   tx:"Transmitting",
   sndOn:"Sound: on",sndOff:"Sound: off",torchOn:"Torch: on",torchOff:"Torch: off",
@@ -192,6 +198,7 @@ en:{
   about:[
     "The phone is the monolith. Press and hold it, write your cry for help to the universe, and watch it leave.",
     "This is a prototype. The phone sends S.O.S. with light, sound and vibration. No message is sent into space with an antenna yet.",
+    "What you see is real data. The stars are the nearest stars to the Sun, from the HYG catalogue, at their real distance. The line of dots is your text, written in bits. Its height is the distance that light has really travelled since you sent it.",
     "Your words stay only on this phone. They are not sent to anyone.",
     "The light pulses slowly, less than three times per second. If “Reduce motion” is on, the light does not flash."
   ]}
@@ -204,8 +211,48 @@ const YEAR_MS=365.25*864e5;
 const HOLD_MS=1200;            // quanto tenere premuto
 const U=220;                   // unità Morse in ms: al massimo 2,3 lampi al secondo
 const ATT=70,REL=110;          // la luce sale e scende morbida, mai di colpo
-const RISE_MS=3200;
 const KEY='sos-proto-v1';
+const LY_S=365.25*86400;       // secondi luce in un anno luce
+const AU_S=149597870.7/C;      // secondi luce in un'unità astronomica: 499,0
+const LYMAX=13;                // la mappa arriva a 13 anni luce
+// Le stelle entro 4 parsec dal catalogo HYG v4.1: nome, ascensione retta (ore), declinazione (gradi),
+// distanza (anni luce), magnitudine apparente, tipo spettrale. Vedi dati/estrai_stelle.py.
+const STARS=[
+["Proxima Centauri", 14.496, -62.68, 4.2465, 11.01, "M5Ve"],
+["Alpha Centauri A", 14.661, -60.83, 4.321, -0.01, "G2V"],
+["Alpha Centauri B", 14.66, -60.84, 4.321, 1.35, "K1V"],
+["Barnard's Star", 17.963, 4.69, 5.948, 9.54, "sdM4"],
+["Wolf 359", 10.941, 7.02, 7.797, 13.45, "M6"],
+["Lalande 21185", 11.056, 35.97, 8.307, 7.49, "M2V"],
+["Gl 65A", 1.65, -17.95, 8.567, 12.57, "dM5.5e"],
+["Gl 65B", 1.65, -17.95, 8.567, 12.7, "dM5.5e"],
+["Sirius", 6.752, -16.72, 8.601, -1.44, "A0m..."],
+["Gl 244B", 6.753, -16.72, 8.601, 8.44, "DA2"],
+["Ross 154", 18.83, -23.84, 9.686, 10.37, "M3.5Ve"],
+["Ross 248", 23.698, 44.17, 10.335, 12.29, "dM6  e"],
+["Epsilon Eridani", 3.549, -9.46, 10.49, 3.72, "K2V"],
+["Lacaille 9352", 23.098, -35.85, 10.685, 7.35, "M2/M3V"],
+["Ross 128", 11.796, 0.8, 10.944, 11.12, "M4.5V"],
+["EZ Aqr", 22.643, -15.3, 11.082, 12.66, "M5  e"],
+["Struve 2398 B", 18.713, 59.63, 11.267, 9.7, "K5"],
+["61 Cygni A", 21.115, 38.75, 11.371, 5.2, "K5V"],
+["Gl 280B", 7.655, 5.23, 11.407, 10.7, "DA"],
+["61 Cygni B", 21.115, 38.74, 11.409, 6.05, "K7V"],
+["Procyon", 7.655, 5.22, 11.462, 0.4, "F5IV-V"],
+["Gl 15B", 0.305, 44.02, 11.637, 11.06, "M6 Ve"],
+["Struve 2398 A", 18.713, 59.63, 11.641, 8.94, "K5"],
+["Groombridge 34", 0.306, 44.02, 11.7, 8.09, "M1V"],
+["Epsilon Indi", 22.055, -56.79, 11.815, 4.69, "K5V"],
+["GJ 1111", 8.497, 26.78, 11.826, 14.81, "M6.5"],
+["Tau Ceti", 1.734, -15.94, 11.905, 3.49, "G8V"],
+["Gl 54.1", 1.209, -17.0, 12.035, 12.1, "M5.5Ve"],
+["Luyten's Star", 7.457, 5.23, 12.402, 9.84, "M5"],
+["Kapteyn's Star", 5.194, -45.02, 12.757, 8.86, "M0V"],
+["Lacaille 8760", 21.288, -38.87, 12.871, 6.69, "M1/M2V"]
+];
+// Distanze di riferimento nel Sistema Solare, in secondi luce
+const MARKS=[['moon',384400/C],['sun',AU_S],['nep',30.07*AU_S]];
+const enc=new TextEncoder();
 
 const $=id=>document.getElementById(id);
 const slab=$('slab'),cv=$('cv'),cx=cv.getContext('2d'),cry=$('cry'),form=$('composer');
@@ -313,7 +360,7 @@ function words(){
   $('aboutBody').replaceChildren(...t.about.map(s=>{const p=document.createElement('p');p.textContent=s;return p}));
   document.documentElement.lang=lang;
   $('msg').textContent='';
-  readout(true);
+  drawBits();readout(true);
 }
 const fmt=n=>Math.floor(n).toLocaleString(lang==='it'?'it-IT':'en-GB');
 let kmShown=0;
@@ -323,9 +370,16 @@ function readout(all){
   if(all||!still.matches||now-kmShown>=1000){kmShown=now;$('kmN').textContent=fmt((now-last.t)/1000*C)+' km'}
   if(!all)return;
   $('kmLab').textContent=t.kmLab;
-  $('eta').textContent=t.eta(new Date(last.t+LY*YEAR_MS).getFullYear());
-  $('reply').textContent=t.reply(new Date(last.t+2*LY*YEAR_MS).getFullYear());
-  $('lights').textContent=t.lights(stars.length);
+  $('eta').textContent=t.eta(new Date(last.t+LY*YEAR_MS).getFullYear(),new Date(last.t+2*LY*YEAR_MS).getFullYear());
+}
+/* Il grido come dato: ogni carattere diventa i suoi byte, ogni byte otto bit */
+const bytesOf=c=>c.bytes||(Object.defineProperty(c,'bytes',{value:enc.encode(c.text||''),enumerable:false}),c.bytes);
+function drawBits(){
+  const cvb=$('bits'),r=cvb.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),b=enc.encode(cry.value);
+  cvb.width=Math.max(1,Math.round(r.width*d));cvb.height=Math.max(1,Math.round(r.height*d));
+  const g=cvb.getContext('2d'),cw=cvb.width/Math.max(140,b.length),ch=cvb.height/8;
+  for(let i=0;i<b.length;i++)for(let k=0;k<8;k++){g.fillStyle=(b[i]>>(7-k))&1?'rgba(255,214,160,.95)':'rgba(255,214,160,.13)';g.fillRect(i*cw,k*ch,Math.max(1,cw-.6),Math.max(1,ch-1))}
+  $('meta').textContent=T[lang].meta([...cry.value].length,b.length);
 }
 
 /* ---------- Il gesto: tenere premuto ---------- */
@@ -349,49 +403,43 @@ slab.addEventListener('keydown',e=>{if(e.target===slab&&state==='idle'&&(e.key==
 function wake(){
   hold=null;glow=1;bloom={t:performance.now()};
   holdToneStop(true);tone(392,588,.9,.06);buzz([40,70,110]);
-  setState('compose');say(T[lang].stWake);
+  setState('compose');say(T[lang].stWake);drawBits();
   try{cry.focus({preventScroll:true})}catch(e){}
 }
 function toIdle(){
   clearTimers();torchClose();lockOff();
-  cry.value='';$('count').textContent='0/140';$('send').disabled=true;
+  cry.value='';$('count').textContent='0/140';$('send').disabled=true;pending=null;
   document.querySelectorAll('.rv').forEach(el=>el.classList.remove('in'));
   setState('idle');
 }
-cry.addEventListener('input',()=>{$('count').textContent=cry.value.length+'/140';$('send').disabled=!cry.value.trim()});
+cry.addEventListener('input',()=>{$('count').textContent=cry.value.length+'/140';$('send').disabled=!cry.value.trim();drawBits()});
 $('cancel').addEventListener('click',()=>{toIdle();slab.focus()});
 $('again').addEventListener('click',()=>{toIdle();slab.focus()});
 form.addEventListener('submit',e=>{
   e.preventDefault();
   const text=cry.value.trim();if(!text||state!=='compose')return;
   cry.blur();
-  transmit({t:Date.now(),text,x:.12+Math.random()*.76,y:.13+Math.random()*.19});
+  transmit({t:0,text});
 });
 
 /* ---------- Trasmissione: S.O.S. con luce, vibrazione, suono (e torcia, se accesa) ---------- */
-let txStart=0;
-async function transmit(star){
-  setState('transmit');say(T[lang].stTx);lockOn();
+let txStart=0,pending=null;
+async function transmit(cryData){
+  pending=cryData;setState('transmit');say(T[lang].stTx);lockOn();
   if(torchOn)await Promise.race([torchOpen().catch(()=>{}),wait(1500)]);
   const lead=350;txStart=performance.now()+lead;
   const pat=[];ONS.forEach(([a,b],i)=>{if(i)pat.push(a-ONS[i-1][1]);pat.push(b-a)});
   later(()=>buzz(pat),lead);
   morseSound(lead);
   if(torchTrack)for(const[a,b]of ONS){later(()=>torchSet(true),lead+a);later(()=>torchSet(false),lead+b)}
-  later(()=>{txStart=0;slab.style.setProperty('--m',0);torchClose();rise(star)},lead+TOTAL+450);
+  later(()=>{txStart=0;slab.style.setProperty('--m',0);torchClose();launch(cryData)},lead+TOTAL+450);
 }
-let shot=null;
-function rise(star){
-  setState('rise');
-  tone(330,1320,RISE_MS/1000,.05);
-  if(still.matches)later(()=>land(star),600);else shot={s:performance.now(),star};
-}
-function land(star){
-  shot=null;stars.push(star);if(stars.length>500)stars=stars.slice(-500);store.set(KEY,stars);
-  last=star;buzz(120);tone(1320,1318,1.2,.04);
+// Il grido parte: da qui la sua distanza è solo tempo trascorso per la velocità della luce
+function launch(c){
+  pending=null;c.t=Date.now();stars.push(c);if(stars.length>500)stars=stars.slice(-500);store.set(KEY,stars);
+  last=c;buzz(120);tone(330,1320,3,.05);
   setState('readout');say(T[lang].stLand);readout(true);
-  // Il significato arriva un pezzo alla volta: distanza, attesa, risposta.
-  const steps=still.matches?[0,0,0,0,0]:[100,1800,4200,6400,8000];
+  const steps=still.matches?[0,0,0]:[100,2200,5200];
   document.querySelectorAll('.rv').forEach((el,i)=>later(()=>el.classList.add('in'),steps[i]));
 }
 
@@ -408,59 +456,128 @@ $('info').addEventListener('click',()=>{$('about').hidden=false;$('closeAbout').
 $('closeAbout').addEventListener('click',()=>{$('about').hidden=true;$('info').focus()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('about').hidden)$('closeAbout').click()});
 
-/* ---------- Disegno ---------- */
+/* ---------- Disegno: tutto quello che si vede è un dato ---------- */
 const W=[255,214,160],K=[214,230,255];
 const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
 function size(){const r=slab.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d))}
 new ResizeObserver(size).observe(slab);
 const glyphs=[...document.querySelectorAll('#glyphs i:not(.gap)')];
 function disc(x,y,r,rgb,a){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+
+// Geometria della mappa. In alto: distanza lineare da 1 a 13 anni luce, le stelle vere.
+// In basso: righello logaritmico del tempo-luce, da un decimo di secondo a un anno. In fondo: la Terra.
+const LOGSPAN=Math.log10(LY_S)+1;
+function geo(w,h,d){const top=Math.max(h*.115,66*d),base=h*.60,H=base-top;return{top,base,yB0:top,yB1:top+H*.50,yA0:top+H*.56,yA1:base,xl:w*.06,xr:w*.94}}
+function yOf(g,s){
+  if(s>=LY_S)return g.yB1-(Math.min(LYMAX,s/LY_S)-1)/(LYMAX-1)*(g.yB1-g.yB0);
+  return g.yA1-(Math.log10(Math.max(s,.1))+1)/LOGSPAN*(g.yA1-g.yA0);
+}
+const warmth=s=>Math.max(0,Math.min(1,(Math.log10(Math.max(s,.1))+1)/LOGSPAN));   // 0 = Terra, 1 = un anno luce o più
+const SPECT={O:'207,224,255',B:'207,224,255',A:'214,230,255',F:'244,241,255',G:'255,240,200',K:'255,217,163',M:'255,185,138',D:'232,238,255'};
+const starRgb=sp=>SPECT[(sp.match(/[OBAFGKMD]/)||['M'])[0]];
+function dur(s,loc){
+  const n=(v,f)=>v.toLocaleString(loc,{minimumFractionDigits:f,maximumFractionDigits:f});
+  if(s<60)return n(s,2)+' s';
+  if(s<3600)return Math.floor(s/60)+' min '+Math.round(s%60)+' s';
+  return n(s/3600,1)+' h';
+}
+function chart(w,h,d,a){
+  if(a<=.01)return;
+  const g=geo(w,h,d),t=T[lang],loc=lang==='it'?'it-IT':'en-GB',f=10*d;
+  cx.save();cx.globalAlpha=a;cx.font=`${f}px ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace`;cx.textBaseline='middle';cx.lineWidth=1;
+  const line=(y,al,dash)=>{cx.strokeStyle=`rgba(239,231,218,${al})`;cx.setLineDash(dash||[]);cx.beginPath();cx.moveTo(g.xl,Math.round(y)+.5);cx.lineTo(g.xr,Math.round(y)+.5);cx.stroke();cx.setLineDash([])};
+  const placed=[];
+  const lab=(txt,x,y,al,align,keep)=>{
+    cx.fillStyle=`rgba(185,176,162,${al})`;cx.textAlign=align||'left';cx.fillText(txt,x,y);
+    if(keep){const tw=cx.measureText(txt).width,x0=align==='right'?x-tw:x;placed.push([x0-2*d,y-f*.7,x0+tw+2*d,y+f*.7])}
+  };
+  // Le stelle vicine: righe a 5 e 10 anni luce
+  for(const ly of[5,10]){const y=yOf(g,ly*LY_S);line(y,.07);lab(`${ly} ${t.ly}`,g.xl,y-f*.75,.6,'left',true)}
+  // Il salto di scala a un anno luce
+  line(g.yB1,.2,[2*d,4*d]);line(g.yA0,.2,[2*d,4*d]);lab(t.lyear,g.xl,(g.yB1+g.yA0)/2,.75);
+  // Il righello del tempo-luce
+  [1,60,3600,86400].forEach((s,i)=>{const y=yOf(g,s);line(y,.07);lab(t.ticks[i],g.xl,y-f*.75,.6)});
+  for(const[k,s]of MARKS){const y=yOf(g,s);cx.strokeStyle='rgba(255,214,160,.7)';cx.beginPath();cx.moveTo(g.xr-10*d,Math.round(y)+.5);cx.lineTo(g.xr,Math.round(y)+.5);cx.stroke();lab(`${t[k]} ${dur(s,loc)}`,g.xr-14*d,y,.85,'right')}
+  line(g.base,.45);lab(t.earth,g.xl,g.base+f*.95,.85);
+  // Le stelle, alla loro ascensione retta e alla loro distanza
+  const pts=STARS.map(([name,ra,,ly,mag,sp])=>({name,ly,mag,x:g.xl+(1-ra/24)*(g.xr-g.xl),y:yOf(g,ly*LY_S),r:Math.max(.9,Math.min(3,2.6-mag*.16))*d,rgb:starRgb(sp)}));
+  for(const p of pts){
+    if(p.mag<6)disc(p.x,p.y,p.r*4,p.rgb,.22);
+    cx.fillStyle=`rgba(${p.rgb},.95)`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
+  }
+  // Nomi: prima Proxima, poi le stelle più luminose. Se non c'è posto, il nome si accorcia o non compare.
+  const hit=b=>b[0]<g.xl-1||b[2]>g.xr+1||placed.some(p=>b[0]<p[2]&&b[2]>p[0]&&b[1]<p[3]&&b[3]>p[1]);
+  for(const p of pts.filter(p=>!/^G[lJ] /.test(p.name)).sort((a,b)=>(b.name==='Proxima Centauri')-(a.name==='Proxima Centauri')||a.mag-b.mag)){
+    const dist=p.ly.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2});
+    const forms=[p.name+' '+dist+(last?' · '+new Date(last.t+p.ly*YEAR_MS).getFullYear():''),p.name+' '+dist,p.name];
+    done:for(const txt of forms)for(const side of[1,-1]){
+      const tw=cx.measureText(txt).width,bx=side>0?p.x+6*d:p.x-6*d-tw,box=[bx-2*d,p.y-f*.7,bx+tw+2*d,p.y+f*.7];
+      if(hit(box))continue;
+      placed.push(box);lab(txt,bx,p.y,p.name==='Proxima Centauri'?1:.72);break done;
+    }
+  }
+  cx.restore();
+}
+// Un grido: una riga di bit alta otto celle, all'altezza della distanza che ha davvero percorso
+function strip(c,w,h,d,y,rgb,alpha,full){
+  const g=geo(w,h,d),b=bytesOf(c),cw=(g.xr-g.xl)/Math.max(140,b.length),x0=(w-b.length*cw)/2;
+  if(full){
+    const ch=2*d;
+    for(let i=0;i<b.length;i++)for(let k=0;k<8;k++){cx.fillStyle=`rgba(${rgb},${((b[i]>>(7-k))&1?.95:.12)*alpha})`;cx.fillRect(x0+i*cw,y-8*ch+k*ch,Math.max(1,cw-.5),ch-.5)}
+  }else{
+    for(let i=0;i<b.length;i++){let n=0;for(let v=b[i];v;v>>=1)n+=v&1;cx.fillStyle=`rgba(${rgb},${(.15+.1*n)*alpha})`;cx.fillRect(x0+i*cw,y-d,Math.max(1,cw-.5),d)}
+  }
+}
+let chartA=0;
 // Se un fotogramma fallisce, il successivo parte lo stesso: l'opera non si ferma mai.
 function frame(now){requestAnimationFrame(frame);try{draw(now)}catch(e){}}
 function draw(now){
-  const w=cv.width,h=cv.height,d=Math.min(2,devicePixelRatio||1),calm=still.matches;
+  const w=cv.width,h=cv.height,d=Math.min(2,devicePixelRatio||1),calm=still.matches,g=geo(w,h,d);
   cx.fillStyle='#020203';cx.fillRect(0,0,w,h);
 
-  // Il cielo: ogni grido lanciato da questo telefono resta come una stella
-  for(const s of stars){
-    const tw=calm?.7:.55+.3*Math.sin(now/2100+(s.t%97));
-    if(s===last)disc(s.x*w,s.y*h,9*d,K.join(),.25);
-    cx.fillStyle=`rgba(${K.join()},${tw})`;cx.beginPath();cx.arc(s.x*w,s.y*h,(s===last?2.1:1.5)*d,0,7);cx.fill();
-  }
-
-  // La luce sotto il dito
+  // La luce sotto il dito rivela la mappa
   if(hold){
     const e=now-hold.t;glow=Math.min(1,e/HOLD_MS);
     while(hold.tick<TICKS.length&&e>=TICKS[hold.tick]){hold.tick++;if(!calm)ripples.push({t:now,x:gx,y:gy})}
-    if(glow>=1)wake();
+    if(glow>=1){chartA=1;wake()}
   }else if(state==='idle')glow=Math.max(0,glow-.035);
-  else if(state!=='compose')glow=Math.max(0,glow-.02);
-  if(glow>0){
-    const soft=state==='compose'?.45:1;
-    disc(gx*w,gy*h,w*(calm?.55:.16+.5*glow),W.join(),.55*glow*soft);
+  else glow=Math.max(0,glow-.02);
+  const target=state==='idle'?0:state==='compose'?.3:1;
+  chartA+=(target-chartA)*(calm?1:.07);
+  if(hold&&glow>0){cx.save();cx.beginPath();cx.arc(gx*w,gy*h,calm?Math.hypot(w,h):glow*glow*Math.hypot(w,h)*.9,0,7);cx.clip();chart(w,h,d,calm?glow:1);cx.restore()}
+  else chart(w,h,d,chartA);
+
+  // I gridi già lanciati da questo telefono: ognuno alla sua distanza vera, adesso
+  const wall=Date.now();
+  for(const c of stars){
+    if(c===last&&state==='readout')continue;
+    const s=(wall-c.t)/1000;strip(c,w,h,d,yOf(g,s),mix(W,K,warmth(s)).join(),state==='idle'?.8:.5,false);
   }
+  if(last&&state==='readout'){
+    const s=(wall-last.t)/1000,y=yOf(g,s),rgb=mix(W,K,warmth(s)).join();
+    cx.fillStyle=`rgba(${rgb},.28)`;cx.fillRect(g.xl,Math.round(y),g.xr-g.xl,1);
+    strip(last,w,h,d,y,rgb,1,true);
+  }
+  if(pending){const m=txStart?Math.max(0,calm?.6:morseLevel(now-txStart)):0;strip(pending,w,h,d,g.base,W.join(),.3+.7*m,true)}
+
+  if(glow>0)disc(gx*w,gy*h,w*(calm?.55:.16+.5*glow),W.join(),.5*glow*(state==='idle'?1:.5));
   // Onde: quello che su Android si sente nella mano, qui si vede
   ripples=ripples.filter(r=>now-r.t<900);
-  for(const r of ripples){const k=(now-r.t)/900;cx.strokeStyle=`rgba(${W.join()},${.5*(1-k)})`;cx.lineWidth=1.5*d;cx.beginPath();cx.arc(r.x*w,r.y*h,w*(.06+.5*k),0,7);cx.stroke()}
-  // Il risveglio
-  if(bloom){const k=Math.max(0,(now-bloom.t)/1100);if(k>=1)bloom=null;else if(!calm){cx.strokeStyle=`rgba(${W.join()},${.6*(1-k)})`;cx.lineWidth=2.5*d;cx.beginPath();cx.arc(gx*w,gy*h,Math.hypot(w,h)*k,0,7);cx.stroke()}}
+  for(const r of ripples){const k=Math.max(0,(now-r.t)/900);cx.strokeStyle=`rgba(${W.join()},${.45*(1-k)})`;cx.lineWidth=d;cx.beginPath();cx.arc(r.x*w,r.y*h,w*(.06+.5*k),0,7);cx.stroke()}
+  if(bloom){const k=Math.max(0,(now-bloom.t)/1100);if(k>=1)bloom=null;else if(!calm){cx.strokeStyle=`rgba(${W.join()},${.5*(1-k)})`;cx.lineWidth=1.5*d;cx.beginPath();cx.arc(gx*w,gy*h,Math.hypot(w,h)*k,0,7);cx.stroke()}}
 
-  // Morse: luce morbida, mai più di 2,3 lampi al secondo
+  // Morse: la luce parte dalla Terra, morbida, mai più di 2,3 lampi al secondo. Sotto, il segnale disegnato.
   if(txStart){
-    const e=now-txStart;
-    const m=e<0?0:calm?.5*Math.min(1,e/500):morseLevel(e);
-    if(m>0){const g=cx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*.75);g.addColorStop(0,`rgba(${W.join()},${.5*m})`);g.addColorStop(1,`rgba(${W.join()},${.14*m})`);cx.fillStyle=g;cx.fillRect(0,0,w,h)}
+    const e=now-txStart,m=e<0?0:calm?.5*Math.min(1,e/500):morseLevel(e);
+    if(m>0){const gr=cx.createRadialGradient(w/2,g.base,0,w/2,g.base,Math.max(w,h)*.8);gr.addColorStop(0,`rgba(${W.join()},${.5*m})`);gr.addColorStop(1,`rgba(${W.join()},${.12*m})`);cx.fillStyle=gr;cx.fillRect(0,0,w,h)}
     slab.style.setProperty('--m',m.toFixed(3));
     glyphs.forEach((el,i)=>el.classList.toggle('on',e>=ONS[i][0]&&e<ONS[i][1]+REL));
-  }
-
-  // Il grido sale: caldo alla partenza, freddo in lontananza
-  if(shot){
-    const k=Math.max(0,Math.min(1,(now-shot.s)/RISE_MS)),e=1-(1-k)**3;
-    const sx=.5+(shot.star.x-.5)*e,sy=.56+(shot.star.y-.56)*e,rgb=mix(W,K,k).join();
-    cx.strokeStyle=`rgba(${rgb},${.35*(1-k)})`;cx.lineWidth=2*d;cx.beginPath();cx.moveTo(.5*w,.56*h);cx.lineTo(sx*w,sy*h);cx.stroke();
-    disc(sx*w,sy*h,(60-48*k)*d,rgb,.9);
-    if(k>=1)land(shot.star);
+    const ty=h*.70,amp=16*d;
+    cx.strokeStyle='rgba(239,231,218,.18)';cx.lineWidth=1;cx.beginPath();cx.moveTo(g.xl,ty+.5);cx.lineTo(g.xr,ty+.5);cx.stroke();
+    cx.strokeStyle=`rgba(${W.join()},.95)`;cx.lineWidth=1.5*d;cx.beginPath();
+    const end=Math.min(TOTAL+REL,Math.max(0,e));
+    for(let q=0;q<=end;q+=8){const x=g.xl+(g.xr-g.xl)*q/(TOTAL+REL),y=ty-morseLevel(q)*amp;q?cx.lineTo(x,y):cx.moveTo(x,y)}
+    cx.stroke();
   }
 
   if(state==='readout')readout(false);
