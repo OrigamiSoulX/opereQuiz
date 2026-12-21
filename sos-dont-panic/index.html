@@ -49,36 +49,38 @@ button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px soli
 /* Testi e comandi: si vede solo ciò che serve in quel momento */
 #bar{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));transition:opacity .6s}
 #bar strong{font-weight:500;font-size:18px;letter-spacing:.06em}
-#bar span{flex:1;color:var(--dim);font-size:14px}
-.ghost{background:none;border:1px solid rgb(255 255 255/.3);color:var(--ink);padding:0 16px;font-size:14px;white-space:nowrap}
-.go{background:var(--warm);border:0;color:#1a120a;padding:0 22px;font-weight:500}
+#bar span{flex:1;color:var(--dim);font:11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.ghost{background:none;border:1px solid rgb(255 255 255/.3);color:var(--ink);padding:0 15px;font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.go{background:var(--warm);border:0;color:#1a120a;padding:0 20px;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .go:disabled{opacity:.4;cursor:default}
 #hint,#tools,#composer,#tx,#readout{position:absolute;z-index:2;left:8%;right:8%;display:none}
 #hint{top:66%;text-align:center;pointer-events:none;gap:6px;animation:fade 5s ease-in-out infinite}
-#hint b{font-weight:400;font-size:16px;letter-spacing:.02em}
+#hint b{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 #hint span{font-size:13px;color:var(--dim)}
 @keyframes fade{0%,100%{opacity:.4}50%{opacity:.95}}
 #tools{bottom:calc(46px + env(safe-area-inset-bottom));justify-content:center;gap:8px;flex-wrap:wrap}
 #msg{position:absolute;z-index:2;left:8%;right:8%;bottom:calc(100px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--warm)}
 #note{position:absolute;z-index:2;left:4%;right:4%;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--dim);pointer-events:none;transition:opacity .6s}
 #composer{top:max(13%,72px);gap:12px}
-#composer label{font-size:15px;color:var(--warm)}
+#composer label{font:11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
 #bits{display:block;width:100%;height:32px}
 #meta{font:11px/1.3 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums;margin-top:-6px}
+#hex{font:10px/1.3 var(--mono);color:rgb(185 176 162/.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-8px}
 textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(14 13 12/.9);border:1px solid rgb(255 214 160/.45);border-radius:14px;padding:12px;resize:none;user-select:text;-webkit-user-select:text}
 .row{display:flex;gap:10px;justify-content:space-between;align-items:center}
-#count{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+#count{font:11px/1 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
 #tx{top:74%;text-align:center;gap:10px;justify-items:center}
 #glyphs{display:flex;gap:.5em;font-size:clamp(22px,7vw,32px);font-weight:500;line-height:1}
 #glyphs i{font-style:normal;color:rgb(255 214 160/.28);transition:color .09s}
 #glyphs i.on{color:var(--warm)}
 #glyphs i.gap{width:.35em}
-#tx span{font:11px/1.3 var(--mono);color:var(--dim);letter-spacing:.04em}
+#tx span{font:11px/1.3 var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums}
 #readout{top:63%;bottom:calc(30px + env(safe-area-inset-bottom));flex-direction:column;gap:8px;justify-content:flex-start}
 .rv{opacity:0;transition:opacity 1.4s}
 .rv.in{opacity:1}
 #km{display:grid;gap:2px}
-#km span{font:11px/1.3 var(--mono);color:var(--dim);letter-spacing:.04em}
+#km span{font:11px/1.3 var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+#tele{font:11px/1.3 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
 #km b{font:500 clamp(22px,7vw,34px)/1.05 var(--mono);color:var(--cold);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #eta{font-size:13.5px;line-height:1.42;color:var(--ink)}
 #dp{display:grid;gap:2px}
@@ -99,6 +101,12 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(14 13 1
 #about p{font-size:15px;line-height:1.5;color:var(--ink);max-width:34em}
 #about button{align-self:flex-start;margin-top:6px}
 
+/* Telefoni bassi: il blocco finale si stringe per stare tutto sullo schermo */
+@media (max-height:620px){
+  #readout{top:61.5%;gap:5px;bottom:calc(26px + env(safe-area-inset-bottom))}
+  #eta{font-size:12.5px;line-height:1.34}
+  #readout .ghost{min-height:40px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -124,6 +132,7 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(14 13 1
     <textarea id="cry" maxlength="140" rows="3" autocomplete="off"></textarea>
     <canvas id="bits" aria-hidden="true"></canvas>
     <p id="meta"></p>
+    <p id="hex" aria-hidden="true"></p>
     <div class="row"><span id="count">0/140</span><span class="row"><button type="button" class="ghost" id="cancel"></button><button type="submit" class="go" id="send" disabled></button></span></div>
   </form>
 
@@ -133,7 +142,7 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(14 13 1
   </div>
 
   <div id="readout">
-    <p id="km" class="rv"><span id="kmLab"></span><b id="kmN"></b></p>
+    <p id="km" class="rv"><span id="kmLab"></span><b id="kmN"></b><span id="tele"></span></p>
     <p id="eta" class="rv"></p>
     <div class="row rv"><p id="dp"><b>DON'T PANIC</b><span id="gloss"></span></p><button type="button" class="ghost" id="again"></button></div>
   </div>
@@ -165,7 +174,7 @@ it:{
   earth:"Terra",moon:"Luna",sun:"Sole",nep:"orbita di Nettuno",ly:"a.l.",lyear:"1 anno luce",
   ticks:["1 secondo luce","1 minuto luce","1 ora luce","1 giorno luce"],
   note:"Prototipo · nulla viene ancora trasmesso nello spazio",
-  tx:"Trasmissione in corso",
+  tx:"Trasmissione S.O.S.",pulse:"impulso",au:"UA",ra:"AR",day:"g",
   sndOn:"Suono: sì",sndOff:"Suono: no",torchOn:"Torcia: sì",torchOff:"Torcia: no",
   noTorch:"Qui la torcia non si può usare. Lampeggia lo schermo.",
   info:"Informazioni",close:"Chiudi",
@@ -189,7 +198,7 @@ en:{
   earth:"Earth",moon:"Moon",sun:"Sun",nep:"orbit of Neptune",ly:"ly",lyear:"1 light year",
   ticks:["1 light second","1 light minute","1 light hour","1 light day"],
   note:"Prototype · nothing is sent into space yet",
-  tx:"Transmitting",
+  tx:"Transmitting S.O.S.",pulse:"pulse",au:"AU",ra:"RA",day:"d",
   sndOn:"Sound: on",sndOff:"Sound: off",torchOn:"Torch: on",torchOff:"Torch: off",
   noTorch:"The torch cannot be used here. The screen flashes instead.",
   info:"About",close:"Close",
@@ -367,7 +376,12 @@ let kmShown=0;
 function readout(all){
   if(!last)return;
   const t=T[lang],now=Date.now();
-  if(all||!still.matches||now-kmShown>=1000){kmShown=now;$('kmN').textContent=fmt((now-last.t)/1000*C)+' km'}
+  if(all||!still.matches||now-kmShown>=1000){
+    kmShown=now;const sec=(now-last.t)/1000,km=sec*C,p=n=>String(Math.floor(n)).padStart(2,'0'),dd=Math.floor(sec/86400);
+    $('kmN').textContent=fmt(km)+' km';
+    // Tempo dal lancio e distanza in unità astronomiche (1 UA = distanza Terra-Sole)
+    $('tele').textContent=`T+ ${dd?dd+t.day+' ':''}${p(sec%86400/3600)}:${p(sec%3600/60)}:${p(sec%60)} · ${(km/149597870.7).toLocaleString(lang==='it'?'it-IT':'en-GB',{minimumFractionDigits:4,maximumFractionDigits:4})} ${t.au}`;
+  }
   if(!all)return;
   $('kmLab').textContent=t.kmLab;
   $('eta').textContent=t.eta(new Date(last.t+LY*YEAR_MS).getFullYear(),new Date(last.t+2*LY*YEAR_MS).getFullYear());
@@ -380,12 +394,21 @@ function drawBits(){
   const g=cvb.getContext('2d'),cw=cvb.width/Math.max(140,b.length),ch=cvb.height/8;
   for(let i=0;i<b.length;i++)for(let k=0;k<8;k++){g.fillStyle=(b[i]>>(7-k))&1?'rgba(255,214,160,.95)':'rgba(255,214,160,.13)';g.fillRect(i*cw,k*ch,Math.max(1,cw-.6),Math.max(1,ch-1))}
   $('meta').textContent=T[lang].meta([...cry.value].length,b.length);
+  $('hex').textContent=[...b].map(v=>v.toString(16).toUpperCase().padStart(2,'0')).join(' ');
 }
 
 /* ---------- Il gesto: tenere premuto ---------- */
 let hold=null,glow=0,gx=.5,gy=.5,ripples=[],bloom=null;
 function point(e){const r=slab.getBoundingClientRect();gx=(e.clientX-r.left)/r.width;gy=(e.clientY-r.top)/r.height}
+let sel='Proxima Centauri',lastPts=[];
+slab.dataset.sel=sel;
 slab.addEventListener('pointerdown',e=>{
+  if(state==='readout'&&!e.target.closest('button')){
+    const r=slab.getBoundingClientRect(),k=cv.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;
+    let best=null,bd=34*k;for(const p of lastPts){const q=Math.hypot(p.x-x,p.y-y);if(q<bd){bd=q;best=p}}
+    if(best){sel=best.name;slab.dataset.sel=sel;buzz(15)}
+    return;
+  }
   if(state!=='idle'||e.button||e.target.closest('button,#about'))return;
   if(sound)audioStart();
   point(e);hold={t:performance.now(),tick:0};
@@ -467,7 +490,7 @@ function disc(x,y,r,rgb,a){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addCol
 // Geometria della mappa. In alto: distanza lineare da 1 a 13 anni luce, le stelle vere.
 // In basso: righello logaritmico del tempo-luce, da un decimo di secondo a un anno. In fondo: la Terra.
 const LOGSPAN=Math.log10(LY_S)+1;
-function geo(w,h,d){const top=Math.max(h*.115,66*d),base=h*.60,H=base-top;return{top,base,yB0:top,yB1:top+H*.50,yA0:top+H*.56,yA1:base,xl:w*.06,xr:w*.94}}
+function geo(w,h,d){const top=Math.max(h*.13,80*d),base=h*.60,H=base-top;return{top,base,yB0:top,yB1:top+H*.50,yA0:top+H*.56,yA1:base,xl:w*.06,xr:w*.94}}
 function yOf(g,s){
   if(s>=LY_S)return g.yB1-(Math.min(LYMAX,s/LY_S)-1)/(LYMAX-1)*(g.yB1-g.yB0);
   return g.yA1-(Math.log10(Math.max(s,.1))+1)/LOGSPAN*(g.yA1-g.yA0);
@@ -491,29 +514,55 @@ function chart(w,h,d,a){
     cx.fillStyle=`rgba(185,176,162,${al})`;cx.textAlign=align||'left';cx.fillText(txt,x,y);
     if(keep){const tw=cx.measureText(txt).width,x0=align==='right'?x-tw:x;placed.push([x0-2*d,y-f*.7,x0+tw+2*d,y+f*.7])}
   };
-  // Le stelle vicine: righe a 5 e 10 anni luce
-  for(const ly of[5,10]){const y=yOf(g,ly*LY_S);line(y,.07);lab(`${ly} ${t.ly}`,g.xl,y-f*.75,.6,'left',true)}
+  const up=x=>x.toUpperCase(),tick=(y,len,al)=>{cx.strokeStyle=`rgba(239,231,218,${al})`;cx.beginPath();cx.moveTo(g.xl,Math.round(y)+.5);cx.lineTo(g.xl+len,Math.round(y)+.5);cx.stroke()};
+  // Cornice dello strumento
+  cx.strokeStyle='rgba(239,231,218,.5)';const c=8*d;
+  for(const[x,y,sx,sy]of[[g.xl,g.top,1,1],[g.xr,g.top,-1,1]]){cx.beginPath();cx.moveTo(x+.5,y+sy*c);cx.lineTo(x+.5,y+.5);cx.lineTo(x+sx*c,y+.5);cx.stroke()}
+  // Asse dell'ascensione retta: cresce verso sinistra, come nel cielo
+  for(const hr of[24,18,12,6,0]){
+    const x=g.xl+(1-hr/24)*(g.xr-g.xl);
+    cx.strokeStyle='rgba(239,231,218,.06)';cx.beginPath();cx.moveTo(Math.round(x)+.5,g.yB0);cx.lineTo(Math.round(x)+.5,g.yB1);cx.stroke();
+    lab((hr===24?t.ra+' ':'')+hr+'h',x,g.top-f*.95,.6,hr===24?'left':hr===0?'right':'center');
+  }
+  // Le stelle vicine: una tacca per ogni anno luce, righe a 5 e 10
+  for(let ly=1;ly<=LYMAX;ly++)tick(yOf(g,ly*LY_S),(ly%5?3:6)*d,.4);
+  for(const ly of[5,10]){const y=yOf(g,ly*LY_S);line(y,.07);lab(`${ly} ${up(t.ly)}`,g.xl+9*d,y-f*.75,.6,'left',true)}
   // Il salto di scala a un anno luce
-  line(g.yB1,.2,[2*d,4*d]);line(g.yA0,.2,[2*d,4*d]);lab(t.lyear,g.xl,(g.yB1+g.yA0)/2,.75);
-  // Il righello del tempo-luce
-  [1,60,3600,86400].forEach((s,i)=>{const y=yOf(g,s);line(y,.07);lab(t.ticks[i],g.xl,y-f*.75,.6)});
-  for(const[k,s]of MARKS){const y=yOf(g,s);cx.strokeStyle='rgba(255,214,160,.7)';cx.beginPath();cx.moveTo(g.xr-10*d,Math.round(y)+.5);cx.lineTo(g.xr,Math.round(y)+.5);cx.stroke();lab(`${t[k]} ${dur(s,loc)}`,g.xr-14*d,y,.85,'right')}
-  line(g.base,.45);lab(t.earth,g.xl,g.base+f*.95,.85);
+  line(g.yB1,.2,[2*d,4*d]);line(g.yA0,.2,[2*d,4*d]);lab(up(t.lyear),g.xl+9*d,(g.yB1+g.yA0)/2,.75);
+  // Il righello del tempo-luce: scala logaritmica, nove tacche per ogni decina
+  for(let k=-1;k<8;k++)for(let m=1;m<10;m++){const v=m*10**k;if(v<LY_S)tick(yOf(g,v),(m===1?6:3)*d,m===1?.45:.22)}
+  [1,60,3600,86400].forEach((s,i)=>{const y=yOf(g,s);line(y,.07);lab(up(t.ticks[i]),g.xl+9*d,y-f*.75,.6)});
+  for(const[k,s]of MARKS){const y=yOf(g,s);cx.strokeStyle='rgba(255,214,160,.7)';cx.beginPath();cx.moveTo(g.xr-10*d,Math.round(y)+.5);cx.lineTo(g.xr,Math.round(y)+.5);cx.stroke();lab(`${up(t[k])} ${dur(s,loc)}`,g.xr-14*d,y,.85,'right')}
+  line(g.base,.45);lab(up(t.earth),g.xr,g.base+f*.95,.85,'right');
   // Le stelle, alla loro ascensione retta e alla loro distanza
-  const pts=STARS.map(([name,ra,,ly,mag,sp])=>({name,ly,mag,x:g.xl+(1-ra/24)*(g.xr-g.xl),y:yOf(g,ly*LY_S),r:Math.max(.9,Math.min(3,2.6-mag*.16))*d,rgb:starRgb(sp)}));
+  const pts=STARS.map(([name,ra,dec,ly,mag,sp])=>({name,ra,dec,ly,mag,sp,x:g.xl+(1-ra/24)*(g.xr-g.xl),y:yOf(g,ly*LY_S),r:Math.max(.9,Math.min(3,2.6-mag*.16))*d,rgb:starRgb(sp)}));
+  lastPts=pts;
   for(const p of pts){
     if(p.mag<6)disc(p.x,p.y,p.r*4,p.rgb,.22);
     cx.fillStyle=`rgba(${p.rgb},.95)`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
   }
-  // Nomi: prima Proxima, poi le stelle più luminose. Se non c'è posto, il nome si accorcia o non compare.
+  // Nomi: prima la stella in mira, poi Proxima, poi le più luminose. Se non c'è posto, il nome si accorcia o non compare.
   const hit=b=>b[0]<g.xl-1||b[2]>g.xr+1||placed.some(p=>b[0]<p[2]&&b[2]>p[0]&&b[1]<p[3]&&b[3]>p[1]);
-  for(const p of pts.filter(p=>!/^G[lJ] /.test(p.name)).sort((a,b)=>(b.name==='Proxima Centauri')-(a.name==='Proxima Centauri')||a.mag-b.mag)){
-    const dist=p.ly.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2});
+  const rank=p=>p.name===sel?0:p.name==='Proxima Centauri'?1:2;
+  const num=(v,n)=>v.toLocaleString(loc,{minimumFractionDigits:n,maximumFractionDigits:n});
+  for(const p of pts.filter(p=>p.name===sel||!/^G[lJ] /.test(p.name)).sort((a,b)=>rank(a)-rank(b)||a.mag-b.mag)){
+    const aim=p.name===sel,dist=num(p.ly,2);
     const forms=[p.name+' '+dist+(last?' · '+new Date(last.t+p.ly*YEAR_MS).getFullYear():''),p.name+' '+dist,p.name];
-    done:for(const txt of forms)for(const side of[1,-1]){
-      const tw=cx.measureText(txt).width,bx=side>0?p.x+6*d:p.x-6*d-tw,box=[bx-2*d,p.y-f*.7,bx+tw+2*d,p.y+f*.7];
+    // La stella in mira mostra anche le sue coordinate, il tipo spettrale e la magnitudine
+    let extra=[''];
+    if(aim){
+      const rh=Math.floor(p.ra),rm=Math.round((p.ra-rh)*60),ad=Math.abs(p.dec),dg=Math.floor(ad),dm=Math.round((ad-dg)*60);
+      const co=`${t.ra} ${rh}h ${String(rm).padStart(2,'0')}m · DEC ${p.dec<0?'−':'+'}${dg}° ${String(dm).padStart(2,'0')}′`,sp=p.sp.replace(/\s+/g,'').replace(/\.+$/,'');
+      extra=[`${co} · ${sp} · MAG ${num(p.mag,2)}`,`${co} · ${sp}`,co,''];
+      const q=7*d,e=3*d;cx.strokeStyle='rgba(255,214,160,1)';cx.lineWidth=1.2*d;
+      for(const[sx,sy]of[[1,1],[1,-1],[-1,1],[-1,-1]]){cx.beginPath();cx.moveTo(p.x+sx*q,p.y+sy*(q-e));cx.lineTo(p.x+sx*q,p.y+sy*q);cx.lineTo(p.x+sx*(q-e),p.y+sy*q);cx.stroke()}
+      cx.lineWidth=1;
+    }
+    const off=(aim?11:6)*d;
+    done:for(const txt of forms)for(const ex of extra)for(const side of[1,-1]){
+      const tw=Math.max(cx.measureText(txt).width,cx.measureText(ex).width),bx=side>0?p.x+off:p.x-off-tw,box=[bx-2*d,p.y-f*.7,bx+tw+2*d,p.y+f*(ex?2.1:.7)];
       if(hit(box))continue;
-      placed.push(box);lab(txt,bx,p.y,p.name==='Proxima Centauri'?1:.72);break done;
+      placed.push(box);lab(txt,bx,p.y,aim||p.name==='Proxima Centauri'?1:.72);if(ex)lab(ex,bx,p.y+f*1.4,.75);break done;
     }
   }
   cx.restore();
@@ -561,6 +610,12 @@ function draw(now){
   if(pending){const m=txStart?Math.max(0,calm?.6:morseLevel(now-txStart)):0;strip(pending,w,h,d,g.base,W.join(),.3+.7*m,true)}
 
   if(glow>0)disc(gx*w,gy*h,w*(calm?.55:.16+.5*glow),W.join(),.5*glow*(state==='idle'?1:.5));
+  if(hold){
+    const x=gx*w,y=gy*h,R=46*d;
+    cx.lineWidth=1;cx.strokeStyle=`rgba(${W.join()},.25)`;cx.beginPath();cx.arc(x,y,R,0,7);cx.stroke();
+    for(let i=0;i<4;i++){const a=i*Math.PI/2;cx.beginPath();cx.moveTo(x+Math.cos(a)*(R+5*d),y+Math.sin(a)*(R+5*d));cx.lineTo(x+Math.cos(a)*(R+12*d),y+Math.sin(a)*(R+12*d));cx.stroke()}
+    cx.lineWidth=2*d;cx.strokeStyle=`rgba(${W.join()},.95)`;cx.beginPath();cx.arc(x,y,R,-Math.PI/2,-Math.PI/2+Math.PI*2*glow);cx.stroke();
+  }
   // Onde: quello che su Android si sente nella mano, qui si vede
   ripples=ripples.filter(r=>now-r.t<900);
   for(const r of ripples){const k=Math.max(0,(now-r.t)/900);cx.strokeStyle=`rgba(${W.join()},${.45*(1-k)})`;cx.lineWidth=d;cx.beginPath();cx.arc(r.x*w,r.y*h,w*(.06+.5*k),0,7);cx.stroke()}
@@ -572,6 +627,7 @@ function draw(now){
     if(m>0){const gr=cx.createRadialGradient(w/2,g.base,0,w/2,g.base,Math.max(w,h)*.8);gr.addColorStop(0,`rgba(${W.join()},${.5*m})`);gr.addColorStop(1,`rgba(${W.join()},${.12*m})`);cx.fillStyle=gr;cx.fillRect(0,0,w,h)}
     slab.style.setProperty('--m',m.toFixed(3));
     glyphs.forEach((el,i)=>el.classList.toggle('on',e>=ONS[i][0]&&e<ONS[i][1]+REL));
+    const n=ONS.filter(([a])=>e>=a).length,txt=`${T[lang].tx} · ${T[lang].pulse} ${n}/9`;if($('txLabel').textContent!==txt)$('txLabel').textContent=txt;
     const ty=h*.70,amp=16*d;
     cx.strokeStyle='rgba(239,231,218,.18)';cx.lineWidth=1;cx.beginPath();cx.moveTo(g.xl,ty+.5);cx.lineTo(g.xr,ty+.5);cx.stroke();
     cx.strokeStyle=`rgba(${W.join()},.95)`;cx.lineWidth=1.5*d;cx.beginPath();

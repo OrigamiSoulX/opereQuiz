@@ -27,6 +27,10 @@ d'aiuto all'universo e lo guarda partire. È una sola pagina web (`index.html` +
 | L'altezza della riga | secondi passati dal lancio × velocità della luce, in tempo reale | orologio del telefono |
 | Il colore della riga | la distanza: caldo alla Terra, freddo da un anno luce in poi | calcolo |
 | L'anno accanto a ogni stella | l'anno in cui il grido sarà lontano quanto quella stella | data del lancio + distanza |
+| I byte in esadecimale sotto il testo | gli stessi byte, scritti come li scriverebbe uno strumento | quello che la persona scrive |
+| "T+ 00:00:09 · 0,0195 UA" | tempo dal lancio e distanza in unità astronomiche | orologio del telefono |
+| La mira su una stella | ascensione retta, declinazione, tipo spettrale e magnitudine di quella stella; all'inizio è su Proxima, toccando un'altra stella si sposta | catalogo HYG v4.1 |
+| L'arco intorno al dito | quanto manca al risveglio: un giro completo = 1,2 secondi | tempo di pressione |
 | La linea a onde durante il Morse | il segnale S.O.S. che il telefono sta emettendo | lo stesso segnale che comanda luce, suono e vibrazione |
 
 Due scelte fatte a mano, dichiarate: Proxima Centauri è a 4,2465 anni luce (il catalogo dice 4,227) e una
@@ -41,7 +45,7 @@ distanza che quella luce percorrerebbe, non la prova che qualcuno possa riceverl
 | Livello | Scelta | Scopo emotivo |
 | --- | --- | --- |
 | Primo impatto | schermo nero, bordo caldo che respira piano | calma e mistero: l'oggetto sembra vivo ma non chiede nulla |
-| Primo impatto | numeri piccoli e precisi, niente decorazioni | fiducia: sembra uno strumento, quindi quello che mostra è vero |
+| Primo impatto | cornice, righelli e numeri piccoli da strumento di missione, niente decorazioni | fiducia e straniamento: sembra uno strumento spaziale, quindi quello che mostra è vero |
 | Gesto | tenere premuto, non toccare | impegno: per svegliarlo ci vuole un atto voluto, come una mano posata sulla pietra |
 | Gesto | la luce sotto il dito rivela la mappa; battiti che accelerano | il telefono risponde al corpo: il cielo compare perché lo stai toccando |
 | Gesto | scrivere e vedere il testo diventare bit | distacco: le parole smettono di essere tue e diventano segnale |
@@ -73,7 +77,7 @@ distanza che quella luce percorrerebbe, non la prova che qualcuno possa riceverl
 cd prova && node prova.js <cartella di uscita>
 ```
 
-30 controlli su telefoni simulati: gesto, 140 caratteri, conteggio di byte e bit, 9 impulsi S.O.S., mai 3 lampi
+33 controlli su telefoni simulati: gesto, 140 caratteri, conteggio di byte e bit, esadecimale, telemetria, mira su una stella, 9 impulsi S.O.S., mai 3 lampi
 al secondo, vibrazione in Morse, contatore, anni, grido che resta dopo il ricaricamento, inglese, schermo piccolo,
 "riduci movimento", tastiera, nessuna risorsa esterna. Vibrazione, torcia e suono veri si possono
 verificare solo su telefoni reali.

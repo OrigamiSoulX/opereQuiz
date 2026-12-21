@@ -84,6 +84,7 @@ function lampi(luce) {
   await p.fill('#cry', grido);
   const nb = Buffer.byteLength(grido, 'utf8');
   controlla((await p.textContent('#meta')) === `${grido.length} caratteri · ${nb} byte · ${nb * 8} bit`, `il grido diventa dato: ${grido.length} caratteri, ${nb} byte, ${nb * 8} bit`);
+  controlla((await p.textContent('#hex')) === [...Buffer.from(grido, 'utf8')].map(v => v.toString(16).toUpperCase().padStart(2, '0')).join(' '), 'sotto compaiono i byte del testo in esadecimale');
   await p.screenshot({ path: path.join(out, '3-scrivi.png') });
   await p.evaluate(() => { window.__vib = []; });
   await p.click('#send');
@@ -102,12 +103,19 @@ function lampi(luce) {
   const km1 = await p.textContent('#kmN'); await p.waitForTimeout(1000); const km2 = await p.textContent('#kmN');
   const num = s => parseInt(s.replace(/\D/g, ''), 10);
   controlla(num(km2) - num(km1) > 250000 && num(km2) - num(km1) < 350000, `il contatore sale di circa 299.792 km al secondo (${km1} → ${km2})`);
+  controlla(/^T\+ 00:00:\d\d · 0,0\d{3} UA$/.test(await p.textContent('#tele')), `telemetria: tempo dal lancio e distanza in unità astronomiche (${await p.textContent('#tele')})`);
   const anno = new Date(Date.now() + 4.2465 * 365.25 * 864e5).getFullYear(), anno2 = new Date(Date.now() + 2 * 4.2465 * 365.25 * 864e5).getFullYear();
   controlla((await p.textContent('#eta')).includes(String(anno)), `anno di arrivo alla distanza di Proxima: ${anno}`);
   controlla((await p.textContent('#eta')).includes(String(anno2)), `anno minimo per una risposta: ${anno2}`);
   await p.waitForTimeout(7000);
   controlla(await p.evaluate(() => getComputedStyle(document.querySelector('#dp').parentElement).opacity === '1'), 'alla fine compare DON\'T PANIC');
   await p.screenshot({ path: path.join(out, '6-dont-panic.png') });
+  // Tocco su Sirio: ascensione retta 6,752 ore, 8,601 anni luce
+  const sb = await p.locator('#slab').boundingBox(), cima = Math.max(sb.height * .13, 80), fondo = sb.height * .6, yB1 = cima + (fondo - cima) * .5;
+  await p.mouse.click(sb.x + sb.width * (.06 + (1 - 6.752 / 24) * .88), sb.y + yB1 - (8.601 - 1) / 12 * (yB1 - cima));
+  controlla(await p.evaluate(() => document.getElementById('slab').dataset.sel) === 'Sirius', 'toccando una stella la mira si sposta su di lei (Sirio)');
+  await p.waitForTimeout(200);
+  await p.screenshot({ path: path.join(out, '7-mira-sirio.png') });
   await p.click('#again');
   controlla(await stato(p) === 'idle', '"Un altro grido" riporta al monolite');
   await p.reload(); await p.waitForTimeout(400);
@@ -116,7 +124,7 @@ function lampi(luce) {
   controlla((await p.textContent('#hintMain')) === 'Press and hold the monolith' && (await p.textContent('#note')).includes('Prototype'), 'il pulsante EN cambia tutti i testi in inglese');
   await p.click('#info');
   controlla(await p.isVisible('#about') && (await p.textContent('#aboutBody')).includes('prototype'), 'la scheda informazioni spiega che è un prototipo');
-  await p.screenshot({ path: path.join(out, '7-informazioni-en.png') });
+  await p.screenshot({ path: path.join(out, '8-informazioni-en.png') });
   await p.click('#closeAbout');
   controlla(t.errori.length === 0, `nessun errore nella pagina ${t.errori.join(' | ')}`);
   controlla(t.esterne.length === 0, `nessuna risorsa esterna: la pagina funziona da sola ${t.esterne.join(' ')}`);
@@ -135,7 +143,7 @@ function lampi(luce) {
     return { fuori: r.some(x => x.top < s.top + 60 || x.bottom > n.top + 1 || x.right > s.right), sovrapposti: r.some((x, i) => i && x.top < r[i - 1].bottom - 1) };
   });
   controlla(!dentro.fuori && !dentro.sovrapposti, 'su uno schermo piccolo (320 × 568) tutti i testi finali ci stanno');
-  await p.screenshot({ path: path.join(out, '8-iphone-piccolo-en.png') });
+  await p.screenshot({ path: path.join(out, '9-iphone-piccolo-en.png') });
   controlla(t.errori.length === 0, `nessun errore nella pagina ${t.errori.join(' | ')}`);
   await t.ctx.close();
 
@@ -153,7 +161,7 @@ function lampi(luce) {
   t = await apri(browser, url, { viewport: { width: 1280, height: 800 }, locale: 'it-IT' }); p = t.page;
   await p.focus('#slab'); await p.keyboard.press('Enter');
   controlla(await stato(p) === 'compose', 'con Invio il monolite si sveglia anche senza toccare');
-  await p.screenshot({ path: path.join(out, '9-computer.png') });
+  await p.screenshot({ path: path.join(out, '10-computer.png') });
   await t.ctx.close();
 
   await browser.close(); server.close();
