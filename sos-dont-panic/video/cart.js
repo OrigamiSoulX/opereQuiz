@@ -1,0 +1,16 @@
+// I cartelli e le didascalie del video, in inglese
+const{chromium}=require('playwright');const fs=require('fs');const R=__dirname+'/../caratteri/',DIR=process.env.SOS_OUT||'/tmp/sos-video';fs.mkdirSync(DIR,{recursive:true});const f=n=>'data:font/woff2;base64,'+fs.readFileSync(R+n+'.woff2').toString('base64');
+const css=`<style>@font-face{font-family:M;src:url(${f('major-mono')})}@font-face{font-family:K;src:url(${f('kode-mono')})}@font-face{font-family:S;src:url(${f('sos-stelle')})}@font-face{font-family:L;src:url(${f('sos-stelle-luci')})}
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;color:#e9e5dd;font:26px/1.5 K;position:relative;overflow:hidden}.c{position:absolute;left:110px;width:520px;top:50%;transform:translateY(-50%)}.c b{display:block;font:400 40px/1.3 M;margin-bottom:18px;color:#fff}.c p{color:#b9b4aa}
+.p{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:26px;background:#000}.t{font:92px/1.15 S;position:relative}.t i{position:absolute;inset:0;font-family:L;font-style:normal;color:#fff}.p small{font-size:21px;line-height:1.6;color:#a9a59d;max-width:1600px}
+.n{position:absolute;left:110px;bottom:60px;font-size:19px;color:#8f8b83}</style>`;
+const tit=t=>{const C=['#c86bff','#6ba8ff','#5ff0e0','#6bff8f','#e6ff5c','#ffb35c','#ff6b8f'];let k=0;return `<div class=t>${[...t].map(c=>`<span style="color:${C[k++%7]};text-shadow:0 0 18px ${C[(k-1)%7]}">${c}</span>`).join('')}<i>${t}</i></div>`};
+const cap=(a,b)=>`<div class=c><b>${a}</b><p>${b}</p></div>`;
+const V={apre:`<div class=p>${tit("S.O.S.")}${tit("Don't Panic")}<p>An interactive artwork for your phone</p><p>Pierluigi Loffredo</p><small>Warning: strong light and fast images.<br>Please do not watch if you have photosensitive epilepsy.</small></div>`,
+chiude:`<div class=p>${tit("S.O.S.")}${tit("Don't Panic")}<p>Pierluigi Loffredo</p><small>Working prototype for web browsers. No message is sent into space by radio yet.</small><small>Sounds: NASA/CXC/SAO (K. Arcand), SYSTEM Sounds (M. Russo, A. Santaguida)<br>Images: NASA, Cleveland Museum of Art, iNaturalist, Library of Congress, Wellcome Collection (some CC BY 4.0)<br>Sky data: HYG catalogue, 2MASS Redshift Survey, Sloan Digital Sky Survey</small></div>`,
+nota:`<div class=n>Screen recording of the prototype</div>`,
+c1:cap('The phone is a monolith','Every bubble is an imagined universe. Press and hold one.'),c2:cap('Write a cry for help','The letters are constellations. The keyboard is a web of light around a black hole.'),
+c3:cap('The phone sends S.O.S.','Morse code, with light, sound and vibration. Between the signals: Earth, nature and human history.'),
+c4:cap('The view leaves Earth','It moves faster than light. The cry does not: its coloured ring grows at the real speed of light.'),
+c5:cap('Every dot is a galaxy','44,782 real galaxies, measured by telescopes.'),c6:cap('Is anyone listening?','A scientific estimate, and an honest answer.')};
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});for(const k in V){await p.setContent(css+V[k]);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(150);await p.screenshot({path:DIR+'/t_'+k+'.png',omitBackground:true})}await b.close()})()

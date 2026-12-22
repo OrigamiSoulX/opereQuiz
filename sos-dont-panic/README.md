@@ -236,6 +236,24 @@ salita di almeno 70 ms, vibrazione in Morse, km del grido, frasi al centro che s
 torcia (finta), versione calma, "riduci movimento", tastiera fisica, nessuna risorsa esterna. Vibrazione, torcia, suono e fluidità veri
 si possono verificare solo su telefoni reali.
 
+## Video per il bando
+
+`media/video-bando.mp4`: 1 minuto e 54 secondi, 1920×1080, didascalie in inglese, suono vero dell'opera. È una sola
+ripresa del prototipo al computer, fotogramma per fotogramma: **non dimostra** la fluidità su un telefono vero.
+Lampi misurati con `video/lampi.py` (stima, non uno strumento certificato): al massimo il 2,6% dello schermo del
+telefono supera i 3 lampi al secondo; il limite usato è il 25%.
+
+Per rifarlo (per esempio per aggiungere un nome):
+
+```
+export SOS_OUT=/tmp/sos-video
+node video/cart.js                      # cartelli e didascalie
+node video/film.js audio                # suono, in tempo reale
+node video/film.js video 30 finale      # immagini, circa 4 minuti
+bash video/monta.sh /tmp/sos-video/video.mp4
+python3 video/lampi.py /tmp/sos-video/video.mp4
+```
+
 ## Punti aperti
 
 - Link pubblico su Vercel, poi il QR code definitivo.
