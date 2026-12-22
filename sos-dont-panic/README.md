@@ -14,7 +14,7 @@ in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 1. Schermo nero, nessun simbolo al centro. La lastra è una membrana tesa che vibra appena: le linee che restano ferme disegnano S, O, S nell'alfabeto di onde. L'invito "Tieni premuto" compare solo dopo qualche secondo.
 2. Tieni premuto per 1,2 secondi: le onde partono dal dito e si accendono. Poi una goccia si apre dal dito e mostra la scena nuova.
 3. Si apre un occhio: è la tastiera. Nell'iride, dentro ci sono le vocali, fuori le consonanti in ordine alfabetico. Mentre scrivi, le lettere più probabili si dilatano e si accendono; sopra l'occhio compaiono tre parole. Nella pupilla cresce il grido nell'alfabeto di onde. Un tocco sulla pupilla è lo spazio. **Tenuta premuta, la pupilla si dilata, inghiotte lo schermo e lancia**: è lo stesso gesto dell'inizio. Il grido è lungo al massimo 140 caratteri.
-4. Il telefono trasmette "S.O.S." in Morse tre volte, per 26 secondi, con lo schermo alla massima luce che una pagina web può dare e, se scelta, con la torcia. Dalla pupilla si apre un cerchio che non si sposta più: dentro corrono circa duecento immagini, da 3 a 12 al secondo, dal microbo alla galassia. Cambia tutto, il cerchio resta. A ogni impulso intorno al cerchio tutto diventa bianco. Alla fine tutto si chiude nel punto da cui parte il viaggio.
+4. Il telefono trasmette "S.O.S." in Morse tre volte, per 25 secondi, e, se scelta, con la torcia. Dalla pupilla si apre la prima immagine. Poi corrono circa centocinquanta fotografie nitide a tutto schermo, con tagli netti e a tempo: due per ogni punto del Morse, uno solo nelle pause, una raffica a 12 al secondo tra un S.O.S. e l'altro. Si va dal microbo alla galassia: cambia tutto, il cerchio resta al suo posto. A ogni impulso la luce della foto sale al massimo e l'immagine dà un piccolo colpo in avanti. Alla fine tutto si chiude nel punto da cui parte il viaggio.
 5. Il grido è un cerchio di colori, un arco per ogni lettera: si allarga alla velocità della luce e supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta: Sole, orbita di Nettuno, un anno luce di vuoto, le stelle vicine, mille anni luce. Il colore dello spazio fa il giro dei nove colori. Sullo schermo ci sono solo la grafica e i nomi dei luoghi. Tre frasi compaiono al centro, una alla volta, e svaniscono.
 6. Alla fine, al centro, il titolo: **DON'T PANIC**, e poi la stessa frase in italiano, francese, tedesco, spagnolo e portoghese, una alla volta, ognuna nel suo colore. Poi resta il cielo, che si può girare con un dito, e due parole: "Un altro grido" e "Attestato".
 
@@ -125,7 +125,7 @@ le stelle ci sono ma non sono nel catalogo.
 | Risveglio | si apre l'occhio, compaiono le stelle | quattro note che salgono | cinque colpi |
 | Scrivere | la cellula si accende, le lettere probabili si dilatano, il grido cresce nella pupilla | una nota scelta dal byte | un tocco |
 | Lanciare | la pupilla si dilata e inghiotte lo schermo | tono che sale | tre colpi |
-| Morse | circa duecento immagini intorno a un cerchio fermo; a ogni impulso lo schermo diventa quasi tutto bianco, e la torcia si accende | nota pura, crepitio, un tocco a ogni immagine che diventa un fremito | S.O.S. tre volte |
+| Morse | circa centocinquanta fotografie nitide, tagli netti a tempo; a ogni impulso la luce della foto sale al massimo, e la torcia si accende | nota pura, crepitio, un colpo di tamburo a ogni impulso, un tocco secco a ogni taglio | S.O.S. tre volte |
 | Viaggio | il cerchio del grido si allarga, lo sguardo vola | la sonificazione di Perseo; una nota sempre più grave a ogni distanza | un tocco a ogni distanza |
 | Don't Panic | un piccolo scatto di gioia | quattro note, poi il centro della Via Lattea | due colpi |
 
@@ -174,9 +174,9 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 ## Sicurezza e accessibilità
 
 - **Avviso all'inizio**: compare prima di tutto, con la "Versione calma" a un tocco.
-- **Lampi del Morse**: unità di 270 ms, quindi meno di 2 al secondo (limite: 3). La luce sale in 70 ms e scende in 110 ms. La torcia segue lo stesso ritmo.
-- **Quanta luce**: la luminanza media dello schermo durante la trasmissione è circa 0,40 su 1 (prima era 0,045: nove volte tanto); nei picchi arriva a 0,85.
-- **Immagini veloci**: cambiano fino a 12 volte al secondo, hanno tutte la stessa luce di partenza e ognuna si scioglie nella successiva. Misura fotogramma per fotogramma con la regola WCAG 2.3.1, su tre scelte casuali: la zona che supera i 3 lampi al secondo occupa dal 6% al 12% della finestra di riferimento (limite: 25%); lampi rossi fino al 14%. Una versione ancora più forte arrivava al 47% ed è stata scartata. **È una misura nostra, non una certificazione**: prima di una mostra conviene un controllo con uno strumento riconosciuto (PEAT o Harding) e un avviso all'ingresso.
+- **Lampi del Morse**: unità di 250 ms, quindi 2 al secondo (limite: 3). La luce sale in 70 ms e scende in 100 ms. La torcia segue lo stesso ritmo.
+- **Quanta luce**: la luminanza media dello schermo durante la trasmissione è circa 0,48 su 1; nei picchi arriva a 0,90. La luce moltiplica la foto: non la copre di bianco, quindi il dettaglio resta.
+- **Immagini veloci**: cambiano fino a 12 volte al secondo, con tagli netti. Le foto sono pareggiate nella luce (`dati/luce.py`). In più **l'opera si misura da sola**: prima di trasmettere simula ogni taglio con la regola WCAG 2.3.1 e sceglie l'immagine che non supera il limite; se non ce n'è una adatta, il taglio salta. Misura fotogramma per fotogramma su tre scelte casuali: la zona che supera i 3 lampi al secondo occupa dal 12% al 16% della finestra di riferimento (limite: 25%); lampi rossi sotto l'1%. Senza questa scelta si arrivava al 63%. **È una misura nostra, non una certificazione**: prima di una mostra conviene un controllo con uno strumento riconosciuto (PEAT o Harding) e un avviso all'ingresso.
 - **Versione calma e «Riduci movimento»**: niente lampi e niente immagini veloci (i nove colori si accendono una volta, piano), niente tremolio, niente volo: il cielo intero compare subito, e la membrana e l'occhio stanno fermi.
 - **Suono**: parte al primo tocco; si regola con il volume del telefono.
 - **Colore**: nessuna informazione passa solo dal colore. Le lettere sono scritte nelle cellule, i luoghi hanno un nome.
@@ -191,11 +191,9 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 | Vibrazione | sì | no: restano luce e suono |
 | Suono | sì | sì; **da provare** con il telefono in silenzioso |
 | Torcia vera insieme al Morse | sì, con il permesso della fotocamera; **da provare su un telefono vero** | solo se quel Safari dichiara di conoscere la torcia; **da verificare**. Altrimenti lampeggia lo schermo |
-| Più bianco del bianco (HDR) | tentativo: un'immagine HDR sopra il bianco; **da provare** | tentativo; **da provare** |
 
 **Luminosità e torcia, cosa può fare una pagina web.** Non può alzare la luminosità del telefono: per questo la
-soglia chiede di metterla al massimo. Può riempire lo schermo di bianco, e sugli schermi HDR può chiedere una
-luce più forte del bianco normale (`immagini/luce.png`). Non può accendere la torcia da sola appena si apre
+soglia chiede di metterla al massimo. Può mostrare immagini molto chiare. Non può accendere la torcia da sola appena si apre
 il QR code: il browser vuole un tocco e un "Consenti". Dopo il primo permesso, di solito, basta il tocco.
 Un'installazione con un telefono nostro può avere tutto già concesso.
 
@@ -206,8 +204,8 @@ cd prova && node prova.js <cartella di uscita>        # tutto
 node prova.js <cartella di uscita> 1                    # solo una parte, da 1 a 5
 ```
 
-55 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, avviso, gesto, occhio, lancio tenendo premuto, parole proposte,
-140 caratteri, almeno 120 immagini diverse in un grido, trasmissione a colori, S.O.S. tre volte, mai 3 lampi al secondo,
+56 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, avviso, gesto, occhio, lancio tenendo premuto, parole proposte,
+140 caratteri, almeno 120 immagini diverse in un grido, trasmissione a colori, S.O.S. tre volte, mai 3 lampi al secondo, tagli misurati prima di trasmettere,
 salita di almeno 70 ms, vibrazione in Morse, km del grido, frasi al centro che svaniscono, sguardo da
 3 secondi luce a mille anni luce, anni, titolo in più lingue, attestato, inglese, schermo piccolo,
 torcia (finta), versione calma, "riduci movimento", tastiera fisica, nessuna risorsa esterna. Vibrazione, torcia, suono e fluidità veri

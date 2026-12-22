@@ -127,12 +127,14 @@ function lampi(luce) {
   await aspetta(p, 'journey');
   const viste = await p.evaluate(() => +document.getElementById('slab').dataset.img);
   controlla(viste >= 120, `le immagini corrono: ${viste} diverse in un solo grido`);
+  const lampiZona = await p.evaluate(() => parseFloat(document.getElementById('slab').dataset.lampi));
+  controlla(lampiZona < .15, `prima di trasmettere l'opera misura i propri tagli: zona oltre 3 lampi al secondo ${(lampiZona * 100).toFixed(0)}% (limite 25%)`);
   const l = lampi(await p.evaluate(() => window.__luce));
   controlla(l.quanti === 27, `la luce fa 27 impulsi: S.O.S. tre volte (${l.quanti})`);
   controlla(l.minimo >= 334, `mai 3 lampi al secondo: tra due lampi passano almeno ${Math.round(l.minimo)} ms (${(1000 / l.minimo).toFixed(1)} al secondo)`);
   controlla(l.salto <= 1 / 60, `la luce sale e scende morbida: per accendersi del tutto impiega almeno ${Math.round(1 / l.salto)} ms`);
   const morse = (await p.evaluate(() => window.__vib)).find(v => Array.isArray(v) && v.length === 53);
-  controlla(!!morse && morse.filter((_, i) => i % 2 === 0).join() === Array(3).fill('270,270,270,810,810,810,270,270,270').join(), 'la vibrazione è S.O.S. in Morse, tre volte');
+  controlla(!!morse && morse.filter((_, i) => i % 2 === 0).join() === Array(3).fill('250,250,250,750,750,750,250,250,250').join(), 'la vibrazione è S.O.S. in Morse, tre volte');
   const c0 = await campo(p);
   await p.waitForTimeout(1400);
   await p.screenshot({ path: path.join(out, '5-luna.png') });

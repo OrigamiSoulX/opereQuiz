@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>S.O.S. – Don't Panic</title>
-<meta name="claude:search" content="Prototipo interattivo dell'opera di data art S.O.S. – Don't Panic. Lo schermo del telefono è un monolite nero che vibra: lo tieni premuto, si apre un occhio che è una tastiera, scrivi un grido d'aiuto all'universo di 140 caratteri, tieni premuta la pupilla, e il telefono trasmette S.O.S. in Morse con luce forte, torcia, circa duecento immagini intorno a un cerchio, suono e vibrazione. Poi lo sguardo si allontana tra 109.400 stelle vere fino a mille anni luce, e alla fine compare Don't Panic in più lingue. Italiano e inglese.">
+<meta name="claude:search" content="Prototipo interattivo dell'opera di data art S.O.S. – Don't Panic. Lo schermo del telefono è un monolite nero che vibra: lo tieni premuto, si apre un occhio che è una tastiera, scrivi un grido d'aiuto all'universo di 140 caratteri, tieni premuta la pupilla, e il telefono trasmette S.O.S. in Morse con luce forte, torcia, circa centocinquanta immagini a ritmo, suono e vibrazione. Poi lo sguardo si allontana tra 109.400 stelle vere fino a mille anni luce, e alla fine compare Don't Panic in più lingue. Italiano e inglese.">
 <meta name="description" content="Il telefono è il monolite. Tienilo premuto e lancia il tuo grido d'aiuto all'universo. / The phone is the monolith. Press and hold it, and send your cry for help to the universe.">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
@@ -90,8 +90,6 @@ textarea:focus-visible{outline:none}
 #gateWarn{font-size:19px;line-height:1.45;color:var(--ink)}
 #gateTip,#gateCam{font-size:14px;line-height:1.5;color:var(--dim)}
 .big{background:none;border:0;color:#fff;font:500 26px/1.2 var(--display);letter-spacing:.02em;padding:18px 26px;margin-top:20px;text-shadow:0 0 26px hsl(var(--h) 100% 65%),0 0 60px hsl(var(--h) 100% 55%)}
-/* Sugli schermi HDR questa luce è più chiara del bianco normale: il browser non può alzare la luminosità, ma può chiedere più luce qui */
-#lux{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1;opacity:0;pointer-events:none;dynamic-range-limit:no-limit;-webkit-mask:radial-gradient(circle at 50% 46%,transparent 34vw,#000 62vw);mask:radial-gradient(circle at 50% 46%,transparent 34vw,#000 62vw)}
 #kbHint{position:absolute;z-index:2;left:4%;right:4%;bottom:calc(26px + env(safe-area-inset-bottom));white-space:nowrap;text-align:center;font:11px/1.3 var(--mono);color:var(--ink);opacity:0;transition:opacity .8s;pointer-events:none;display:none}
 #kbHint.show{opacity:.85}
 #slab[data-state=compose] #kbHint{display:block}
@@ -123,7 +121,6 @@ textarea:focus-visible{outline:none}
 <div id="slab" data-state="idle" tabindex="0" role="button">
   <canvas id="gl" aria-hidden="true"></canvas>
   <canvas id="hud" aria-hidden="true"></canvas>
-  <img id="lux" alt="" hidden>
 
   <header id="bar"><strong>S.O.S.</strong><span></span><button id="lang" class="txt" type="button">EN</button></header>
 
@@ -199,9 +196,9 @@ it:{
     "I punti sono 109.400 stelle vere del catalogo HYG, ognuna alla sua posizione e alla sua distanza. I loro colori sono quelli veri, resi più vivi.",
     "Quello che scrivi resta solo su questo telefono. Non viene inviato a nessuno.",
     "La scrittura aliena è nostra. Ogni lettera è una goccia che vibra: ha un'onda per ogni bit acceso, fino a otto. Una frase non è una fila: le gocce stanno una dentro l'altra.",
-    "Attenzione: durante la trasmissione lo schermo è molto luminoso e le immagini cambiano fino a 12 volte al secondo. Il segnale lampeggia meno di due volte al secondo. Se sei sensibile alle luci, scegli la «Versione calma» all'inizio, o attiva «Riduci movimento» sul telefono: niente lampi e niente immagini veloci.",
+    "Attenzione: durante la trasmissione lo schermo è molto luminoso e le immagini cambiano fino a 12 volte al secondo. Il segnale lampeggia due volte al secondo. Se sei sensibile alle luci, scegli la «Versione calma» all'inizio, o attiva «Riduci movimento» sul telefono: niente lampi e niente immagini veloci.",
     "Torcia: il browser la accende solo con il permesso della fotocamera. L'opera non guarda, non riprende e non salva nulla.",
-    "Immagini: 657, da NASA, Cleveland Museum of Art, iNaturalist, Library of Congress e Wellcome Collection (in parte CC BY 4.0). Sono state ritagliate e colorate dall'opera. A ogni grido ne vedi circa duecento, dal microbo alla galassia: cambia tutto, il cerchio resta. Suoni: due sonificazioni di NASA/CXC/SAO (K. Arcand) e SYSTEM Sounds (M. Russo, A. Santaguida). Parole proposte: FrequencyWords, CC BY-SA 4.0.",
+    "Immagini: 657, da NASA, Cleveland Museum of Art, iNaturalist, Library of Congress e Wellcome Collection (in parte CC BY 4.0). Sono state ritagliate e colorate dall'opera. A ogni grido ne vedi circa centocinquanta, dal microbo alla galassia: cambia tutto, il cerchio resta. Suoni: due sonificazioni di NASA/CXC/SAO (K. Arcand) e SYSTEM Sounds (M. Russo, A. Santaguida). Parole proposte: FrequencyWords, CC BY-SA 4.0.",
     "Meglio al buio, con il volume alto."
   ]},
 en:{
@@ -229,9 +226,9 @@ en:{
     "The dots are 109,400 real stars from the HYG catalogue, each one at its real position and distance. Their colours are the real ones, made stronger.",
     "Your words stay only on this phone. They are not sent to anyone.",
     "The alien writing is ours. Each letter is a drop that vibrates: it has one wave for each bit that is on, up to eight. A sentence is not a line: the drops sit one inside the other.",
-    "Warning: during the transmission the screen is very bright and the pictures change up to 12 times per second. The signal flashes less than two times per second. If light is a problem for you, choose the “Calm version” at the start, or turn on “Reduce motion” on your phone: no flashes and no fast pictures.",
+    "Warning: during the transmission the screen is very bright and the pictures change up to 12 times per second. The signal flashes two times per second. If light is a problem for you, choose the “Calm version” at the start, or turn on “Reduce motion” on your phone: no flashes and no fast pictures.",
     "Torch: the browser turns it on only with the camera permission. The work does not look, film or save anything.",
-    "Pictures: 657, from NASA, Cleveland Museum of Art, iNaturalist, Library of Congress and Wellcome Collection (some are CC BY 4.0). The work crops and colours them. Each cry shows you about two hundred, from microbe to galaxy: everything changes, the circle stays. Sounds: two sonifications by NASA/CXC/SAO (K. Arcand) and SYSTEM Sounds (M. Russo, A. Santaguida). Word suggestions: FrequencyWords, CC BY-SA 4.0.",
+    "Pictures: 657, from NASA, Cleveland Museum of Art, iNaturalist, Library of Congress and Wellcome Collection (some are CC BY 4.0). The work crops and colours them. Each cry shows you about one hundred and fifty, from microbe to galaxy: everything changes, the circle stays. Sounds: two sonifications by NASA/CXC/SAO (K. Arcand) and SYSTEM Sounds (M. Russo, A. Santaguida). Word suggestions: FrequencyWords, CC BY-SA 4.0.",
     "Best in the dark, with the volume up."
   ]}
 };
@@ -247,8 +244,7 @@ const LS_PC=C/3.0856775814913673e13;  // parsec percorsi dalla luce in un second
 const LY_PC=LY_S*LS_PC;             // parsec in un anno luce
 const AU_S=149597870.7/C;           // secondi luce in un'unità astronomica
 const HOLD_MS=1200;                 // quanto tenere premuto
-const U=270,ATT=70,REL=110;         // Morse: meno di 2 lampi al secondo, con salita e discesa morbide. Così c'è posto per la luce delle immagini
-const FLICKER=.08;                  // tremolio della fiamma: mai più dell'8% della luce, sotto la soglia di un lampo
+const U=250,ATT=70,REL=100;         // Morse: meno di 2 lampi al secondo, con salita e discesa morbide. Così c'è posto per la luce delle immagini
 const KEY='sos-proto-v1';
 // Stelle con un nome, dal catalogo HYG v4.1: nome, ascensione retta (ore), declinazione (gradi), distanza (anni luce), magnitudine
 const NAMED=[
@@ -335,8 +331,15 @@ const noise=t=>{const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return hash(i)*(1-u)+h
 const ONS=[],SOS=3;
 {let t=0;for(let r=0;r<SOS;r++){[[1,1,1],[3,3,3],[1,1,1]].forEach((sym,li)=>{sym.forEach((n,si)=>{ONS.push([t,t+n*U]);t+=n*U+(si<2?U:0)});if(li<2)t+=3*U});if(r<SOS-1)t+=7*U}}
 const ons=()=>still.matches?ONS.slice(0,9):ONS,total=()=>{const o=ons();return o[o.length-1][1]};
-/* Il ritmo delle immagini: da 3 a 12 al secondo in otto secondi, poi resta a 12 fino alla fine */
-const CUTS=[];{const end=ONS[ONS.length-1][1]+REL+400;let t=0;while(t<end){CUTS.push(t);t+=1000/(3*4**Math.min(1,t/8000))}}
+/* Il ritmo: ogni taglio cade sul tempo del Morse. Dentro un impulso due tagli per ogni punto di durata (8 al secondo),
+   nelle pause brevi uno solo: la mano sul tamburo si ferma. Nelle pause lunghe tra un S.O.S. e l'altro parte una raffica a 12 al secondo. */
+const CUTS=[];ONS.forEach(([a,b],i)=>{
+  for(let k=0;k<Math.round((b-a)/U)*2;k++)CUTS.push(a+k*U/2);
+  const g=i+1<ONS.length?Math.round((ONS[i+1][0]-b)/U):2;
+  for(let k=0;k<Math.min(3,g);k++)CUTS.push(b+k*U);
+  for(let k=0;k<(g-3)*3;k++)CUTS.push(b+3*U+k*U/3);
+});
+CUTS.splice(1,CUTS.filter(c=>c>0&&c<750).length);   // la prima immagine resta finché non ha riempito lo schermo
 function morseLevel(e){let m=0;for(const[a,b]of ONS){if(e<a)break;const v=Math.min(1,(e-a)/ATT)*Math.max(0,Math.min(1,1-(e-b)/REL));if(v>m)m=v}return m}
 const TICKS=[];
 {let t=0,g=230;while(t<HOLD_MS){TICKS.push(t);t+=g;g=Math.max(90,g*.8)}}
@@ -437,9 +440,11 @@ function morseSound(delayMs){
   }
   o.connect(g);g.connect(master);n.connect(f);f.connect(ng);ng.connect(master);
   o.start(t0);o.stop(t0+TOTAL/1000+.2);n.start(t0);n.stop(t0+TOTAL/1000+.2);
-  // Un tocco leggero a ogni immagine: prima passi, poi un fremito che sale
-  if(!still.matches)CUTS.forEach((c,i)=>{const b=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain(),t=t0+c/1000;b.buffer=noiseBuf;q.type='bandpass';q.Q.value=9;q.frequency.value=260+1500*(i/CUTS.length)**1.5;
-    v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.05,t+.004);v.gain.exponentialRampToValueAtTime(.0008,t+.055);b.connect(q);q.connect(v);v.connect(master);b.start(t,Math.random()*.5);b.stop(t+.07)});
+  if(still.matches)return;
+  // Il tamburo: un colpo basso all'inizio di ogni impulso, un tocco secco a ogni taglio. Occhio e orecchio vanno insieme
+  for(const[a]of ONS){const k=ac.createOscillator(),v=ac.createGain(),t=t0+a/1000;k.frequency.setValueAtTime(150,t);k.frequency.exponentialRampToValueAtTime(46,t+.11);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.3,t+.004);v.gain.exponentialRampToValueAtTime(.001,t+.19);k.connect(v);v.connect(master);k.start(t);k.stop(t+.2)}
+  CUTS.forEach((c,i)=>{const b=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain(),t=t0+c/1000;b.buffer=noiseBuf;q.type='bandpass';q.Q.value=7;q.frequency.value=[2400,1500,1900][i%3];
+    v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.07,t+.003);v.gain.exponentialRampToValueAtTime(.0008,t+.045);b.connect(q);q.connect(v);v.connect(master);b.start(t,Math.random()*.5);b.stop(t+.06)});
 }
 
 /* ---------- Le voci dell'universo: due sonificazioni di NASA/Chandra ----------
@@ -742,17 +747,16 @@ form.addEventListener('submit',e=>{e.preventDefault();send()});
 cry.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send()}});
 
 /* ---------- Trasmissione: S.O.S. in nove colori, con vibrazione, suono (e torcia, se accesa) ---------- */
-let txStart=0,pending=null,txEye=null;const lux=$('lux');
-if(matchMedia('(dynamic-range: high)').matches){lux.onload=()=>{lux.hidden=false};lux.src='immagini/luce.png'}
+let txStart=0,pending=null,txEye=null;
 async function transmit(c){
-  pending=c;shown=new Set();mx.globalAlpha=1;mx.fillStyle='#000';mx.fillRect(0,0,IW,IH);setState('transmit');say(T[lang].stTx);lockOn();
+  pending=c;shown=new Set();sequence();setState('transmit');say(T[lang].stTx);lockOn();
   if(torchOn)await Promise.race([torchOpen().catch(()=>{}),wait(1500)]);
   const lead=450;txStart=performance.now()+lead;
   const TOTAL=total(),pat=[];ons().forEach(([a,b],i)=>{if(i)pat.push(a-ONS[i-1][1]);pat.push(b-a)});
   later(()=>buzz(pat),lead);
   morseSound(lead);
   if(torchTrack)for(const[a,b]of ons()){later(()=>torchSet(true),lead+a);later(()=>torchSet(false),lead+b)}
-  later(()=>{txStart=0;slab.style.setProperty('--m',0);lux.style.opacity=0;torchClose();launch(c)},lead+TOTAL+500);
+  later(()=>{txStart=0;slab.style.setProperty('--m',0);torchClose();launch(c)},lead+TOTAL+500);
 }
 /* ---------- Il viaggio: il grido si allarga alla velocità della luce, lo sguardo si allontana molto più in fretta ---------- */
 let journey=null;
@@ -973,20 +977,67 @@ function drawWipe(now,w,h,d){
 }
 /* Le immagini che il Morse accende: dal microbo alla galassia, passando per fiori, animali, opere, guerre, macchine e pianeti.
    In ognuna c'è un cerchio, sempre nello stesso punto e della stessa misura: cambia tutto, il cerchio resta.
-   A ogni grido se ne scelgono circa duecento, sempre in quest'ordine. Colore e luce sono già pareggiati nei file:
+   A ogni grido se ne scelgono circa centonovanta e se ne vedono circa centocinquanta, più o meno in quest'ordine. Colore e luce sono già pareggiati nei file:
    per questo il ritmo può essere veloce senza lampeggiare. Elenco e crediti: immagini/elenco.json. */
-const POOL=657,PACKS=24,USE=8,IW=360,IH=864,IR=130,MIX=.16,GAIN0=1.3,GAIN1=2,LIN=.38,mixc=document.createElement('canvas'),mx=mixc.getContext('2d');mixc.width=IW;mixc.height=IH;
-let IMGS=[],shown=new Set();
-/* Le immagini stanno in 24 pacchetti (dati/impacchetta.py): se ne scaricano 8 a caso. Ogni pacchetto copre tutto il
+const POOL=657,PACKS=24,USE=7,IW=480,IH=1040,LUCE0=.9,LUCE1=1.5;   // luce tra un impulso e l'altro, e durante l'impulso
+let IMGS=[],SEQ=[],shown=new Set();
+/* L'opera si misura da sola. Prima di trasmettere simula ogni taglio su una griglia di 18×39 celle e conta i lampi con la regola
+   WCAG 2.3.1 (un lampo = due salti opposti di almeno il 10% di luce). Tra le immagini vicine nel racconto sceglie quella che ne fa
+   meno. Se nessuna va bene, quel taglio salta e l'immagine resta: SEQ ha una voce per ogni taglio. */
+const SAFE=.02,LIN8=Float32Array.from({length:256},(_,i)=>{const v=i/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+let seqKey='',seqRun=null;
+// Un pezzetto alla volta mentre si scrive; al lancio, se manca qualcosa, finisce subito
+function sequence(ms=1e9){
+  const l=IMGS.filter(o=>o.ok),key=l.map(o=>o.k).join();if(key!==seqKey){seqKey=key;seqRun=l.length?plan(l,SEQ=[]):(SEQ=[],null)}
+  const t=performance.now();while(seqRun&&performance.now()-t<ms)if(seqRun.next().done)seqRun=null;
+  return seqRun;
+}
+function*plan(l,out){
+  const W=18,H=39,N=W*H,c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});c.width=W;c.height=H;x.imageSmoothingQuality='high';
+  for(const o of l)if(!o.l){x.drawImage(o.im,0,0,W,H);o.l=x.getImageData(0,0,W,H).data.slice()}
+  let S={e:new Float32Array(N),d:new Int8Array(N),n:new Uint8Array(N)},T=[],last=null,worst=0;   // ultimo estremo, verso, salti nell'ultimo secondo
+  const used=new Set(),B=new Uint8Array(N);
+  const tryOne=(o,ts,old)=>{                       // che cosa succede se in questo tratto c'è l'immagine o?
+    const e=S.e.slice(),d=S.d.slice(),n=S.n.slice(),ev=[],first=[];let q=old,cost=0,soft=0;
+    for(const t of ts){
+      const open=!old&&!T.length&&t===ts[0],g=LUCE0+(LUCE1-LUCE0)*morseLevel(t),L=o.l,rows=new Float32Array(H),mark=[];
+      while(q<T.length&&T[q][0]<=t-1000){for(const i of T[q][1])n[i]--;q++}
+      for(let i=0,r=0;i<N;i++,r=i/W|0){
+        const p=i*4,v=.2126*LIN8[Math.min(255,L[p]*g|0)]+.7152*LIN8[Math.min(255,L[p+1]*g|0)]+.0722*LIN8[Math.min(255,L[p+2]*g|0)],a=e[i];
+        if((d[i]===1&&v>a)||(d[i]===-1&&v<a))e[i]=v;
+        else if(v-a>=.08&&a<.8&&d[i]!==1){d[i]=1;e[i]=v;n[i]++;mark.push(i)}
+        else if(a-v>=.08&&v<.8&&d[i]!==-1){d[i]=-1;e[i]=v;n[i]++;mark.push(i)}
+        if(n[i]>6)rows[r]++;else if(n[i]>4)soft+=.0003;
+      }
+      if(mark.length)(open?first.push(...mark):ev.push([t,mark]));
+      let s=0;for(let r=0;r<H;r++){s+=rows[r]-(r>10?rows[r-11]:0);cost=Math.max(cost,s/165)}   // finestra di riferimento: 15×11 celle
+    }
+    if(first.length)ev.push([750,first]);            // all'inizio lo schermo si apre dal buio: quel salto conta alla fine dell'apertura
+    return{cost,soft,e,d,n,ev,q};
+  };
+  let old=0;
+  for(let j=0;j<CUTS.length;j++){
+    const a=CUTS[j],b=j+1<CUTS.length?CUTS[j+1]:total()+REL,ts=[];for(let t=a+8;t<b;t+=33)ts.push(t);
+    const pos=j*(l.length-1)/(CUTS.length-1),near=[];for(let i=Math.max(0,Math.floor(pos-7));i<=pos+8&&i<l.length;i++)if(!used.has(i))near.push(i);
+    let best=null,who=-1;
+    for(const i of near){const r=tryOne(l[i],ts,old);r.v=r.cost*4+r.soft+Math.abs(i-pos)*.003;if(!best||r.v<best.v){best=r;who=i}}
+    if(last&&(!best||best.cost>SAFE)){const r=tryOne(last,ts,old);if(!best||r.cost<best.cost){best=r;who=-1}}
+    if(who>=0){used.add(who);last=l[who]}
+    S=best;old=best.q;T.push(...best.ev);worst=Math.max(worst,best.cost);out.push(last);yield;
+  }
+  slab.dataset.lampi=worst.toFixed(3);
+}
+/* Le immagini stanno in 24 pacchetti (dati/impacchetta.py): se ne scaricano 7 a caso. Ogni pacchetto copre tutto il
    racconto, quindi con una rete lenta la storia resta intera, solo più rada. */
 function loadImages(){
   if(still.matches)return;
   const pk=[...Array(PACKS).keys()];for(let i=PACKS-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pk[i],pk[j]]=[pk[j],pk[i]]}
   const use=pk.slice(0,USE),run=[],by={};for(let k=0;k<POOL;k++)if(use.includes(k%PACKS))run.push(by[k]={k,im:null,ok:false});IMGS=run;
   let ready=0;
-  const fill=async d=>{for(const k in d){const o=by[k];if(!o||o.ok)continue;const im=new Image();im.src='data:image/webp;base64,'+d[k];try{await im.decode()}catch(e){if(!im.naturalWidth)continue}o.im=im;o.ok=true;if(IMGS===run)slab.dataset.ready=String(++ready)}};
+  const fill=async d=>{for(const k in d){const o=by[k];if(!o||o.ok)continue;const im=new Image();im.src='data:image/webp;base64,'+d[k];try{await im.decode()}catch(e){if(!im.naturalWidth)continue}o.im=im;o.ok=true;if(IMGS===run)slab.dataset.ready=String(++ready)}done()};
   self.SOS_IMG=fill;
-  const next=()=>{if(!use.length||IMGS!==run)return;const s=document.createElement('script');s.async=true;s.src=`immagini/pacchi/${String(use.pop()+1).padStart(2,'0')}.js`;s.onload=s.onerror=()=>{s.remove();next()};document.head.append(s)};
+  const next=()=>{if(!use.length||IMGS!==run)return;const s=document.createElement('script');s.async=true;s.src=`immagini/pacchi/${String(use.pop()+1).padStart(2,'0')}.js`;s.onload=()=>{s.remove();next()};s.onerror=()=>{s.remove();next();done()};document.head.append(s)};
+  let left=USE;const done=()=>{if(!--left)ahead()},ahead=()=>{if(IMGS===run&&slab.dataset.state!=='transmit'&&sequence(9))setTimeout(ahead,24)};
   next();next();next();
 }
 let prevT=0,hueS=28,ringOf=null,ringBytes=new Uint8Array(0);
@@ -1104,35 +1155,28 @@ function draw(now){
   drawKb(t,dt,calm);
 
   /* --- la trasmissione: S.O.S. a colori ---
-     Una goccia si apre sul primo cerchio. Le immagini corrono sempre più veloci, ognuna si scioglie nella successiva;
-     il cerchio resta fermo e cresce appena. La luce segue il Morse. Alla fine tutto si chiude nel punto da cui parte il viaggio. */
+     Dalla pupilla si apre la prima immagine. Poi tagli netti, a tempo: foto nitide a tutto schermo, il cerchio resta fermo.
+     A ogni impulso la luce della foto sale al massimo e l'immagine dà un piccolo colpo in avanti. Alla fine tutto si chiude
+     nel punto da cui parte il viaggio. */
   if(txStart){
     const e=now-txStart,TOTAL=total(),m=e<0?0:calm?.5*Math.min(1,e/500):morseLevel(e);
-    const fl=calm?1:1-FLICKER*noise(t*13),D=Math.hypot(w,h);
+    const D=Math.hypot(w,h);
     hx.fillStyle=`rgba(0,0,0,${clamp((e+260)/260,0,1)})`;hx.fillRect(0,0,w,h);
     if(calm){const g=hx.createLinearGradient(0,0,0,h);HUES.forEach((hu,i)=>g.addColorStop(i/8,hsl(hu,100,60,m)));hx.fillStyle=g;hx.fillRect(0,0,w,h)}
     else if(e>=0){
-      const run=clamp(e/TOTAL,0,1),end=clamp((e-TOTAL-REL)/360,0,1),open=clamp(e/900,0,1),tw=t*2.4,hue=HUES[Math.max(0,ONS.filter(([a0])=>e>=a0).length-1)%9];
-      const cx=.5*w,cy=(.46+(oy-.46)*smooth(TOTAL-1500,TOTAL,e))*h,K=w/IW*(1.02+.16*run),R=IR*K;
-      // L'immagine di questo momento (o, se non è ancora arrivata, l'ultima arrivata prima)
-      let i=0;while(i<CUTS.length-1&&CUTS[i+1]<=e)i++;let j=Math.round(i*(IMGS.length-1)/(CUTS.length-1));while(j>=0&&!IMGS[j].ok)j--;
-      if(j>=0){mx.globalAlpha=shown.size?1-Math.exp(-dt/MIX):1;mx.drawImage(IMGS[j].im,0,0,IW,IH);shown.add(IMGS[j].k);slab.dataset.img=String(shown.size)}
+      const end=clamp((e-TOTAL-REL)/360,0,1),open=clamp(e/700,0,1),hit=ONS.filter(([a0])=>e>=a0),hue=HUES[Math.max(0,hit.length-1)%9],since=e-hit[hit.length-1][0];
+      let i=0;while(i<CUTS.length-1&&CUTS[i+1]<=e)i++;
+      const im=SEQ[i]||null,K=Math.max(w/IW,h/IH)*(1.01+.035*Math.exp(-since/110)),light=(LUCE0+(LUCE1-LUCE0)*m);
       if(end<1){
-        const k=end>0?(1-end)*(1-end):open*open*(3-2*open);
-        hx.save();if(end>0||open<1){const o=end>0||!txEye?{x:cx,y:cy}:{x:txEye.x*w,y:txEye.y*h};shape(hx,o.x,o.y,Math.max(1,D*1.1*k),tw,1.2,0,0);hx.clip()}
-        if(shown.size){
-          // Il fondo è luce colorata, non buio: dove l'immagine finisce, lo schermo resta acceso
-          hx.fillStyle=hsl(hue,100,50);hx.fillRect(0,0,w,h);hx.drawImage(mixc,cx-IW*K/2,cy-IH*K/2,IW*K,IH*K);
-          for(const s of[-1,1]){const y=cy+s*IH*K/2;if(s<0?y<=0:y>=h)continue;const g=hx.createLinearGradient(0,y,0,y-s*IH*K*.2);g.addColorStop(0,hsl(hue,100,50));g.addColorStop(1,hsl(hue,100,50,0));hx.fillStyle=g;hx.fillRect(0,s<0?y:y-IH*K*.2,w,IH*K*.2+1)}
-          // Più luce: la "scherma colore" moltiplica la luce dell'immagine senza ingrigire i colori
-          const gain=GAIN0+(GAIN1-GAIN0)*m,q=Math.round(255*(1-1/gain));hx.globalCompositeOperation='color-dodge';hx.fillStyle=`rgb(${q},${q},${q})`;hx.fillRect(0,0,w,h);
-        }
-        // La luce del Morse: bianca e piena. Intorno al cerchio copre tutto, dentro il cerchio lascia vedere l'immagine
-        hx.globalCompositeOperation='source-over';
-        const a=m*fl,g=hx.createRadialGradient(cx,cy,shown.size?R*.8:0,cx,cy,R*2.3);
-        g.addColorStop(0,hsl(hue,100,88,a*LIN));g.addColorStop(.18,hsl(hue,100,90,a*.72));g.addColorStop(.6,hsl(hue,100,96,a*.95));g.addColorStop(1,`rgba(255,255,255,${a})`);hx.fillStyle=g;hx.fillRect(0,0,w,h);
-        if(!lux.hidden)lux.style.opacity=(a*.9).toFixed(3);
-        hx.globalCompositeOperation='source-over';hx.restore();
+        const k=end>0?(1-end)*(1-end):open*open*(3-2*open),o=end>0||!txEye?{x:.5*w,y:(end>0?oy:.5)*h}:{x:txEye.x*w,y:txEye.y*h};
+        hx.save();if(end>0||open<1){shape(hx,o.x,o.y,Math.max(1,D*1.1*k),t*2.4,1.2,0,0);hx.clip()}
+        if(im){
+          if(!shown.has(im.k)){shown.add(im.k);slab.dataset.img=String(shown.size)}
+          hx.imageSmoothingQuality='high';hx.globalAlpha=Math.min(1,light);hx.drawImage(im.im,(w-IW*K)/2,(h-IH*K)/2,IW*K,IH*K);hx.globalAlpha=1;
+          // Oltre il pieno: moltiplica la luce della foto. Resta nitida, non diventa nebbia bianca
+          if(light>1){const q=Math.round(255*(1-1/light));hx.globalCompositeOperation='color-dodge';hx.fillStyle=`rgb(${q},${q},${q})`;hx.fillRect(0,0,w,h);hx.globalCompositeOperation='source-over'}
+        }else{hx.fillStyle=hsl(hue,100,60,.35+.65*m);hx.fillRect(0,0,w,h)}   // nessuna immagine arrivata: solo colore
+        hx.restore();
       }
     }
     slab.style.setProperty('--m',m.toFixed(3));slab.dataset.mt=now.toFixed(1);
