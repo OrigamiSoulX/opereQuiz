@@ -1,8 +1,8 @@
 # S.O.S. – Don't Panic
 
-Prototipo dell'opera: **il telefono è il monolite**. Dentro c'è una luce viva. Chi la tiene premuta la
-sveglia, scrive un grido d'aiuto all'universo e lo guarda partire tra le stelle vere.
-È una pagina web (`index.html`, il carattere `space-grotesk.woff2`, i dati `dati/stelle.js`, nove immagini
+Prototipo dell'opera: **il telefono è il monolite**. Chi lo tiene premuto lo sveglia, scrive un grido
+d'aiuto all'universo e lo guarda partire, a colori, tra le stelle vere.
+È una pagina web (`index.html`, il carattere `space-grotesk.woff2`, i dati in `dati/`, le immagini
 in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 
 > Prototipo. Il telefono trasmette "S.O.S." con luce, suono e vibrazione. Nessun messaggio viene
@@ -10,32 +10,42 @@ in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 
 ## L'esperienza
 
-1. Schermo nero. Al centro vive un segno del nostro alfabeto: un quadratino di 3×3 celle che dice S·O·S una lettera alla volta, si sposta, sobbalza se lo tocchi appena, si addormenta se nessuno lo tocca. L'invito "Tieni premuto" compare solo dopo qualche secondo, e si traduce da solo da una lingua all'altra.
-2. Tieni premuto per 1,2 secondi: il segno corre sotto il dito e le sue otto celle si accendono una dopo l'altra. Il telefono fa le fusa. Poi una goccia dal bordo iridescente si apre dal dito e mostra la scena nuova.
-3. Sullo schermo restano solo il testo e la nostra tastiera, che non è una tastiera a righe: è una zattera di bolle di sapone che galleggiano sull'acqua. Le bolle si attirano appena, si appoggiano una all'altra con pareti piatte come nella schiuma, si spingono via quando ne tocchi una e tornano piano al loro posto. Stanno su una spirale come i semi di un girasole, con le lettere più usate al centro. In alto, tre bolle più lunghe propongono la parola che stai scrivendo. Scrivi il tuo grido d'aiuto (massimo 140 caratteri). La bolla ambra con la freccia trasmette; quella con la freccia a sinistra cancella, e se non c'è più nulla da cancellare riporta al monolite.
-4. Il telefono trasmette "S.O.S." in Morse: nove impulsi di luce, e a ogni impulso un'immagine. Le immagini sono 427, in nove capitoli, e a ogni grido se ne sceglie una per capitolo: il mare, la terra e il cielo, gli animali, le prime opere dell'uomo, l'arte e il lavoro, le città e le ferite, la Luna, la Terra da lontano, i pianeti.
-5. La sfera di bit si allarga alla velocità della luce e supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta: Sole, orbita di Nettuno, un anno luce di vuoto, le stelle vicine, mille anni luce. Sullo schermo ci sono solo il cielo e i nomi dei luoghi. Al centro passano tre frasi, una alla volta, e svaniscono.
-6. Alla fine, al centro, il titolo: **DON'T PANIC**, e poi la stessa frase in italiano, francese, tedesco, spagnolo e portoghese, una alla volta, grande, senza sottotitoli. Poi anche questo svanisce e resta il cielo, con accanto al centro i km percorsi dal grido (299.792 km/s).
-
-Dopo si può esplorare: un dito per ruotare il cielo, due dita per avvicinarsi o allontanarsi, "Trova il grido" per tornare a vederlo.
+1. Schermo nero. Al centro vive un segno: un quadratino di 3×3 celle, nove celle in nove colori. Dice S·O·S una lettera alla volta, si sposta, sobbalza se lo tocchi appena, si addormenta se nessuno lo tocca. L'invito "Tieni premuto" compare solo dopo qualche secondo.
+2. Tieni premuto per 1,2 secondi: il segno corre sotto il dito, le celle si accendono una dopo l'altra e intorno si allarga una luce colorata. Poi una goccia dal bordo iridescente si apre dal dito e mostra la scena nuova.
+3. Sullo schermo restano solo il testo e la tastiera: una zattera di bolle di sapone, una per lettera, ognuna nel colore della sua lettera. Scrivi il tuo grido d'aiuto (massimo 140 caratteri). In alto, tre bolle più lunghe propongono la parola. Tra il testo e le bolle cresce la sfera del grido: un punto per ogni bit, nel colore della lettera. La bolla con tutti i colori e la freccia trasmette; quella con la freccia a sinistra cancella, e se non c'è più nulla da cancellare riporta al monolite.
+4. Il telefono trasmette "S.O.S." in Morse: nove impulsi, nove colori, nove immagini. Lo sguardo arretra: ogni immagine si allontana piano e, quando arriva la successiva, si chiude in una goccia al centro. Tra un impulso e l'altro la luce si abbassa ma non si spegne: è un racconto solo, dal mare ai pianeti. Alla fine tutto si chiude nel punto da cui parte il viaggio.
+5. La sfera del grido si allarga alla velocità della luce e supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta: Sole, orbita di Nettuno, un anno luce di vuoto, le stelle vicine, mille anni luce. Il colore dello spazio fa il giro dei nove colori. Sullo schermo ci sono solo la grafica e i nomi dei luoghi. Tre frasi compaiono al centro, una alla volta, e svaniscono.
+6. Alla fine, al centro, il titolo: **DON'T PANIC**, e poi la stessa frase in italiano, francese, tedesco, spagnolo e portoghese, una alla volta, ognuna nel suo colore. Poi resta il cielo, che si può girare con un dito, e due parole: "Un altro grido" e "Attestato".
 
 Tra una scena e l'altra la transizione è una goccia: un contorno morbido, con il bordo che si apre in
 tre colori, si allarga dal dito e mostra la scena nuova, oppure si chiude sul buio.
 
-## L'alfabeto di bit
+## I colori
+
+Nove colori, un giro intero della ruota: blu del mare, verde acqua, verde, giallo, arancio, rosso,
+magenta, viola, indaco. Sono le nove celle del segno, i nove impulsi di S.O.S. e i nove capitoli delle
+immagini: il mare è blu, le ferite sono rosse, i pianeti sono indaco.
+
+Ogni lettera ha il suo colore: dalla a alla z si fa un giro intero della ruota. È il colore della sua
+bolla sulla tastiera, dei suoi bit nella sfera del grido e del suo arco nell'attestato. Così ogni
+grido ha colori suoi.
+
+Le immagini vengono colorate dall'opera quando arrivano: quelle in bianco e nero prendono il colore
+del loro capitolo; quelle già colorate lo tengono e diventano più vive. **Limite da dire**: le fotografie
+storiche in bianco e nero non sono state colorate "com'erano": hanno una tinta sola, scelta dall'opera.
+
+## L'alfabeto di bit e la tastiera
 
 Ogni lettera è un quadrato di 3×3 celle. La cella al centro c'è sempre. Le otto intorno, in senso
 orario da in alto a sinistra, sono accese dove il bit del carattere vale 1. Le scritte compaiono prima
-in questo alfabeto e poi si traducono, una lettera alla volta. Sotto il testo che scrivi compare il tuo
-grido in questi segni. Alla fine il titolo "Don't Panic" fa il giro delle lingue: italiano, francese,
-tedesco, spagnolo, portoghese.
+in questo alfabeto e poi si traducono, una lettera alla volta.
 
-La tastiera è nostra e non è convenzionale: 32 bolle su una spirale di fillotassi (angolo aureo), in
-ordine di frequenza delle lettere, più due bolle fisse negli angoli (cancella, trasmetti) e una piccola
-per cifre, accenti e simboli. La fisica è quella di una zattera di bolle: una molla debole riporta
-ogni bolla al suo posto, le bolle vicine si attirano appena e si respingono quando si schiacciano,
-l'acqua smorza il movimento e una corrente lenta le fa oscillare. Dove due bolle si toccano il
-contorno diventa piatto. Il bordo ha i colori di un velo di sapone che gira piano.
+La tastiera è nostra. Da vedere non è convenzionale: bolle di sapone impacchettate a nido d'ape, che
+galleggiano. Da usare sì: l'ordine delle lettere è quello che le dita conoscono già (QWERTY), con
+virgola, spazio, punto, domanda ed esclamazione in basso. Una bolla piccola porta a cifre, accenti e
+simboli. La fisica è quella di una zattera di bolle: una molla riporta ogni bolla al suo posto, le
+bolle vicine si attirano appena e si respingono quando si schiacciano, l'acqua smorza il movimento.
+Dove due bolle si toccano il contorno diventa piatto.
 
 Le parole proposte vengono da `dati/parole.js`: le 5000 parole più usate in italiano e in inglese
 (elenchi di frequenza di hermitdave/FrequencyWords, da OpenSubtitles 2018, licenza CC BY-SA 4.0),
@@ -47,20 +57,34 @@ tastiera, ma una tastiera fisica funziona lo stesso. La maiuscola arriva da sola
 punto. Tenendo premuta una vocale arriva l'accento. Dal secondo strato si può richiamare la tastiera
 del telefono, per chi scrive in un altro alfabeto o usa un lettore di schermo.
 
+## L'attestato
+
+Alla fine si può salvare o condividere un'immagine: un anello con un arco per ogni byte del grido, nel
+colore della sua lettera, e otto punti per i suoi otto bit. Il testo del grido non c'è. Dice la data,
+quanti caratteri e quanti bit, e dice la verità: "Prototipo: il grido non è stato trasmesso nello
+spazio con un'antenna".
+
+**Non è un Open Badge.** Un Open Badge vero (standard 1EdTech) ha bisogno di tre cose che oggi mancano:
+un ente che lo rilascia, con nome e indirizzo web; un servizio che firma o ospita un attestato per ogni
+persona, cioè un piccolo server o una piattaforma di badge; e un fatto vero da attestare. Finché la
+trasmissione radio non è confermata, un badge che dice "ha inviato un messaggio nello spazio" sarebbe
+falso. Quando la trasmissione sarà vera, l'immagine è già pronta per diventare il disegno del badge.
+
 ## Scheda di stile
 
 - **Idea in una riga**: il tuo telefono è il monolite, e ti mostra quanto è lontano tutto.
 - **Emozione**: vertigine.
-- **Materiale**: il nero. **Luce**: bianca, viva. **Caratteri**: Space Grotesk per le frasi, monospaziato per i numeri.
-- **Colori**: nero `#000000` (il vuoto), bianco `#f4f2ee` (la luce), ambra `#ffcf8f` (ciò che è vicino: la Terra, il grido appena partito, Don't Panic), azzurro-viola `#b6c6ff` (ciò che è lontano). Le stelle hanno il loro colore vero, dal blu al rosso. Le immagini restano a colori.
-- **Tre livelli di luce**: buio di base; la luce viva come accento; le stelle come scintillio.
+- **Materiale**: il nero. **Luce**: il colore. **Caratteri**: Space Grotesk per le frasi, monospaziato per i numeri.
+- **Colori**: il nero `#000000` (il vuoto) e nove colori pieni, un giro della ruota (tinte 200, 165, 110, 52, 28, 0, 318, 272, 228). Testo chiaro `#f4f2ee`; ambra `#ffcf8f` per "tu sei qui" e per la riga sul prototipo. Le stelle hanno il loro colore vero, reso più vivo.
+- **Tre livelli di luce**: buio di base; il colore come accento; le stelle come scintillio.
 - **Un suono**: versi brevi e acuti, senza parole. **Un gesto**: tenere premuto.
-- **Interfaccia**: essenziale. Niente cornici né bottoni: poche parole piccole, un solo pulsante pieno (Trasmetti). La scritta "Tieni premuto" compare solo se nessuno tocca per qualche secondo.
+- **Interfaccia**: essenziale. Niente cornici né bottoni: il segno, il testo, le bolle. Poche parole piccole. La scritta "Tieni premuto" compare solo se nessuno tocca per qualche secondo.
 
 Riferimenti, una cosa presa da ognuno: il monolite di *2001* (la proporzione 1:4:9 e il silenzio);
 *Powers of Ten* di Charles e Ray Eames (l'allontanamento per potenze di dieci: la somiglianza è voluta
 e va dichiarata nei testi del bando); Ryoji Ikeda (il dato bianco su nero); il robot Cozmo (i piccoli
 gesti che lo fanno sembrare vivo, qui senza faccia); il messaggio di Arecibo (il testo come griglia di bit);
+il prisma che apre la luce bianca nei colori (somiglia alla copertina di *The Dark Side of the Moon*: qui i colori sono nove e hanno un significato);
 le immagini raccolte dall'artista su Pinterest (la goccia morbida con il bordo iridescente; la nuvola di punti su una griglia di misura).
 
 ## Data art: tutto quello che si vede è un dato
@@ -70,7 +94,8 @@ le immagini raccolte dall'artista su Pinterest (la goccia morbida con il bordo i
 | I punti | 109.400 stelle, ognuna alla sua posizione e distanza in tre dimensioni; grandezza = luminosità vera, tinta = colore della stella | catalogo HYG v4.1 (`dati/stelle.js`, preparato da `dati/estrai_cielo.py`) |
 | I nomi | le stelle entro 4 parsec e le più luminose del cielo, con la distanza e l'anno in cui il grido sarà così lontano | catalogo HYG v4.1 (`dati/nomi.json`) |
 | I cerchi | distanza della Luna (384.400 km), del Sole (1 unità astronomica), orbita di Nettuno (30,07 UA), 1 giorno luce, 1 anno luce, 100 anni luce | valori astronomici noti |
-| La sfera di punti | il testo del grido in bit (UTF-8): un punto per bit, acceso se vale 1 | quello che la persona scrive |
+| La sfera di punti | il testo del grido in bit (UTF-8): un punto per bit, acceso se vale 1, nel colore della sua lettera | quello che la persona scrive |
+| Il colore di una bolla, di un punto, di un arco | il valore del byte: 26 passi per un giro della ruota dei colori | quello che la persona scrive |
 | Il raggio della sfera | secondi passati dal lancio × velocità della luce, in tempo reale | orologio del telefono |
 | La scritta accanto al centro | i km percorsi dal grido, in tempo reale | orologio del telefono |
 | Le celle del segno mentre tieni premuto | il tempo di pressione: otto celle = 1,2 secondi | il gesto |
@@ -84,7 +109,7 @@ La luce di un telefono si disperde: la sfera mostra la distanza che quella luce 
 prova che qualcuno possa riceverla. Il catalogo è fitto fino a qualche centinaio di anni luce: oltre,
 le stelle ci sono ma non sono nel catalogo.
 
-## Luce, suono, vibrazione: cosa fa l'essere di luce
+## Luce, suono, vibrazione: cosa fa il segno
 
 | Momento | Luce | Suono | Vibrazione (Android) |
 | --- | --- | --- | --- |
@@ -93,7 +118,7 @@ le stelle ci sono ma non sono nel catalogo.
 | Tenere premuto | corre sotto il dito, le otto celle si accendono, onde | tono che sale | battiti che accelerano |
 | Risveglio | scatto, compaiono le stelle | quattro note che salgono | cinque colpi |
 | Scrivere | un battito a ogni tasto, la sfera cresce | una nota scelta dal byte | un tocco |
-| Morse | nove immagini luminose, una per impulso | nota pura e crepitio | S.O.S. |
+| Morse | nove immagini in nove colori, una per impulso | nota pura e crepitio | S.O.S. |
 | Viaggio | la sfera si allarga, lo sguardo vola | la sonificazione di Perseo; una nota sempre più grave a ogni distanza | un tocco a ogni distanza |
 | Don't Panic | un piccolo scatto di gioia | quattro note, poi il centro della Via Lattea | due colpi |
 
@@ -126,7 +151,7 @@ di Dürer, i dannati, rovine di guerra, trincee, corazzate, bambini al lavoro in
 campi distrutti dall'erosione. Non ci sono fotografie di cadaveri né di violenza su persone
 riconoscibili: negli archivi consultati non le ho cercate, perché qui un'immagine lampeggia per meno
 di un secondo, senza contesto, e il telefono può essere in mano a un bambino. È una scelta di cura, e
-l'artista può cambiarla. Le immagini vengono ritagliate in verticale e schiarite mentre lampeggiano.
+l'artista può cambiarla. Le immagini vengono ritagliate in verticale e colorate dall'opera (vedi "I colori").
 
 Suoni del viaggio (pagina "A Universe of Sound" di Chandra, chandra.si.edu/sound):
 - `suoni/perseo.mp3`: sonificazione dell'ammasso di Perseo (le onde di pressione intorno al buco nero, riportate a note udibili), primi 30 secondi;
@@ -141,9 +166,10 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 
 ## Sicurezza e accessibilità
 
-- **Lampi**: unità Morse di 220 ms, quindi al massimo 2,3 lampi al secondo (limite: 3). La luce sale in 70 ms e scende in 110 ms. Il tremolio della fiamma non supera mai l'8% della luce: resta sotto la soglia di un lampo.
-- **Riduci movimento**: niente lampi (la luce si accende una volta, piano), niente tremolio, niente volo: il cielo intero compare subito, e la luce viva sta ferma.
-- **Suono**: parte al primo tocco; il pulsante "Suono" lo spegne.
+- **Lampi**: unità Morse di 220 ms, quindi al massimo 2,3 lampi al secondo (limite: 3). La luce sale in 70 ms e scende in 110 ms. Il tremolio non supera mai l'8% della luce: resta sotto la soglia di un lampo. Tra un impulso e l'altro la luce scende al 22%, non a zero: il contrasto è più basso di un lampo su nero.
+- **Riduci movimento**: niente lampi (i nove colori si accendono una volta, piano, senza immagini), niente tremolio, niente volo: il cielo intero compare subito, e il segno e le bolle stanno fermi.
+- **Suono**: parte al primo tocco; si regola con il volume del telefono.
+- **Colore**: nessuna informazione passa solo dal colore. Le lettere sono scritte sulle bolle, i luoghi hanno un nome.
 - **Tastiera e lettori di schermo**: Invio sveglia il monolite; gli stati vengono annunciati.
 - **Lingue**: italiano e inglese semplice. Parte nella lingua del telefono.
 
@@ -162,12 +188,12 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 cd prova && node prova.js <cartella di uscita>
 ```
 
-45 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, gesto, tastiera di bolle, parole proposte, 140 caratteri,
-nove immagini nel Morse, frasi al centro che svaniscono,
-9 impulsi S.O.S., mai 3 lampi al secondo, salita di almeno 70 ms, vibrazione in Morse, contatore,
-sguardo da 3 secondi luce a mille anni luce, anni, "Trova il grido", inglese, schermo piccolo,
-"riduci movimento", tastiera, nessuna risorsa esterna. Vibrazione, torcia e suono veri si possono
-verificare solo su telefoni reali.
+46 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, gesto, tastiera di bolle, parole proposte,
+140 caratteri, nove immagini nel Morse, trasmissione a colori, 9 impulsi S.O.S., mai 3 lampi al secondo,
+salita di almeno 70 ms, vibrazione in Morse, km del grido, frasi al centro che svaniscono, sguardo da
+3 secondi luce a mille anni luce, anni, titolo in più lingue, attestato, inglese, schermo piccolo,
+"riduci movimento", tastiera fisica, nessuna risorsa esterna. Vibrazione, torcia, suono e fluidità veri
+si possono verificare solo su telefoni reali.
 
 ## Punti aperti
 
@@ -176,6 +202,7 @@ verificare solo su telefoni reali.
 - Due schermi collegati (telefono e computer o proiezione): da fare, serve un piccolo servizio di collegamento.
 - Immagini: mancano gli animali del mare e una bomba atomica; gli archivi raggiungibili da qui non li avevano in pubblico dominio.
 - Conferma di Vito Lecci e del Parco Astronomico Sidereus: finché manca, i testi dicono "prototipo".
+- Open Badge vero: servono un ente che lo rilascia, un servizio che lo firma e la trasmissione vera (vedi "L'attestato").
 - Video di 1–2 minuti per il bando A MAZE. Awards 2027 (scadenza 10 gennaio 2027).
 - Fase 2, installazione fisica: lastra nera 1:4:9 alta circa 90 cm con un telefono incassato.
 
