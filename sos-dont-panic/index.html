@@ -62,7 +62,7 @@ button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px soli
 .txt{background:none;border:0;color:var(--dim);padding:0 8px;font:11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .txt:hover,.txt:focus-visible{color:var(--ink)}
 #hint,#tools,#composer{position:absolute;z-index:2;left:8%;right:8%;display:none}
-#hint{top:65%;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s}
+#hint{top:68%;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s}
 #hint.show{opacity:1}
 #hint b{font:400 17px/1.4 var(--display);letter-spacing:.06em;color:var(--ink);-webkit-text-stroke:.3px}
 #tools{bottom:calc(26px + env(safe-area-inset-bottom));justify-content:space-between;left:4%;right:4%}
@@ -87,6 +87,8 @@ textarea:focus-visible{outline:none}
 #slab[data-state=readout] #after{display:flex}
 #slab[data-state=idle] #hint{display:grid}
 #slab[data-state=idle] #tools{display:flex}
+/* Le parole piccole stanno sopra la schiuma: più chiare, con un'ombra nera intorno */
+#slab[data-state=idle] :is(#tools .txt,#note,#hint b,#gate){color:#e9e5dd;text-shadow:0 0 3px #000,0 0 6px #000,0 0 12px #000,0 0 18px #000}
 #slab[data-state=compose] #composer{display:grid}
 #slab[data-state=transmit] #note,#slab[data-state=journey] #note,#slab[data-state=compose] #note{opacity:0;pointer-events:none}
 
@@ -191,7 +193,7 @@ it:{
   b1:"Un grido d'aiuto è partito da questo telefono",b2:(c,b)=>`${c} caratteri · ${b} bit · come luce, suono e vibrazione`,
   b3:"Prototipo: il grido non è stato trasmesso nello spazio con un'antenna.",
   about:[
-    "Il telefono è il monolite. Tieni premuta la bolla: si apre un buco nero. Intorno girano le lettere: dentro le vocali, fuori le consonanti in ordine alfabetico. Tocca il centro per lo spazio, tienilo premuto per lanciare il grido.",
+    "Il telefono è il monolite. All'inizio c'è un mare di bolle, come schiuma: ogni bolla è un universo immaginato, quella al centro è il nostro. Tienine premuta una: si apre un buco nero. Intorno girano le lettere: dentro le vocali, fuori le consonanti in ordine alfabetico. Tocca il centro per lo spazio, tienilo premuto per lanciare il grido.",
     "Questo è un prototipo. Il telefono trasmette S.O.S. con luce, suono e vibrazione. Nessun messaggio viene ancora inviato nello spazio con un'antenna. Anche l'attestato finale lo dice.",
     "Ogni lettera ha un colore. È il colore della sua luce intorno al buco nero e del suo arco nel cerchio del grido, che si allarga alla velocità della luce.",
     "I punti sono 109.400 stelle vere del catalogo HYG, ognuna alla sua posizione e alla sua distanza. I loro colori sono quelli veri, resi più vivi. Pianeti e nebulose sono foto della NASA fatte di particelle: la distanza è vera, la grandezza no, altrimenti non si vedrebbero. I pianeti sono circa dove si trovano oggi. Il buco nero è calcolato, non fotografato. La Via Lattea alla fine è un modello: nessuno l'ha mai vista da fuori.",
@@ -222,7 +224,7 @@ en:{
   b1:"A cry for help left this phone",b2:(c,b)=>`${c} characters · ${b} bits · as light, sound and vibration`,
   b3:"Prototype: the cry was not sent into space with an antenna.",
   about:[
-    "The phone is the monolith. Press and hold the bubble: a black hole opens. The letters turn around it: the vowels are inside, the consonants are outside in alphabetical order. Tap the centre for a space, press and hold it to launch your cry.",
+    "The phone is the monolith. It starts with a sea of bubbles, like foam: each bubble is an imagined universe, and the one in the centre is ours. Press and hold one: a black hole opens. The letters turn around it: the vowels are inside, the consonants are outside in alphabetical order. Tap the centre for a space, press and hold it to launch your cry.",
     "This is a prototype. The phone sends S.O.S. with light, sound and vibration. No message is sent into space with an antenna yet. The certificate at the end says this too.",
     "Each letter has a colour. It is the colour of its light around the black hole and of its arc in the circle of the cry, which grows at the speed of light.",
     "The dots are 109,400 real stars from the HYG catalogue, each one at its real position and distance. Their colours are the real ones, made stronger. Planets and nebulae are NASA photos made of particles: the distance is real, the size is not, or you could not see them. The planets are about where they are today. The black hole is calculated, not photographed. The Milky Way at the end is a model: no one has ever seen it from outside.",
@@ -502,8 +504,10 @@ async function torchOpen(){
   if(!caps.torch){t.stop();throw new Error('no-torch')}
   torchTrack=t;
 }
-function torchSet(v){if(torchTrack)torchTrack.applyConstraints({advanced:[{torch:v}]}).catch(()=>{})}
-function torchClose(){if(torchTrack){const t=torchTrack;torchTrack=null;t.applyConstraints({advanced:[{torch:false}]}).catch(()=>{}).then(()=>t.stop())}}
+// Sicurezza: se il telefono si blocca un attimo, le accensioni in ritardo non si accavallano: tra l'una e l'altra passano sempre almeno 350 ms
+let torchLast=-1e9,torchLater=0;
+function torchSet(v){clearTimeout(torchLater);if(v){const n=performance.now(),q=350-(n-torchLast);if(q>0){torchLater=setTimeout(()=>torchSet(true),q+1);return}torchLast=n}if(torchTrack)torchTrack.applyConstraints({advanced:[{torch:v}]}).catch(()=>{})}
+function torchClose(){clearTimeout(torchLater);if(torchTrack){const t=torchTrack;torchTrack=null;t.applyConstraints({advanced:[{torch:false}]}).catch(()=>{}).then(()=>t.stop())}}
 
 let lock=null;
 function lockOn(){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{lock=l}).catch(()=>{})}catch(e){}}
@@ -567,7 +571,7 @@ function release(e){
   if(!hold)return;
   const short=performance.now()-hold.t<260;hold=null;buzz(0);holdToneStop(false);
   // Un tocco breve: un'onda parte dal dito
-  if(short){B.tap=performance.now();ripples.push({t:B.tap,x:gx,y:gy});voice.startle();later(()=>voice.curious(),260);buzz(14)}
+  if(short){B.tap=performance.now();foamTap();ripples.push({t:B.tap,x:gx,y:gy});voice.startle();later(()=>voice.curious(),260);buzz(14)}
 }
 slab.addEventListener('pointerup',e=>{release(e);audioStart();fullscreen()});   // sul telefono suono e schermo intero partono solo quando il dito si alza
 slab.addEventListener('pointercancel',release);
@@ -636,7 +640,7 @@ const EYE={x:0,y:0,R:0,p:0,hold:null,k:0};
 function layoutKb(){
   const W=kbc.getBoundingClientRect().width;if(!W)return;
   const D=Math.min(W,slab.clientHeight*.48,440),R=D/2-2,cx=W/2,cy=R+2,H=Math.ceil(STRIP+D+4);
-  const d=Math.min(2,devicePixelRatio||1);kbc.style.height=kbw.style.height=H+'px';
+  const d=Math.min(DMAX,devicePixelRatio||1);kbc.style.height=kbw.style.height=H+'px';
   kbc.style.top=kbw.style.top=slab.clientHeight/2-cy+'px';   // la pupilla sta al centro esatto: lì si aprirà il cerchio delle immagini
   kbc.width=Math.round(W*d);kbc.height=Math.round(H*d);
   const dw=Math.min(1.5,d);kbw.width=Math.round(W*dw);kbw.height=Math.round(H*dw);kbW=W;kbH=H;Object.assign(EYE,{x:cx,y:cy,R,p:R*.25,hold:null,k:0});
@@ -930,7 +934,52 @@ if(f<0.){float q=clamp(L/rr,0.,1.),z=sqrt(max(1.-q*q,0.));vec3 N=vec3(n*q,z);
 vec3 film=.5+.5*cos(6.2832*(vec3(0.,.33,.67)+z*1.7+.5*n2(p*5.+T*.12)+T*.05));c+=film*pow(q,5.)*.30*(1.-.6*F);
 c+=vec3(1.)*(pow(max(dot(N,normalize(vec3(-.52,-.60,.60))),0.),70.)*.85+pow(max(dot(N,normalize(vec3(.50,.62,.60))),0.),26.)*.14);}
 vec3 d3=vec3(f-.0016,f,f+.0016)/(.0019+.003*F);c+=exp(-d3*d3)*(.35+.65*abs(m));
-c+=(h2(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(max(c,0.)*uV.z,1.);}`;
+c+=(h2(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(max(c,0.)*uV.z,max(smoothstep(.002,-.002,f),F*F));}`;
+/* ---------- La schiuma ----------
+   Un mare di bolle, come la schiuma del bagno: ogni bolla è un universo. Le bolle si toccano e si schiacciano, e tra due vicine nasce una
+   parete dritta (diagramma di potenza: la stessa regola che dà la forma alla schiuma vera). Dentro ognuna c'è un universo diverso, fatto di grani.
+   È immaginazione: che esistano altri universi è un'ipotesi, nessuno li ha mai visti. */
+const NW=10,FVS=`attribute vec2 a;uniform vec3 uR;uniform vec4 uC;varying vec2 vG;
+void main(){vG=a*uC.z*1.04;vec2 p=uC.xy+vG;gl_Position=vec4(p.x*2.,-p.y*2.*uR.x/uR.y,0.,1.);}`;
+const FFS=`precision highp float;varying vec2 vG;uniform vec3 uR;uniform vec4 uC,uU,uV;uniform vec3 uN[${NW}];uniform sampler2D uX;
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
+vec3 pal(float h){return .5+.5*cos(6.2832*(h+vec3(0.,.33,.67)));}
+mat2 ro(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+// Un campo di densità diventa grani: più è denso, più grani si accendono
+float gr(vec2 q,float d,float K){vec2 u=q*K,i=floor(u);float r=h2(i+uU.y*17.);vec2 o=fract(u)-.5-.25*vec2(r-.5,h2(i+3.3)-.5);return step(r,d)*smoothstep(.5,.12,length(o))*(.45+.9*h2(i+9.1));}
+vec3 uni(vec2 u,float y,float se,float hu,float T,float K){
+vec3 A=pal(hu),B=pal(hu+.28),c=vec3(0.);float R=length(u);
+c+=gr(u*ro(se),.035,K*.55)*mix(vec3(1.),B,.4)*.8;
+if(y<.5){vec2 q=u*ro(se*6.);q.y/=.35+.5*fract(se*7.3);q*=ro(T*.12+se);float r=length(q),n=2.+floor(3.*fract(se*3.7)),a=atan(q.y,q.x),m=pow(.5+.5*cos(n*(a-log(r+.03)*(1.9+fract(se*5.1)))),2.5),d=exp(-r*3.)*(.10+1.5*m);
+c+=gr(q,d,K)*mix(A,B,smoothstep(.1,.8,r))*2.1+A*d*.22+vec3(1.,.93,.8)*exp(-r*r*70.)*1.3;}
+else if(y<1.5){vec2 q=u*ro(se*6.);float r=length(q);vec2 k=vec2(q.x,q.y/.24);float D=length(k),dop=1.-.65*q.x/max(D,.1),g=.55+.6*n2(vec2(D*22.,2.2*sin(atan(k.y,k.x)-T*.5)+2.2));
+float up=exp(-pow((r-.31)/.035,2.)),di=smoothstep(.30,.38,D)*exp(-(D-.34)*3.2);vec3 H=mix(vec3(1.,.95,.85),A,.55);
+c*=smoothstep(.2,.45,r);c+=H*up*(.8+.5*g)*dop;c*=smoothstep(.20,.235,r);if(q.y>-.03||r>.25)c+=H*di*g*dop*1.25;}
+else if(y<2.5){vec2 q=u*1.7+se*9.;float f=n2(q+1.6*n2(q*1.6+T*.05)),g=n2(q*2.3+2.2*f-T*.03),d=pow(f*g*1.9,1.6)*(1.1-R);
+c+=mix(A,B,smoothstep(.25,.7,g))*d*1.5+gr(u,d*.8,K)*mix(vec3(1.),A,.5)*1.1;}
+else if(y<3.5){vec2 q=u*ro(se*6.);q.y/=.42;float r=length(q);c+=mix(vec3(1.),A,.35)*(exp(-dot(u,u)*170.)*1.8)+A*exp(-R*7.)*.6;
+for(int i=0;i<4;i++){float j=float(i),o=.26+.17*j,w=T*(.9-.17*j)+se*20.+j*2.1;vec2 b=vec2(cos(w),sin(w))*o;vec2 e=(q-b)*vec2(1.,.42);c+=B*exp(-pow((r-o)/.012,2.))*.30+pal(hu+.17*j+.4)*smoothstep(.052+.012*j,.03,length(e))*1.3;}}
+else if(y<4.5){vec2 q=u*2.4+se*11.;q+=.5*vec2(n2(q*1.3+T*.04),n2(q*1.3+7.));float a=1.-abs(2.*n2(q)-1.),b=1.-abs(2.*n2(q*1.9+4.)-1.),d=pow(a,7.)*.9+pow(b,9.)*.5;
+c+=mix(A,B,b)*d*.55+gr(u,d,K)*mix(A,vec3(1.),.35)*1.8;}
+else if(y<5.5){float a=atan(u.y,u.x),o=.46+.05*sin(T*.3+se*9.),k=n2(vec2(a*3.+se*7.,R*5.)),d=exp(-pow((R-o-.12*(k-.5))/.09,2.))+.35*exp(-R*4.)*pow(n2(vec2(a*7.,se)),2.);
+c+=mix(A,B,k)*d*.7+gr(u,d*.9,K)*mix(B,vec3(1.),.4)*1.6+vec3(1.)*exp(-R*R*500.);}
+else if(y<6.5){float a=atan(u.y,u.x);for(int i=0;i<5;i++){float j=float(i),o=.16+.14*j,m=2.+floor(8.*fract(se*(3.1+j*2.7))),k=2.+floor(8.*fract(se*(5.3+j*1.9)));
+float rr=o*(1.+.09*cos(m*a+T*.35*(mod(j,2.)*2.-1.)+j)+.07*cos(k*a-T*.25));c+=pal(hu+.13*j)*(exp(-abs(R-rr)*70.)*.95+exp(-abs(R-rr)*14.)*.12);}}
+else{vec2 q=u*ro(T*.03)*.80,i=vec2(mod(y,5.),floor(y/5.));float m=smoothstep(.92,.55,R);vec3 x=texture2D(uX,(i+.5+q*.5)*vec2(.2,.25)).rgb;c=c*.5+x*m*1.25;}
+return c;}
+void main(){float r=uC.z,F=uC.w,T=uV.x,L=length(vG),k=.085*r;vec2 g=vG/max(L,1e-4);
+float S=exp(-(r-L)/k);vec2 n=g*S;for(int i=0;i<${NW};i++){float e=exp(-min(uN[i].z-dot(vG,uN[i].xy),r*4.)/k);S+=e;n+=uN[i].xy*e;}
+float s=-k*log(S),px=1.3/uR.x,al=smoothstep(0.,px*1.6,s);if(al<=0.)discard;n/=max(length(n),1e-3);
+float q=clamp(1.-s/(r*.92),0.,1.);vec2 u=vG/r;float z=sqrt(max(1.-dot(u,u),0.));
+vec3 c=uU.x<-.5?vec3(0.):uni(u*(1.+.35*q*q),uU.x,uU.y,uU.z,T,min(105.,r*uR.x/(1.5*uR.z)))*(1.-.85*q*q*q);
+vec2 l=vec2(cos(T*.23-2.2),sin(T*.23-2.2));float v=dot(n,l),W=r/.30+.10;vec3 w=vec3(.052,.030,.014)*W,q3=exp(-s/w);
+vec3 film=.5+.5*cos(6.2832*(vec3(0.,.33,.67)+q*1.5+uU.y*3.+.35*n2(u*2.5+T*.12)+T*.04));
+c+=film*pow(q,5.)*.24+max(v,0.)*vec3(1.,.86,.66)*q3*.75+max(-v,0.)*(vec3(.42,.10,1.)*exp(-s/w.y)*.75+vec3(.05,.24,1.)*exp(-s/w.x)*.45);
+vec3 N=vec3(u,z);c+=pow(max(dot(N,normalize(vec3(-.50,-.58,.62))),0.),110.)*.95+pow(max(dot(N,normalize(vec3(.48,.60,.62))),0.),40.)*.16;
+vec3 d3=vec3(s-px*1.4,s-px*2.2,s-px*3.)/(px*1.5);c+=exp(-d3*d3)*(.20+.45*abs(v));
+c=mix(c,vec3(.60,.60,.58),F*F*.92);c+=(h2(gl_FragCoord.xy)-.5)/255.;
+gl_FragColor=vec4(max(c,0.)*uV.z*al,al);}`;
 /* ---------- La polvere ----------
    Migliaia di grani in correnti che si piegano su sé stesse, come fumo. Vengono attirati dalla bolla e scivolano intorno al suo bordo. */
 const DVS=`attribute vec4 a;uniform vec4 uD,uE;varying vec4 vC;
@@ -962,7 +1011,7 @@ void main(){vec2 pc=gl_PointCoord-.5;float k=smoothstep(0.,.2,vS),a=mix(1.,smoot
 vec3 c=texture2D(uX,vU+pc*uL.xy*(1.-k)).rgb*uL.z*(1.+.25*vS);
 // Oltre il pieno la luce va verso il bianco, senza cambiare tinta
 float x=max(c.r,max(c.g,c.b));if(x>1.)c=mix(c/x,vec3(1.),min(.4,(x-1.)*.7));gl_FragColor=vec4(c*a,uL.w>.9?a:a*min(1.,1.3*max(c.r,max(c.g,c.b))));}`;
-let PB=null,PD=null,PM=null,bufTri=null,bufDust=null,bufGal=null,NG=0,bufGrid=null,gridN=0,gridKey='',bufSpr=null,texSky=null;
+let PF=null,bufQuad=null,PB=null,PD=null,PM=null,bufTri=null,bufDust=null,bufGal=null,NG=0,bufGrid=null,gridN=0,gridKey='',bufSpr=null,texSky=null;
 const NDUST=15000,SPR=76,TEX=[null,null],texOf=[null,null];
 function glProg(sh,vs,fs,names,err){
   const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,vs));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);
@@ -989,6 +1038,7 @@ function galaxy(){
 function matterInit(sh){
   PB=glProg(sh,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',BFS,['uR','uW','uG','uV'],'waveErr');
   PD=glProg(sh,DVS,DFS,['uD','uE'],'dustErr');PM=glProg(sh,MVS,MFS,['uP','uQ','uM','uC','uX','uL'],'matErr');
+  PF=glProg(sh,FVS,FFS,['uR','uC','uU','uV','uN','uX'],'foamErr');bufQuad=vbuf(new Float32Array([-1,-1,1,-1,-1,1,1,1]));
   bufTri=vbuf(new Float32Array([-1,-1,3,-1,-1,3]));
   const r=new Float32Array(NDUST*4);for(let i=0;i<r.length;i++)r[i]=Math.random();bufDust=vbuf(r);bufGal=vbuf(galaxy());
   const g=new Float32Array(SPR*SPR*2);for(let i=0;i<SPR*SPR;i++){g[i*2]=(i%SPR+.5)/SPR;g[i*2+1]=((i/SPR|0)+.5)/SPR}bufSpr=vbuf(g);
@@ -997,17 +1047,85 @@ function matterInit(sh){
 }
 function use2(P,buf,n){gl.useProgram(P.P);for(const l of[loc3.aPos,loc3.aMc])if(l>0)gl.disableVertexAttribArray(l);gl.enableVertexAttribArray(0);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(0,n,gl.FLOAT,false,0,0)}
 function back2(){gl.useProgram(prog);gl.enableVertexAttribArray(loc3.aPos);gl.enableVertexAttribArray(loc3.aMc);gl.blendFunc(gl.ONE,gl.ONE)}
-const BUB={x:0,y:-.04,r:.3,ph:0};
+/* La schiuma: bolle vere che si spingono. L'acqua le tiene su, i bordi dello schermo le tagliano. La prima (FOAM.b[0]) è il nostro universo:
+   il suo bordo scrive S, O, S e dentro gira la Via Lattea. Ogni tanto una bolla scoppia e al suo posto ne nasce un'altra. */
+const BUB={x:0,y:-.04,r:.25,ph:0},FOAM={b:[],asp:0,via:0,sel:0,next:0,mis:0},UNI=[0,1,17,4,0,2,6,3,0,5,16,1,4,0,2,3,14,6,0,5,4,10,1,2];
+let fq=19;const frnd=()=>(fq=(fq*16807)%2147483647)/2147483647;
+function newUni(b){b.u=UNI[Math.random()*UNI.length|0];b.se=.05+.9*Math.random();b.hu=Math.random()}
+function foamInit(asp){
+  const F=FOAM;F.asp=asp;F.sel=0;fq=19;F.b=[{x:0,y:-.10*asp,R:.25,r:.25,home:true,fix:true,vx:0,vy:0,k:1,u:0,se:.3,hu:.6},{x:0,y:.32*asp,R:.36,r:.36,txt:true,fix:true,vx:0,vy:0,k:1,u:-1,se:.5,hu:.6}];foamText();F.b[1].r=F.b[1].R;
+  let A=.45;const mk=(R,y)=>{const b={x:(frnd()-.5)*1.1,y,R,r:R,vx:0,vy:0,k:.7+.6*frnd(),ph:frnd()*6.28,u:0,se:0,hu:0};newUni(b);F.b.push(b);A+=2.386*R*R};
+  for(let i=0;i<15;i++)mk(.115+.085*frnd(),(-.5+(i+frnd())/15)*asp);
+  while(A<asp*1.12&&F.b.length<60)mk(.055+.045*frnd(),(-.5+frnd())*asp);
+  F.b.forEach((b,i)=>{if(i>1)b.u=UNI[i%UNI.length]});
+  for(let i=0;i<260;i++)foamStep(.016,0,0);
+  // I grappoli: dove tra le grandi resta un vuoto nascono famiglie di bolle piccole, attaccate alle grandi e tra loro.
+  // Tutte sullo stesso piano: nessuna copre un'altra. Poi ognuna si ricorda il suo posto
+  for(let giro=0;giro<5;giro++){
+    for(let q=0;q<7000&&F.b.length<330;q++){
+      const X=(frnd()-.5)*1.06,Y=(frnd()-.5)*1.03*asp;let m=1;for(const b of F.b){const dx=X-b.x,dy=Y-b.y;m=Math.min(m,Math.sqrt(dx*dx+dy*dy)-b.r);if(m<.005)break}
+      if(m>=.005){const r=Math.min(m*1.1+.010,[.085,.06,.045,.034,.026][giro]*(.6+.4*frnd())),b={x:X,y:Y,R:r,r,vx:0,vy:0,k:.7+.6*frnd(),ph:frnd()*6.28};newUni(b);if(r<.022&&frnd()<.6)b.u=-1;F.b.push(b)}}
+    for(let i=0;i<14;i++)foamStep(.016,0,0)}
+  for(const b of F.b){b.hx=b.x;b.hy=b.y}
+}
+// L'avviso sta dentro una bolla vuota, grande quanto serve: così si legge anche in mezzo alla schiuma
+function foamText(){
+  const b=FOAM.b[1],S=slab.getBoundingClientRect(),r=[...document.querySelectorAll('#hint b,#gateWarn,#gateCalm')].map(e=>e.getBoundingClientRect()).filter(q=>q.width);if(!r.length||!S.width)return;
+  const t=Math.min(...r.map(q=>q.top)),u=Math.max(...r.map(q=>q.bottom)),cy=(t+u)/2;let m=0;
+  for(const q of r)for(const y of[q.top,q.bottom])m=Math.max(m,Math.hypot(q.width/2,y-cy));
+  b.y0t=(cy-S.top-S.height/2)/S.width;b.R=clamp((m+S.width*.035)/S.width,.26,.47);if(!FOAM.mis)b.y=b.y0t;
+}
+// Un passo di fisica: chi si sovrappone troppo si allontana, tutti salgono piano, i bordi trattengono
+function foamStep(dt,T,g){
+  const b=FOAM.b,n=b.length,a=FOAM.asp;
+  for(let i=0;i<n;i++){const p=b[i];for(let j=i+1;j<n;j++){const q=b[j],m=(p.r+q.r)*.83,dx=q.x-p.x,dy=q.y-p.y;if(Math.abs(dx)>m||Math.abs(dy)>m)continue;const d2=dx*dx+dy*dy;if(d2>m*m)continue;
+    const d=Math.sqrt(d2)||1e-4,o=(m-d)/d*.42,wp=p.fix?0:q.fix?1:q.r*q.r/(p.r*p.r+q.r*q.r),wq=q.fix?0:1-(p.fix?0:wp);p.x-=dx*o*wp;p.y-=dy*o*wp;q.x+=dx*o*wq;q.y+=dy*o*wq}}
+  for(let i=0;i<n;i++){const p=b[i];if(p.fix)continue;
+    p.vx=(p.vx+dt*(.02*Math.sin(T*.35*p.k+i)+(p.hx===undefined?0:(p.hx-p.x)*.35)))*.94;p.vy=(p.vy+dt*.02*Math.cos(T*.3*p.k+i*2)+dt*(p.hy===undefined?0:(p.hy-p.y)*.35))*.94;if(g>.02)p.vx=p.vy=0;p.x+=p.vx*dt*6;p.y+=p.vy*dt*6;
+    if(g>.02)continue;const bx=.5+.25*p.r,by=-.5*a-.25*p.r;if(p.x<-bx)p.x+=(-bx-p.x)*.3;if(p.x>bx)p.x-=(p.x-bx)*.3;if(p.y<by)p.y+=(by-p.y)*.3;const fy=.5*a+.25*p.r;if(p.y>fy)p.y-=(p.y-fy)*.3}
+}
+function foamAt(x,y){let k=-1,m=0;FOAM.b.forEach((b,i)=>{const v=b.r*b.r-(x-b.x)**2-(y-b.y)**2;if(v>m){m=v;k=i}});return k}
+// Un tocco breve su una bolla la fa scoppiare: al suo posto nasce un altro universo
+function foamTap(){const k=foamAt(gx-.5,(gy-.5)*FOAM.asp);if(k>1)FOAM.b[k].pop=1}
+const WALL=new Float32Array(NW*3),near=[];
+// Il bordo della nostra bolla è ondulato: le vicine si fermano dove arriva l'onda, senza finirci sotto
+function homeR(a,T){let r=1;for(let k=0;k<8;k++)r+=B.w[k]*(.055-.004*k)*Math.cos((k+2)*a+k*1.9+T*(k%2<.5?-.55:.7));return FOAM.b[0].r*r}
+function drawFoamCell(b,F,T,E){
+  near.length=0;
+  for(const q of FOAM.b){if(q===b||q.r<.004)continue;const dx=q.x-b.x,dy=q.y-b.y,m=(b.r+q.r)*(q.home?1.35:1);if(dx>m||dx<-m||dy>m||dy<-m)continue;const L=Math.sqrt(dx*dx+dy*dy)||1e-4;
+    let D;if(q.home){const a=Math.atan2(-dy,-dx),s=Math.min(.6,b.r/q.r*.5);D=L-Math.max(homeR(a,T),homeR(a+s,T),homeR(a-s,T))-.004}else{if(L>m)continue;D=(L*L+b.r*b.r-q.r*q.r)/(2*L)}
+    if(D<-b.r)return;if(D<b.r)near.push([dx/L,dy/L,D])}
+  if(near.length>NW){near.sort((x,y)=>x[2]-y[2]);near.length=NW}
+  for(let i=0;i<NW;i++){const v=near[i];WALL[i*3]=v?v[0]:0;WALL[i*3+1]=v?v[1]:0;WALL[i*3+2]=v?v[2]:9}
+  gl.uniform3fv(PF.uN,WALL);gl.uniform4f(PF.uC,b.x,b.y,b.r,F);gl.uniform4f(PF.uU,b.u>9&&!texSky?0:b.u,b.se||.5,b.hu||0,0);gl.uniform4f(PF.uV,T,0,E,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+}
 function drawBubble(now,dt,calm,w,h,d){
-  if(now>B.next){B.i=(B.i+1)%4;B.next=now+(SAY[B.i]?2600:2200)}const b=SAY[B.i]||42,g=glow*glow*glow;
-  for(let k=0;k<8;k++)B.w[k]+=(((b>>k)&1)-B.w[k])*(calm?1:Math.min(1,dt*1.5));
-  const T=calm?4:now/1000%4000,tap=now>B.tap?Math.max(0,1-(now-B.tap)/900):0,asp=h/w;
-  BUB.r+=((.30+.012*Math.sin(B.breath)+.10*glow+1.5*g)-BUB.r)*(calm?1:Math.min(1,dt*14));BUB.y=-.09*asp+.09*asp*glow;
-  if(PD){use2(PD,bufDust,4);gl.uniform4f(PD.uD,T,asp,(calm?.5:.85)*B.energy*(1-g),d*1.1);gl.uniform4f(PD.uE,BUB.x,BUB.y,BUB.r,glow*.9);gl.drawArrays(gl.POINTS,0,NDUST);back2()}
-  // La galassia dentro la bolla: la stessa del finale, vista da fuori
-  if(bufGal){BUB.ph-=dt*(calm?0:.10+5*glow*glow);galRot(BUB.ph,1.02-.7*glow,.45);gl.uniform1f(loc3.uAsp,w/h);gl.uniform1f(loc3.uPx,d);gl.uniform1f(loc3.uCy,-2*BUB.y/asp);gl.uniformMatrix3fv(loc3.uRot,false,GR);gl.uniform3f(loc3.uOff,GC[0]*SUN_GC,GC[1]*SUN_GC,GC[2]*SUN_GC);
-    drawObj(bufGal,NG,gl.POINTS,BUB.r*2.25/17000,.26*B.energy*(1-.5*g),.8,false);gl.uniform3f(loc3.uOff,0,0,0)}
-  if(PB){use2(PB,bufTri,2);gl.uniform3f(PB.uR,w,h,d);gl.uniform1fv(PB.uW,B.w);gl.uniform4f(PB.uG,BUB.x,BUB.y,BUB.r,glow*glow);gl.uniform4f(PB.uV,T,tap,.35+.65*B.energy,0);gl.drawArrays(gl.TRIANGLES,0,3);back2()}
+  if(now>B.next){B.i=(B.i+1)%4;B.next=now+(SAY[B.i]?2600:2200)}const say=SAY[B.i]||42,g=glow*glow*glow,asp=h/w,F=FOAM;
+  for(let k=0;k<8;k++)B.w[k]+=(((say>>k)&1)-B.w[k])*(calm?1:Math.min(1,dt*1.5));
+  const T=calm?4:now/1000%4000,tap=now>B.tap?Math.max(0,1-(now-B.tap)/900):0,E=.35+.65*B.energy;
+  if(DMAX>1.3&&now>2500&&!hold){lento[0]+=dt;if(++lento[1]>=50){if(lento[0]/lento[1]>.029&&devicePixelRatio>1.3){DMAX=1.3;slab.dataset.leggera='1';size()}lento=[0,0]}}
+  if(Math.abs(F.asp-asp)>.03)foamInit(asp);
+  if(!hold&&glow<.02)F.sel=-1;else if(F.sel<0){const k=foamAt(gx-.5,(gy-.5)*asp);F.sel=k>1?k:0}
+  if(now-F.mis>600){foamText();F.mis=now}
+  if(!calm&&now>F.next){if(F.next){const k=2+Math.random()*(F.b.length-2)|0;if(F.b[k].R<.1&&k!==F.sel)F.b[k].pop=1}F.next=now+1800+1600*Math.random()}
+  F.b.forEach((b,i)=>{const sel=i===F.sel;const spinta=F.sel>1&&glow>.04;b.fix=sel||(i<2&&!spinta);
+    if(b.pop&&!sel){b.r*=Math.pow(.0008,dt*4);if(b.r<.004){b.pop=0;b.r=.004;newUni(b)}return}
+    const want=b.R*(1+(calm?0:.035*Math.sin(T*.9*b.k+(b.ph||0))))+(sel?.10*glow+1.5*g:0);b.r+=(want-b.r)*(calm?1:Math.min(1,dt*(sel?14:i?2.2:6)));
+    if(sel){if(b.x0===undefined){b.x0=b.x;b.y0=b.y}const m=glow*glow;b.x=b.x0*(1-m);b.y=b.y0*(1-m)}else{if(b.x0!==undefined){b.x0=b.y0=undefined}if(spinta){}else if(!i){b.x+=(0-b.x)*Math.min(1,dt*4);b.y+=(-.10*asp-b.y)*Math.min(1,dt*4)}else if(b.txt){b.x-=b.x*Math.min(1,dt*4);b.y+=(b.y0t-b.y)*Math.min(1,dt*4)}}});
+  if(!calm||glow>.02)for(let k=glow>.02?3:1;k--;)foamStep(dt,T,g);
+  const H=F.b[0];BUB.x=H.x;BUB.y=H.y;BUB.r=H.r;slab.dataset.bolle=String(F.b.length);slab.dataset.universi=String(new Set(F.b.map(b=>b.u)).size);slab.dataset.avviso=[F.b[1].x,F.b[1].y,F.b[1].r].map(v=>v.toFixed(3)).join();
+  if(PD){use2(PD,bufDust,4);gl.uniform4f(PD.uD,T,asp,(calm?.3:.5)*B.energy*(1-g),d*1.1);gl.uniform4f(PD.uE,BUB.x,BUB.y,BUB.r,glow*.9);gl.drawArrays(gl.POINTS,0,NDUST);back2()}
+  const over=()=>gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA),foam=()=>{use2(PF,bufQuad,2);over();gl.uniform3f(PF.uR,w,h,d);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texSky||TEX[0]);gl.uniform1i(PF.uX,0)};
+  const low=b=>1-.8*smooth(.37,.44,b.y/asp);
+  if(PF){foam();
+    // In fondo la schiuma è più scura: lì ci sono le parole piccole
+    F.b.forEach((b,i)=>{if(i&&i!==F.sel)drawFoamCell(b,0,T,E*(1-.35*g)*(b.txt?.8:low(b)))});back2()}
+  const mine=F.sel<=0?glow:0,mg=mine*mine*mine;
+  if(PB){use2(PB,bufTri,2);over();gl.uniform3f(PB.uR,w,h,d);gl.uniform1fv(PB.uW,B.w);gl.uniform4f(PB.uG,BUB.x,BUB.y,BUB.r,mine*mine);gl.uniform4f(PB.uV,T,tap,E,0);gl.drawArrays(gl.TRIANGLES,0,3);back2()}
+  // La galassia dentro la nostra bolla: la stessa del finale, vista da fuori
+  if(bufGal){BUB.ph-=dt*(calm?0:.10+5*mine*mine);galRot(BUB.ph,1.02-.7*mine,.45);gl.uniform1f(loc3.uAsp,w/h);gl.uniform1f(loc3.uPx,d);gl.uniform1f(loc3.uCy,-2*BUB.y/asp);gl.uniformMatrix3fv(loc3.uRot,false,GR);const gs=BUB.r*2.25/17000,gx0=BUB.x*2*2.6/1.9/gs;gl.uniform3f(loc3.uOff,GC[0]*SUN_GC-GR[0]*gx0,GC[1]*SUN_GC-GR[3]*gx0,GC[2]*SUN_GC-GR[6]*gx0);
+    drawObj(bufGal,NG,gl.POINTS,gs,.26*B.energy*(1-.5*mg),.8,false);gl.uniform3f(loc3.uOff,0,0,0)}
+  if(PF&&F.sel>0){foam();drawFoamCell(F.b[F.sel],glow*glow,T,E);back2()}
 }
 const GR=new Float32Array(9);
 function galRot(ph,tilt,roll){                         // guarda il disco dall'alto, inclinato: righe della vista = assi della galassia girati
@@ -1047,6 +1165,7 @@ function bodies(){
   return out;
 }
 let EARTH=0,BODY=bodies();
+let DMAX=2,lento=[0,0];                 // se il telefono fatica con la schiuma, la risoluzione scende una volta sola
 const PAN=[0,0,0];                      // il punto che sta al centro dello schermo: prima noi, alla fine quasi il centro della Via Lattea
 const FS=`precision mediump float;varying vec3 vCol;varying float vA;uniform float uLine;
 void main(){float a=uLine>0.5?1.:smoothstep(.5,.05,length(gl_PointCoord-.5));gl_FragColor=vec4(vCol*a*vA,1.);}`;
@@ -1092,7 +1211,7 @@ function project(x,y,z,inv,w,h){
 }
 const NPOS=NAMED.map(([name,ra,dec,ly,mag])=>{const d=ly*LY_PC,a=ra/24*Math.PI*2,b=dec*Math.PI/180;return{name,ly,mag,d,x:d*Math.cos(b)*Math.cos(a),y:d*Math.cos(b)*Math.sin(a),z:d*Math.sin(b)}});
 function size(){
-  const r=slab.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
+  const r=slab.getBoundingClientRect(),d=Math.min(DMAX,devicePixelRatio||1),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
   for(const c of[glc,hudc,wipec]){c.width=w;c.height=h}
   if(gl)gl.viewport(0,0,w,h);
 }
@@ -1217,7 +1336,7 @@ let prevT=0,hueS=28,ringOf=null,ringBytes=new Uint8Array(0);
 // Se un fotogramma fallisce, il successivo parte lo stesso: l'opera non si ferma mai.
 function frame(now){requestAnimationFrame(frame);try{draw(now)}catch(e){}}
 function draw(now){
-  const w=hudc.width,h=hudc.height,d=Math.min(2,devicePixelRatio||1),calm=still.matches,dt=Math.min(.05,(now-prevT)/1000||.016);prevT=now;
+  const w=hudc.width,h=hudc.height,d=Math.min(DMAX,devicePixelRatio||1),calm=still.matches,dt=Math.min(.05,(now-prevT)/1000||.016);prevT=now;
   const wall=Date.now(),t=now/1000;
 
   /* --- stato del gesto --- */

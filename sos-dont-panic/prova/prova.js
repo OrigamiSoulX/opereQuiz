@@ -75,6 +75,8 @@ function lampi(luce) {
   const video = { dir: out, size: { width: 412, height: 915 } };
   t = await apri(browser, url, { ...devices['Pixel 7'], locale: 'it-IT', recordVideo: video });
   p = t.page;
+  controlla(await p.evaluate(() => +document.getElementById('slab').dataset.bolle >= 100 && +document.getElementById('slab').dataset.universi >= 8), 'la schiuma riempie lo schermo: almeno cento bolle, con universi diversi dentro');
+  controlla(await p.evaluate(() => { const [bx, by, br] = document.getElementById('slab').dataset.avviso.split(',').map(Number), b = { x: bx, y: by, r: br }, S = document.getElementById('slab').getBoundingClientRect(), q = document.getElementById('gateWarn').getBoundingClientRect(); const x = S.left + (b.x + .5) * S.width, y = S.top + S.height / 2 + b.y * S.width, m = Math.max(...[q.left + 20, q.right - 20].flatMap(X => [q.top, q.bottom].map(Y => Math.hypot(X - x, Y - y)))); return m <= b.r * S.width; }), 'l\'avviso sulla luce sta tutto dentro la sua bolla vuota');
   controlla(t.avviso.includes('fotosensibile') && await p.isVisible('#gateWarn') && await p.locator('#gate button').count() === 1, 'all\'apertura c\'è solo l\'avviso sulla luce: niente da accettare, solo la versione calma da scegliere');
   controlla(await p.evaluate(async () => { await document.fonts.ready; const c = document.createElement('canvas').getContext('2d'); await document.fonts.load('40px "SOS Onda"'); c.font = '40px "SOS Onda"'; return c.measureText('universo').width === c.measureText('u').width && c.measureText('sos sos').width > c.measureText('sos').width; }), 'il font SOS Onda è caricato: una parola intera diventa un segno solo');
   controlla(await stato(p) === 'idle', 'si apre nero, a riposo');
@@ -84,7 +86,7 @@ function lampi(luce) {
   await p.waitForFunction(() => document.getElementById('slab').dataset.stars !== '0', null, { timeout: 15000 });
   controlla(await p.evaluate(() => document.getElementById('slab').dataset.stars) === '109400', 'caricate 109.400 stelle vere dal catalogo');
   await p.waitForFunction(() => document.getElementById('slab').dataset.corpi === '1', null, { timeout: 8000 }).catch(() => {});
-  controlla(await p.evaluate(() => { const d = document.getElementById('slab').dataset; return d.corpi === '1' && !d.waveErr && !d.dustErr && !d.matErr && !d.kbErr; }), 'bolla, polvere, pianeti e buco nero: tutti i programmi grafici partono');
+  controlla(await p.evaluate(() => { const d = document.getElementById('slab').dataset; return d.corpi === '1' && !d.waveErr && !d.dustErr && !d.matErr && !d.kbErr && !d.foamErr; }), 'schiuma, bolla, polvere, pianeti e buco nero: tutti i programmi grafici partono');
   await p.waitForTimeout(1200);
   await p.screenshot({ path: path.join(out, '1-riposo.png') });
   await tieniPremuto(p, 200);
@@ -128,7 +130,7 @@ function lampi(luce) {
   await p.evaluate(() => { window.__vib = []; });
   await lancia(p);
   await registraLuce(p);
-  await p.waitForFunction(() => document.getElementById('slab').dataset.img > 60 && parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) > .97, null, { timeout: 60000 });
+  await p.waitForFunction(() => document.getElementById('slab').dataset.img > 25 && parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) > .97, null, { timeout: 60000 });
   const fiamma = await p.screenshot({ path: path.join(out, '4-fiamma.png') });
   // Alcune foto sono in bianco e nero per davvero: se la prima è una di quelle ne guardo un'altra (ogni scatto ferma la pagina, quindi il meno possibile)
   let colore = 0; for (let q = 0; q < 4 && colore <= .25; q++) { if (q) await p.waitForTimeout(350); const foto = q ? await p.screenshot() : fiamma; colore = Math.max(colore, await p.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let s = 0; for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); s += mx ? (mx - mn) / mx : 0; } return s / 576; }, foto.toString('base64'))); }

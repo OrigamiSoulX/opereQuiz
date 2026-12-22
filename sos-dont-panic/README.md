@@ -11,8 +11,8 @@ in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 ## L'esperienza
 
 0. All'apertura c'è solo l'avviso sulla luce, in basso, con la "Versione calma" a un tocco. Niente da accettare. La torcia è già scelta: dopo un secondo e mezzo il browser chiede da solo il permesso. Chi dice no va avanti con la luce dello schermo.
-1. Al centro c'è una bolla. Il suo bordo vibra con le onde di S, O, S; un lato è caldo, l'altro freddo. Dentro gira la Via Lattea. Mentre le immagini si caricano suona una melodia che si apre man mano che arrivano.
-2. Tieni premuto: la bolla si gonfia, inghiotte lo schermo e si entra nella scrittura.
+1. Lo schermo è pieno di schiuma, come nella vasca da bagno: circa 200 bolle, tutte sullo stesso piano. Si toccano e si schiacciano, ma nessuna copre un'altra. Dentro ognuna c'è un universo diverso (spirali, buchi neri, nebulose, sistemi solari, reti di galassie, segni della nostra lingua); negli angoli tra le grandi si attaccano grappoli di piccole. Quella al centro è il nostro: il bordo vibra con le onde di S, O, S e dentro gira la Via Lattea. L'avviso sta in una bolla vuota tutta sua. Ogni tanto una bolla scoppia e ne nasce un'altra; con un tocco breve la fai scoppiare tu. Mentre le immagini si caricano suona una melodia.
+2. Tieni premuta una bolla qualsiasi: cresce, spinge tutte le altre fuori dallo schermo e si entra nella scrittura.
 3. La tastiera è un buco nero: gas a colori che gira, dentro le vocali, fuori le consonanti in ordine alfabetico. Sopra non c'è scritto nulla: compare solo quello che scrivi. Ogni lettera nasce nella lingua aliena e si decifra in circa 0,8 secondi. Nel buio al centro cresce il segno del grido. Un tocco sul buco nero è lo spazio; **tenuto premuto, lancia**. Il grido è lungo al massimo 140 caratteri.
 4. Il telefono trasmette "S.O.S." in Morse tre volte, per 25 secondi, e con la torcia se c'è il permesso. Dal buco nero escono circa centocinquanta fotografie, dal microbo alla galassia. Ogni foto è fatta di grani: è nitida quando sta ferma, poi si sbriciola e sotto c'è già la prossima. Alla fine tutto si richiude nel punto da cui parte il viaggio.
 5. Il grido è un cerchio di colori che si allarga alla velocità della luce. Lo sguardo invece vola: Terra e Luna, il Sole e i pianeti, le stelle vicine, nebulose, un buco nero, fino alla Via Lattea intera. Ci sono solo la grafica e i nomi dei luoghi. Le frasi compaiono al centro, si decifrano e svaniscono.
@@ -108,6 +108,9 @@ le immagini raccolte dall'artista su Pinterest: la bolla luminosa calda da un la
 | Nebulose e buchi neri | direzione e distanza vere (approssimate, segnate con ~) | valori astronomici pubblicati |
 | Le loro immagini | fotografie NASA, a grani (`immagini/corpi/atlante.webp`, da `dati/corpi.py`) | `immagini/elenco.json` |
 
+**La schiuma è immaginazione.** Che esistano altri universi è un'ipotesi: nessuno li ha mai osservati. Di vero c'è la forma:
+le pareti tra le bolle seguono la regola geometrica della schiuma (diagramma di potenza), e alcune bolle contengono fotografie NASA di nebulose e galassie del nostro universo.
+
 **Cosa non è in scala o non è una foto.** I pianeti e le nebulose sono disegnati molto più grandi del vero, se no non
 si vedrebbero. La Via Lattea intera è un modello di 46.000 punti: nessuno l'ha mai fotografata da fuori. I buchi neri
 sono calcolati (`dati/corpi.py`), non fotografati.
@@ -130,9 +133,9 @@ le stelle ci sono ma non sono nel catalogo.
 
 | Momento | Luce | Suono | Vibrazione (Android) |
 | --- | --- | --- | --- |
-| Riposo | la bolla vibra con le onde di S, O, S | la melodia, dopo il primo tocco | — |
-| Tocco breve | la bolla sussulta | verso di spavento, poi di curiosità | un tocco |
-| Tenere premuto | la bolla si gonfia e si accende | tono che sale | battiti che accelerano |
+| Riposo | un mare di bolle, ognuna un universo; quella al centro vibra con le onde di S, O, S | la melodia, dopo il primo tocco | — |
+| Tocco breve | la bolla toccata scoppia e ne nasce un'altra | verso di spavento, poi di curiosità | un tocco |
+| Tenere premuto | la bolla sotto il dito cresce e spinge via le altre | tono che sale | battiti che accelerano |
 | Risveglio | la bolla inghiotte lo schermo, compare il buco nero | quattro note che salgono | cinque colpi |
 | Scrivere | la lettera nasce aliena e si decifra, il gas si accende, il segno cresce nel buco nero | una nota scelta dal byte | un tocco |
 | Lanciare | il buco nero inghiotte lo schermo | tono che sale | tre colpi |
@@ -188,7 +191,7 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 - **Lampi del Morse**: unità di 250 ms, quindi 2 al secondo (limite: 3). La luce sale in 70 ms e scende in 100 ms. La torcia segue lo stesso ritmo.
 - **Quanta luce**: la luminanza media dello schermo durante la trasmissione è circa 0,32 su 1; nei picchi arriva a 0,75. È meno della versione con i filtri (0,48): di più, i colori veri si lavano via.
 - **Immagini veloci**: cambiano fino a 12 volte al secondo; ogni foto si sbriciola sulla successiva. Le foto sono pareggiate nella luce (`dati/luce.py`). In più **l'opera si misura da sola**: prima di trasmettere simula ogni cambio con la regola WCAG 2.3.1 e sceglie l'immagine che non supera il limite; se non ce n'è una adatta, il taglio salta. Misura fotogramma per fotogramma su tre scelte casuali: la zona che supera i 3 lampi al secondo occupa dal 18% al 19% della finestra di riferimento (limite: 25%); lampi rossi sotto l'1%. **È una misura nostra, non una certificazione**: prima di una mostra conviene un controllo con uno strumento riconosciuto (PEAT o Harding) e un avviso all'ingresso.
-- **Versione calma e «Riduci movimento»**: niente lampi e niente immagini veloci (i nove colori si accendono una volta, piano), niente tremolio, niente volo: il cielo intero compare subito, e la bolla e il buco nero stanno fermi.
+- **Versione calma e «Riduci movimento»**: niente lampi e niente immagini veloci (i nove colori si accendono una volta, piano), niente tremolio, niente volo: il cielo intero compare subito, e le bolle e il buco nero stanno fermi.
 - **Suono**: parte al primo tocco; si regola con il volume del telefono.
 - **Colore**: nessuna informazione passa solo dal colore. Le lettere sono scritte, i luoghi hanno un nome.
 - **Tastiera e lettori di schermo**: Invio sveglia il monolite; gli stati vengono annunciati.
@@ -215,7 +218,7 @@ cd prova && node prova.js <cartella di uscita>        # tutto
 node prova.js <cartella di uscita> 1                    # solo una parte, da 1 a 5
 ```
 
-67 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, font alieno, avviso, gesto, buco nero, decifrazione, melodia, lancio tenendo premuto, parole proposte,
+69 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, font alieno, avviso, gesto, buco nero, decifrazione, melodia, lancio tenendo premuto, parole proposte,
 140 caratteri, almeno 120 immagini diverse in un grido, trasmissione a colori, S.O.S. tre volte, mai 3 lampi al secondo, cambi misurati prima di trasmettere,
 salita di almeno 70 ms, vibrazione in Morse, km del grido, frasi al centro che svaniscono, sguardo da
 3 secondi luce a tutta la Via Lattea, anni, titolo in più lingue, attestato, inglese, schermo piccolo,
