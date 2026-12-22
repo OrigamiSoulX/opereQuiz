@@ -7,7 +7,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const out = process.argv[2] || 'uscita';
 fs.mkdirSync(out, { recursive: true });
 const radice = path.join(__dirname, '..');
-const tipi = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.js': 'text/javascript; charset=utf-8' };
+const tipi = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg' };
 const server = http.createServer((req, res) => {
   const f = path.join(radice, req.url === '/' ? 'index.html' : path.normalize(req.url.split('?')[0]).replace(/^(\.\.[\/\\])+/, ''));
   fs.readFile(f, (err, dati) => {
@@ -18,6 +18,7 @@ const server = http.createServer((req, res) => {
 
 let ok = 0, ko = 0;
 const controlla = (cond, testo) => { cond ? ok++ : ko++; console.log(`  ${cond ? 'ok    ' : 'ERRORE'} ${testo}`); };
+const scritta = (p, sel) => p.evaluate(s => { const e = document.querySelector(s); return e.dataset.t ?? e.textContent; }, sel);
 const stato = p => p.evaluate(() => document.getElementById('slab').dataset.state);
 const aspetta = (p, s, ms = 15000) => p.waitForFunction(x => document.getElementById('slab').dataset.state === x, s, { timeout: ms });
 
@@ -66,7 +67,7 @@ function lampi(luce) {
   let t = await apri(browser, url, { ...devices['Pixel 7'], locale: 'it-IT', recordVideo: video });
   let p = t.page;
   controlla(await stato(p) === 'idle', 'si apre nero, a riposo');
-  controlla((await p.textContent('#hintMain')) === 'Tieni premuto il monolite', 'invito in italiano');
+  controlla((await scritta(p, '#hintMain')) === 'Tieni premuto il monolite', 'invito in italiano');
   controlla((await p.textContent('#note')).includes('Prototipo'), 'la riga in basso dice "Prototipo"');
   controlla(await p.evaluate(() => document.getElementById('slab').dataset.gl) === '1', 'il 3D (WebGL) si avvia');
   await p.waitForFunction(() => document.getElementById('slab').dataset.stars !== '0', null, { timeout: 15000 });
@@ -90,7 +91,8 @@ function lampi(luce) {
   await p.fill('#cry', grido);
   const nb = Buffer.byteLength(grido, 'utf8');
   controlla((await p.textContent('#meta')) === `${grido.length} caratteri · ${nb} byte · ${nb * 8} bit`, `il grido diventa dato: ${grido.length} caratteri, ${nb} byte, ${nb * 8} bit`);
-  await p.waitForTimeout(700);
+  controlla(await p.locator('#glyphline .g').count() === nb - (grido.split(' ').length - 1), 'sotto il testo compare il grido nell\'alfabeto di bit: un segno per ogni byte');
+  await p.waitForTimeout(1200);
   await p.screenshot({ path: path.join(out, '3-scrivi.png') });
   await p.evaluate(() => { window.__vib = []; });
   await p.click('#send');
@@ -100,6 +102,7 @@ function lampi(luce) {
   await p.waitForFunction(() => parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) < .03, null, { timeout: 8000 });
   await p.screenshot({ path: path.join(out, '4b-buio.png') });
   await aspetta(p, 'journey');
+  controlla(await p.evaluate(() => document.getElementById('slab').dataset.img) === '9', 'il Morse accende nove immagini, una per impulso');
   const l = lampi(await p.evaluate(() => window.__luce));
   controlla(l.quanti === 9, `la fiamma fa 9 impulsi: S.O.S. (${l.quanti})`);
   controlla(l.minimo >= 334, `mai 3 lampi al secondo: tra due lampi passano almeno ${Math.round(l.minimo)} ms (${(1000 / l.minimo).toFixed(1)} al secondo)`);
@@ -118,20 +121,20 @@ function lampi(luce) {
   controlla(c0 < -7 && c1 > 2.4, `lo sguardo si allontana da pochi secondi luce a migliaia di anni luce (${(10 ** c0 * 3.26156 * 31557600).toFixed(1)} secondi luce → ${Math.round(10 ** c1 * 3.26156)} anni luce)`);
   controlla(/^T\+ 00:00:\d\d · 299\.792 km\/s$/.test(await p.textContent('#tele')), `telemetria: tempo dal lancio e velocità (${await p.textContent('#tele')})`);
   const anno = new Date(Date.now() + 4.2465 * 365.25 * 864e5).getFullYear(), anno2 = new Date(Date.now() + 2 * 4.2465 * 365.25 * 864e5).getFullYear();
-  controlla((await p.textContent('#eta')).includes(String(anno)), `anno di arrivo alla distanza di Proxima: ${anno}`);
-  controlla((await p.textContent('#eta')).includes(String(anno2)), `anno minimo per una risposta: ${anno2}`);
+  controlla((await scritta(p, '#eta')).includes(String(anno)), `anno di arrivo alla distanza di Proxima: ${anno}`);
+  controlla((await scritta(p, '#eta')).includes(String(anno2)), `anno minimo per una risposta: ${anno2}`);
   await p.waitForTimeout(6500);
   controlla(await p.evaluate(() => getComputedStyle(document.getElementById('dp')).opacity === '1'), 'alla fine compare DON\'T PANIC');
   await p.screenshot({ path: path.join(out, '10-dont-panic.png') });
   await p.click('#view'); await p.waitForTimeout(2500);
   controlla(await campo(p) < -5, '"Trova il grido" riporta lo sguardo vicino al grido');
   await p.screenshot({ path: path.join(out, '11-trova-il-grido.png') });
-  await p.click('#again');
-  controlla(await stato(p) === 'idle', '"Un altro grido" riporta al monolite');
+  await p.click('#again'); await aspetta(p, 'idle', 4000);
+  controlla(await stato(p) === 'idle', '"Un altro grido" riporta al monolite, con la transizione a goccia');
   await p.reload(); await p.waitForTimeout(600);
   controlla(await p.evaluate(() => JSON.parse(localStorage.getItem('sos-proto-v1')).length === 1), 'dopo aver ricaricato la pagina il grido c\'è ancora');
   await p.click('#lang');
-  controlla((await p.textContent('#hintMain')) === 'Press and hold the monolith' && (await p.textContent('#note')).includes('Prototype'), 'il pulsante EN cambia tutti i testi in inglese');
+  controlla((await scritta(p, '#hintMain')) === 'Press and hold the monolith' && (await p.textContent('#note')).includes('Prototype'), 'il pulsante EN cambia tutti i testi in inglese');
   await p.click('#info');
   controlla(await p.isVisible('#about') && (await p.textContent('#aboutBody')).includes('prototype'), 'la scheda informazioni spiega che è un prototipo');
   await p.click('#closeAbout');
@@ -141,7 +144,7 @@ function lampi(luce) {
 
   console.log('2. iPhone simulato: niente vibrazione, lingua inglese, schermo piccolo');
   t = await apri(browser, url, { ...devices['iPhone SE'], locale: 'en-GB' }, { senzaVibrazione: true }); p = t.page;
-  controlla((await p.textContent('#hintMain')) === 'Press and hold the monolith', 'su un telefono non italiano parte in inglese');
+  controlla((await scritta(p, '#hintMain')) === 'Press and hold the monolith', 'su un telefono non italiano parte in inglese');
   await tieniPremuto(p, 1400);
   controlla(await stato(p) === 'compose', 'senza vibrazione il gesto funziona lo stesso');
   await p.fill('#cry', 'Is anybody out there? '.repeat(7).slice(0, 140));
