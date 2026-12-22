@@ -149,9 +149,13 @@ function lampi(luce) {
   await p.waitForTimeout(15300);
   controlla(await p.evaluate(() => !document.getElementById('poemBig').classList.contains('show') && !document.getElementById('poemLine').classList.contains('show')), 'poi le frasi svaniscono e resta solo il cielo');
   await p.screenshot({ path: path.join(out, '10b-solo-cielo.png') });
-  const [scarico] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.click('#badge')]);
+  await p.click('#badge'); await p.waitForTimeout(500);
+  controlla(await p.isVisible('#cert') && await p.evaluate(() => document.getElementById('certImg').naturalWidth) === 1080, 'l\'attestato compare sullo schermo: si può tenere premuto o fotografare');
+  await p.screenshot({ path: path.join(out, '11-attestato.png') });
+  const [scarico] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.click('#certSave')]);
   await scarico.saveAs(path.join(out, 'attestato.png'));
-  controlla(fs.statSync(path.join(out, 'attestato.png')).size > 20000 && await p.evaluate(() => document.getElementById('slab').dataset.badge) === String(nb), 'l\'attestato è un\'immagine con un arco per ogni byte del grido');
+  controlla(fs.statSync(path.join(out, 'attestato.png')).size > 20000 && await p.evaluate(() => document.getElementById('slab').dataset.badge) === String(nb), '"Salva" consegna l\'immagine, con un arco per ogni byte del grido');
+  await p.click('#certClose');
   await p.click('#again'); await aspetta(p, 'idle', 4000);
   controlla(await stato(p) === 'idle', '"Un altro grido" riporta al monolite, con la transizione a goccia');
   await p.reload(); await p.waitForTimeout(600);

@@ -83,6 +83,11 @@ textarea:focus-visible{outline:none}
 
 #about{position:absolute;z-index:3;inset:0;background:rgb(0 0 0/.95);padding:calc(64px + env(safe-area-inset-top)) 9% calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow-y:auto;touch-action:pan-y}
 #about[hidden]{display:none}
+/* L'attestato si vede sullo schermo: si può salvare, condividere o tenere premuto */
+#cert{position:absolute;z-index:3;inset:0;background:rgb(0 0 0/.94);display:grid;place-content:center;justify-items:center;gap:6px;padding:5%}
+#cert[hidden]{display:none}
+#cert img{width:100%;max-width:520px;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#cert div{display:flex;gap:22px}
 #about h2{font-size:22px;font-weight:500;text-wrap:balance}
 #about p{font-size:15px;line-height:1.5;color:var(--ink);max-width:34em}
 #about button{align-self:flex-start;margin-top:6px}
@@ -125,6 +130,8 @@ textarea:focus-visible{outline:none}
   <p id="status" class="sr" aria-live="polite"></p>
   <canvas id="wipe" aria-hidden="true"></canvas>
 
+  <div id="cert" role="dialog" aria-modal="true" hidden><img id="certImg" alt=""><div><button id="certSave" class="txt" type="button"></button><button id="certClose" class="txt" type="button"></button></div></div>
+
   <div id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
     <h2 id="aboutTitle">S.O.S. – Don't Panic</h2>
     <div id="aboutBody" style="display:contents"></div>
@@ -140,7 +147,7 @@ textarea:focus-visible{outline:none}
 const T={
 it:{
   hint:"Tieni premuto il monolite",label:"Il tuo grido d'aiuto all'universo",
-  again:"Un altro grido",badge:"Attestato",
+  again:"Un altro grido",badge:"Attestato",save:"Salva",
   far:y=>`Nel ${y} sarà lontano quanto Proxima Centauri.`,
   back:y=>`Una risposta da lì non può arrivare prima del ${y}.`,
   cap:"Lo sguardo corre più veloce della luce. Il tuo grido no.",
@@ -165,7 +172,7 @@ it:{
   ]},
 en:{
   hint:"Press and hold the monolith",label:"Your cry for help to the universe",
-  again:"Another cry",badge:"Certificate",
+  again:"Another cry",badge:"Certificate",save:"Save",
   far:y=>`In ${y} it will be as far away as Proxima Centauri.`,
   back:y=>`An answer from there cannot arrive before ${y}.`,
   cap:"The view moves faster than light. Your cry does not.",
@@ -423,7 +430,7 @@ function words(anim){
   alien($('again'),t.again,false);alien($('badge'),t.badge,false);
   $('note').textContent=t.note;
   alien($('torch'),torchOn?t.torchOn:t.torchOff,false);
-  $('info').setAttribute('aria-label',t.info);$('closeAbout').textContent=t.close;
+  $('info').setAttribute('aria-label',t.info);$('closeAbout').textContent=t.close;$('certClose').textContent=t.close;$('certSave').textContent=t.save;
   $('lang').textContent=lang==='it'?'EN':'IT';$('lang').setAttribute('aria-label',lang==='it'?'English':'Italiano');
   slab.setAttribute('aria-label',t.aria);
   $('aboutBody').replaceChildren(...t.about.map(s=>{const p=document.createElement('p');p.textContent=s;return p}));
@@ -448,7 +455,7 @@ let hold=null,glow=0,gx=.5,gy=.5,ripples=[];
 let drag=null;
 function point(e){const r=slab.getBoundingClientRect();gx=(e.clientX-r.left)/r.width;gy=(e.clientY-r.top)/r.height}
 slab.addEventListener('pointerdown',e=>{
-  if(e.target.closest('button,textarea,#about'))return;
+  if(e.target.closest('button,textarea,#about,#cert'))return;
   audioStart();nudge();
   if(state==='readout'){drag=[e.clientX,e.clientY];try{slab.setPointerCapture(e.pointerId)}catch(_){}return}
   if(state!=='idle'||e.button)return;
@@ -484,7 +491,7 @@ function wake(){
 function toIdle(){
   clearTimers();torchClose();lockOff();
   cry.value='';pending=null;journey=null;
-  for(const id of['poemLine','poemBig','after'])$(id).classList.remove('show');
+  for(const id of['poemLine','poemBig','after'])$(id).classList.remove('show');$('cert').hidden=true;
   setState('idle');hush(900);if(ac)hum.gain.setTargetAtTime(.03,ac.currentTime,.8);
 }
 // Tornare al monolite: la goccia si chiude, poi si riapre sul buio
@@ -697,13 +704,17 @@ function badge(){
   x.fillText(t.b2([...c.text].length,n*8),cx,970);
   x.fillStyle='#ffcf8f';x.font='400 24px "Space Grotesk",system-ui,sans-serif';x.fillText(t.b3,cx,1034);
   slab.dataset.badge=String(n);
-  cv.toBlob(async blob=>{
-    if(!blob)return;
-    const file=new File([blob],'sos-dont-panic.png',{type:'image/png'});
-    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"S.O.S. – Don't Panic"});return}}catch(e){if(e&&e.name==='AbortError')return}
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sos-dont-panic.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-  },'image/png');
+  certCanvas=cv;$('certImg').src=cv.toDataURL('image/png');$('certImg').alt=t.b1+'. '+t.b3;$('cert').hidden=false;$('certSave').focus();
 }
+// Salvare: prima il foglio di condivisione del telefono, altrimenti un file scaricato. Se nessuno dei due è permesso, l'immagine resta sullo schermo.
+let certCanvas=null;
+$('certSave').addEventListener('click',()=>{if(certCanvas)certCanvas.toBlob(async blob=>{
+  if(!blob)return;
+  const file=new File([blob],'sos-dont-panic.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"S.O.S. – Don't Panic"});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sos-dont-panic.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+},'image/png')});
+$('certClose').addEventListener('click',()=>{$('cert').hidden=true;$('badge').focus()});
 $('badge').addEventListener('click',()=>{voice.curious();badge()});
 
 /* ---------- Comandi ---------- */
@@ -716,7 +727,7 @@ $('torch').addEventListener('click',async()=>{
 });
 $('info').addEventListener('click',()=>{$('about').hidden=false;$('closeAbout').focus()});
 $('closeAbout').addEventListener('click',()=>{$('about').hidden=true;$('info').focus()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('about').hidden)$('closeAbout').click()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('about').hidden)$('closeAbout').click();if(!$('cert').hidden)$('certClose').click()});
 
 /* ---------- Il cielo in tre dimensioni ---------- */
 const V={log:LOG_HOME,target:LOG_HOME,yaw:.6,pitch:.32,alpha:0,spin:1};

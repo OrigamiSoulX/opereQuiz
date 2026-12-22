@@ -59,7 +59,8 @@ del telefono, per chi scrive in un altro alfabeto o usa un lettore di schermo.
 
 ## L'attestato
 
-Alla fine si può salvare o condividere un'immagine: un anello con un arco per ogni byte del grido, nel
+Alla fine, toccando "Attestato", compare sullo schermo un'immagine che si può salvare, condividere o
+tenere premuta: un anello con un arco per ogni byte del grido, nel
 colore della sua lettera, e otto punti per i suoi otto bit. Il testo del grido non c'è. Dice la data,
 quanti caratteri e quanti bit, e dice la verità: "Prototipo: il grido non è stato trasmesso nello
 spazio con un'antenna".
@@ -188,7 +189,7 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 cd prova && node prova.js <cartella di uscita>
 ```
 
-46 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, gesto, tastiera di bolle, parole proposte,
+47 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, gesto, tastiera di bolle, parole proposte,
 140 caratteri, nove immagini nel Morse, trasmissione a colori, 9 impulsi S.O.S., mai 3 lampi al secondo,
 salita di almeno 70 ms, vibrazione in Morse, km del grido, frasi al centro che svaniscono, sguardo da
 3 secondi luce a mille anni luce, anni, titolo in più lingue, attestato, inglese, schermo piccolo,
