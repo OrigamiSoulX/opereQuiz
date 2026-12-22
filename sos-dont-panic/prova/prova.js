@@ -156,7 +156,14 @@ function lampi(luce) {
   await aspetta(p, 'readout', 20000);
   const c1 = await campo(p);
   controlla(c0 < -7 && c1 > 2.4, `lo sguardo si allontana da pochi secondi luce a mille anni luce (${(10 ** c0 * 3.26156 * 31557600).toFixed(1)} secondi luce → ${Math.round(10 ** c1 * 3.26156)} anni luce)`);
-  await p.waitForTimeout(1500);
+  await p.waitForTimeout(2000);
+  controlla((await scritta(p, '#poemBig')) === '0,4% – 47%' && (await scritta(p, '#poemLine')).includes('nella galassia'), 'le possibilità, prima frase: che nella galassia ci sia qualcun altro, tra 0,4% e 47%');
+  await p.screenshot({ path: path.join(out, '9-possibilita.png') });
+  await p.waitForTimeout(4600);
+  controlla((await scritta(p, '#poemBig')) === 'quasi 0' && (await scritta(p, '#poemLine')).includes('nessuno può dire zero'), 'seconda frase: che senta proprio te, quasi 0');
+  await p.screenshot({ path: path.join(out, '9b-quasi-zero.png') });
+  await p.waitForFunction(() => document.getElementById('poemBig').textContent === "DON'T PANIC", null, { timeout: 9000 });
+  controlla(!(await p.evaluate(() => document.getElementById('poemLine').classList.contains('show'))), 'il titolo arriva da solo, senza sottotitolo');
   controlla((await scritta(p, '#poemBig')) === "DON'T PANIC" && await p.evaluate(() => document.getElementById('poemBig').classList.contains('show')), 'alla fine, al centro, DON\'T PANIC');
   await p.screenshot({ path: path.join(out, '10-dont-panic.png') });
   await p.waitForTimeout(2300);

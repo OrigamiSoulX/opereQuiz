@@ -175,6 +175,7 @@ it:{
   again:"Un altro grido",badge:"Attestato",save:"Salva",
   far:y=>`Nel ${y} sarà lontano quanto Proxima Centauri.`,
   back:y=>`Una risposta da lì non può arrivare prima del ${y}.`,
+  odds:[["0,4% – 47%","La possibilità che nella galassia ci sia qualcun altro."],["quasi 0","La possibilità che senta proprio te. Ma nessuno può dire zero."]],
   cap:"Lo sguardo corre più veloce della luce. Il tuo grido no.",
   note:"Prototipo · nulla viene ancora trasmesso nello spazio",
   cry:"grido",you:"tu sei qui",ly:"a.l.",
@@ -198,6 +199,7 @@ it:{
     "Attenzione: durante la trasmissione lo schermo è molto luminoso e le immagini cambiano fino a 12 volte al secondo. Il segnale lampeggia due volte al secondo. Se sei sensibile alle luci, scegli la «Versione calma» all'inizio, o attiva «Riduci movimento» sul telefono: niente lampi e niente immagini veloci.",
     "Torcia: il browser la accende solo con il permesso della fotocamera. L'opera non guarda, non riprende e non salva nulla.",
     "Immagini: 657, da NASA, Cleveland Museum of Art, iNaturalist, Library of Congress e Wellcome Collection (in parte CC BY 4.0). Sono state ritagliate e colorate dall'opera. A ogni grido ne vedi circa centocinquanta, dal microbo alla galassia: cambia tutto, il cerchio resta. Suoni: due sonificazioni di NASA/CXC/SAO (K. Arcand) e SYSTEM Sounds (M. Russo, A. Santaguida). Parole proposte: FrequencyWords, CC BY-SA 4.0.",
+    "Le possibilità alla fine: tra 0,4% e 47% che nella galassia ci sia un'altra civiltà che si può rilevare. Lo ricaviamo da uno studio di Sandberg, Drexler e Ord (Università di Oxford, 2018), che calcola la possibilità opposta: essere soli. Che qualcuno senta proprio questo grido non lo ha calcolato nessuno. «Quasi 0» è un nostro giudizio: la luce di un telefono si disperde subito.",
     "Meglio al buio, con il volume alto."
   ]},
 en:{
@@ -205,6 +207,7 @@ en:{
   again:"Another cry",badge:"Certificate",save:"Save",
   far:y=>`In ${y} it will be as far away as Proxima Centauri.`,
   back:y=>`An answer from there cannot arrive before ${y}.`,
+  odds:[["0.4% – 47%","The chance that someone else is in our galaxy."],["almost 0","The chance that they hear you. But no one can say zero."]],
   cap:"The view moves faster than light. Your cry does not.",
   note:"Prototype · nothing is sent into space yet",
   cry:"cry",you:"you are here",ly:"ly",
@@ -228,6 +231,7 @@ en:{
     "Warning: during the transmission the screen is very bright and the pictures change up to 12 times per second. The signal flashes two times per second. If light is a problem for you, choose the “Calm version” at the start, or turn on “Reduce motion” on your phone: no flashes and no fast pictures.",
     "Torch: the browser turns it on only with the camera permission. The work does not look, film or save anything.",
     "Pictures: 657, from NASA, Cleveland Museum of Art, iNaturalist, Library of Congress and Wellcome Collection (some are CC BY 4.0). The work crops and colours them. Each cry shows you about one hundred and fifty, from microbe to galaxy: everything changes, the circle stays. Sounds: two sonifications by NASA/CXC/SAO (K. Arcand) and SYSTEM Sounds (M. Russo, A. Santaguida). Word suggestions: FrequencyWords, CC BY-SA 4.0.",
+    "The chances at the end: between 0.4% and 47% that our galaxy has another civilization that can be detected. We take this from a study by Sandberg, Drexler and Ord (University of Oxford, 2018), which gives the opposite chance: that we are alone. Nobody has calculated the chance that someone hears this cry. “Almost 0” is our own judgement: the light of a phone fades very soon.",
     "Best in the dark, with the volume up."
   ]}
 };
@@ -773,9 +777,12 @@ function arrive(){
   journey=null;setState('readout');say(T[lang].stLand);
   fade('perseo',0,5000);fade('centro-galattico',.6,3500,true);
   // Il titolo, alla fine: la stessa frase in più lingue, una alla volta, ognuna nel suo colore. Poi resta solo il cielo.
-  const each=still.matches?1500:2400,hue=[4,5,6,7,0,1,3];
-  PANIC.forEach((p,i)=>later(()=>{poem('poemBig',p,each-(i<PANIC.length-1?500:0),HUES[hue[i]]);if(!i){voice.happy();buzz([20,40,20])}},500+i*each));
-  later(()=>$('after').classList.add('show'),still.matches?0:2500);
+  // Prima, le possibilità. Il primo numero è di Sandberg, Drexler e Ord (2018): siamo soli nella galassia con probabilità
+  // tra 53% e 99,6%, quindi 100 meno quello. Il secondo non lo ha calcolato nessuno, e per questo non è una cifra precisa.
+  const each=still.matches?1500:2400,hue=[4,5,6,7,0,1,3],hold=4600,t0=2*hold+300;
+  T[lang].odds.forEach(([big,line],i)=>later(()=>{poem('poemBig',big,hold-1200,HUES[i?3:1]);poem('poemLine',line,hold-1200);note(i?196:262,1320,2.2,.03,0,'sine')},300+i*hold));
+  PANIC.forEach((p,i)=>later(()=>{poem('poemBig',p,each-(i<PANIC.length-1?500:0),HUES[hue[i]]);if(!i){voice.happy();buzz([20,40,20])}},t0+i*each));
+  later(()=>$('after').classList.add('show'),still.matches?0:t0+2000);
 }
 /* ---------- L'attestato: un'immagine con i colori del grido ----------
    Un arco per ogni byte, nel colore della sua lettera; otto punti per i suoi otto bit. Il testo del grido non c'è.
@@ -1074,7 +1081,7 @@ function draw(now){
   /* --- WebGL: stelle e cerchi di riferimento --- */
   if(gl){
     gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
-    if(state==='idle'||state==='compose')drawWave(now,dt,calm,w,h,d,B.energy*(state==='idle'?.5+.5*glow+(calm?0:.08*Math.sin(B.breath)):.12));
+    if(state==='idle'||state==='compose')drawWave(now,dt,calm,w,h,d,B.energy*(state==='idle'?.5+.5*glow+(calm?0:.08*Math.sin(B.breath)):0));
     gl.uniformMatrix3fv(loc3.uRot,false,rot);gl.uniform1f(loc3.uAsp,w/h);gl.uniform1f(loc3.uPx,d);gl.uniform1f(loc3.uCy,1-2*oy);
     if(bufStars)drawObj(bufStars,nStars,gl.POINTS,inv,V.alpha*clamp(1.12-.2*Math.max(0,V.log),.34,1),1,false);
     if(state==='journey'||state==='readout')RINGS.forEach((s,i)=>{const k=s*LS_PC*inv;if(k>.03&&k<3.6)drawObj(bufRing,160,gl.LINE_LOOP,k,.75*V.alpha*smooth(.03,.12,k)*smooth(3.6,1.6,k),1,true,RING_RGB[i])});

@@ -13,10 +13,10 @@ in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 0. La soglia: un avviso breve (luce molto forte, immagini veloci) e la scelta. "Entra con la torcia" chiede il permesso e accende la torcia per un istante; "Entra senza torcia"; "Versione calma", senza lampi e senza immagini veloci.
 1. Schermo nero, nessun simbolo al centro. La lastra è una membrana tesa che vibra appena: le linee che restano ferme disegnano S, O, S nell'alfabeto di onde. L'invito "Tieni premuto" compare solo dopo qualche secondo.
 2. Tieni premuto per 1,2 secondi: le onde partono dal dito e si accendono. Poi una goccia si apre dal dito e mostra la scena nuova.
-3. Si apre un occhio: è la tastiera. Non ha contorni: ogni lettera è una macchia di colore che sfuma nella vicina. La pupilla sta al centro esatto dello schermo, dove poi si apre il cerchio delle immagini. Nell'iride, dentro ci sono le vocali, fuori le consonanti in ordine alfabetico. Mentre scrivi, le lettere più probabili si dilatano e si accendono; sotto l'occhio compaiono tre parole. Nella pupilla cresce il grido nell'alfabeto di onde. Un tocco sulla pupilla è lo spazio. **Tenuta premuta, la pupilla si dilata, inghiotte lo schermo e lancia**: è lo stesso gesto dell'inizio. Il grido è lungo al massimo 140 caratteri.
+3. Si apre un occhio su uno sfondo senza linee: è la tastiera. Non ha contorni: ogni lettera è una macchia di colore che sfuma nella vicina. La pupilla sta al centro esatto dello schermo, dove poi si apre il cerchio delle immagini. Nell'iride, dentro ci sono le vocali, fuori le consonanti in ordine alfabetico. Mentre scrivi, le lettere più probabili si dilatano e si accendono; sotto l'occhio compaiono tre parole. Nella pupilla cresce il grido nell'alfabeto di onde. Un tocco sulla pupilla è lo spazio. **Tenuta premuta, la pupilla si dilata, inghiotte lo schermo e lancia**: è lo stesso gesto dell'inizio. Il grido è lungo al massimo 140 caratteri.
 4. Il telefono trasmette "S.O.S." in Morse tre volte, per 25 secondi, e, se scelta, con la torcia. Dalla pupilla si apre la prima immagine. Poi corrono circa centocinquanta fotografie nitide a tutto schermo, con tagli netti e a tempo: due per ogni punto del Morse, uno solo nelle pause, una raffica a 12 al secondo tra un S.O.S. e l'altro. Si va dal microbo alla galassia: cambia tutto, il cerchio resta al suo posto. A ogni impulso la luce della foto sale al massimo e l'immagine dà un piccolo colpo in avanti. Alla fine tutto si chiude nel punto da cui parte il viaggio.
 5. Il grido è un cerchio di colori, un arco per ogni lettera: si allarga alla velocità della luce e supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta: Sole, orbita di Nettuno, un anno luce di vuoto, le stelle vicine, mille anni luce. Il colore dello spazio fa il giro dei nove colori. Sullo schermo ci sono solo la grafica e i nomi dei luoghi. Tre frasi compaiono al centro, una alla volta, e svaniscono.
-6. Alla fine, al centro, il titolo: **DON'T PANIC**, e poi la stessa frase in italiano, francese, tedesco, spagnolo e portoghese, una alla volta, ognuna nel suo colore. Poi resta il cielo, che si può girare con un dito, e due parole: "Un altro grido" e "Attestato".
+6. Alla fine compaiono al centro le possibilità che qualcuno senta: tra 0,4% e 47% che nella galassia ci sia qualcun altro; quasi 0 che senta proprio questo grido. La risposta è il titolo: **DON'T PANIC**, e poi la stessa frase in italiano, francese, tedesco, spagnolo e portoghese, una alla volta, ognuna nel suo colore. Poi resta il cielo, che si può girare con un dito, e due parole: "Un altro grido" e "Attestato".
 
 Tra una scena e l'altra la transizione è una goccia: un contorno morbido, con il bordo che si apre in
 tre colori, si allarga dal dito e mostra la scena nuova, oppure si chiude sul buio.
@@ -109,6 +109,11 @@ le immagini raccolte dall'artista su Pinterest (la goccia morbida con il bordo i
 Scelte fatte a mano, dichiarate: Proxima Centauri è a 4,2465 anni luce (il catalogo dice 4,227); una
 stella senza nome (HIP 82724) non viene nominata; tre nomi sono resi più riconoscibili (Alpha Centauri,
 Epsilon Eridani, 61 Cygni).
+
+Le possibilità che qualcuno senta: Sandberg, Drexler e Ord, *Dissolving the Fermi Paradox* (arXiv:1806.02404, 2018), stimano
+tra 53% e 99,6% la probabilità di essere soli nella galassia, cioè senza altre civiltà rilevabili. L'opera mostra il resto:
+tra 0,4% e 47%. È una stima su ciò che non sappiamo, non una misura. «Quasi 0», per questo grido, è un giudizio nostro:
+nessuno lo ha calcolato.
 
 Limiti da dire: lo sguardo si allontana più veloce della luce, il grido no (lo dice anche l'opera).
 La luce di un telefono si disperde: il cerchio mostra la distanza che quella luce percorrerebbe, non la
@@ -204,7 +209,7 @@ cd prova && node prova.js <cartella di uscita>        # tutto
 node prova.js <cartella di uscita> 1                    # solo una parte, da 1 a 5
 ```
 
-58 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, avviso, gesto, occhio, lancio tenendo premuto, parole proposte,
+61 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, avviso, gesto, occhio, lancio tenendo premuto, parole proposte,
 140 caratteri, almeno 120 immagini diverse in un grido, trasmissione a colori, S.O.S. tre volte, mai 3 lampi al secondo, tagli misurati prima di trasmettere,
 salita di almeno 70 ms, vibrazione in Morse, km del grido, frasi al centro che svaniscono, sguardo da
 3 secondi luce a mille anni luce, anni, titolo in più lingue, attestato, inglese, schermo piccolo,
