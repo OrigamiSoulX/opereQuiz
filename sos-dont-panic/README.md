@@ -12,9 +12,9 @@ in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 
 1. Schermo nero. Al centro vive un segno: un quadratino di 3×3 celle, nove celle in nove colori. Dice S·O·S una lettera alla volta, si sposta, sobbalza se lo tocchi appena, si addormenta se nessuno lo tocca. L'invito "Tieni premuto" compare solo dopo qualche secondo.
 2. Tieni premuto per 1,2 secondi: il segno corre sotto il dito, le celle si accendono una dopo l'altra e intorno si allarga una luce colorata. Poi una goccia dal bordo iridescente si apre dal dito e mostra la scena nuova.
-3. Sullo schermo restano solo il testo e la tastiera: una zattera di bolle di sapone, una per lettera, ognuna nel colore della sua lettera. Scrivi il tuo grido d'aiuto (massimo 140 caratteri). In alto, tre bolle più lunghe propongono la parola. Tra il testo e le bolle cresce la sfera del grido: un punto per ogni bit, nel colore della lettera. La bolla con tutti i colori e la freccia trasmette; quella con la freccia a sinistra cancella, e se non c'è più nulla da cancellare riporta al monolite.
+3. Sullo schermo restano solo il testo e la tastiera: una zattera di bolle di sapone, una per lettera, ognuna nel colore della sua lettera. Scrivi il tuo grido d'aiuto (massimo 140 caratteri). In alto, tre bolle più lunghe propongono la parola. Tra il testo e le bolle c'è solo il segno, che mostra l'ultima lettera nel suo alfabeto. La bolla con tutti i colori e la freccia trasmette; quella con la freccia a sinistra cancella, e se non c'è più nulla da cancellare riporta al monolite.
 4. Il telefono trasmette "S.O.S." in Morse: nove impulsi, nove colori, nove immagini. Lo sguardo arretra: ogni immagine si allontana piano e, quando arriva la successiva, si chiude in una goccia al centro. Tra un impulso e l'altro la luce si abbassa ma non si spegne: è un racconto solo, dal mare ai pianeti. Alla fine tutto si chiude nel punto da cui parte il viaggio.
-5. La sfera del grido si allarga alla velocità della luce e supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta: Sole, orbita di Nettuno, un anno luce di vuoto, le stelle vicine, mille anni luce. Il colore dello spazio fa il giro dei nove colori. Sullo schermo ci sono solo la grafica e i nomi dei luoghi. Tre frasi compaiono al centro, una alla volta, e svaniscono.
+5. Il grido è un cerchio di colori, un arco per ogni lettera: si allarga alla velocità della luce e supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta: Sole, orbita di Nettuno, un anno luce di vuoto, le stelle vicine, mille anni luce. Il colore dello spazio fa il giro dei nove colori. Sullo schermo ci sono solo la grafica e i nomi dei luoghi. Tre frasi compaiono al centro, una alla volta, e svaniscono.
 6. Alla fine, al centro, il titolo: **DON'T PANIC**, e poi la stessa frase in italiano, francese, tedesco, spagnolo e portoghese, una alla volta, ognuna nel suo colore. Poi resta il cielo, che si può girare con un dito, e due parole: "Un altro grido" e "Attestato".
 
 Tra una scena e l'altra la transizione è una goccia: un contorno morbido, con il bordo che si apre in
@@ -27,7 +27,7 @@ magenta, viola, indaco. Sono le nove celle del segno, i nove impulsi di S.O.S. e
 immagini: il mare è blu, le ferite sono rosse, i pianeti sono indaco.
 
 Ogni lettera ha il suo colore: dalla a alla z si fa un giro intero della ruota. È il colore della sua
-bolla sulla tastiera, dei suoi bit nella sfera del grido e del suo arco nell'attestato. Così ogni
+bolla sulla tastiera e del suo arco, nel cerchio del grido e nell'attestato. Così ogni
 grido ha colori suoi.
 
 Le immagini vengono colorate dall'opera quando arrivano: quelle in bianco e nero prendono il colore
@@ -41,7 +41,7 @@ orario da in alto a sinistra, sono accese dove il bit del carattere vale 1. Le s
 in questo alfabeto e poi si traducono, una lettera alla volta.
 
 La tastiera è nostra. Da vedere non è convenzionale: bolle di sapone impacchettate a nido d'ape, che
-galleggiano. Da usare sì: l'ordine delle lettere è quello che le dita conoscono già (QWERTY), con
+galleggiano, staccate dal bordo basso dello schermo. Da usare sì: l'ordine delle lettere è quello che le dita conoscono già (QWERTY), con
 virgola, spazio, punto, domanda ed esclamazione in basso. Una bolla piccola porta a cifre, accenti e
 simboli. La fisica è quella di una zattera di bolle: una molla riporta ogni bolla al suo posto, le
 bolle vicine si attirano appena e si respingono quando si schiacciano, l'acqua smorza il movimento.
@@ -95,9 +95,9 @@ le immagini raccolte dall'artista su Pinterest (la goccia morbida con il bordo i
 | I punti | 109.400 stelle, ognuna alla sua posizione e distanza in tre dimensioni; grandezza = luminosità vera, tinta = colore della stella | catalogo HYG v4.1 (`dati/stelle.js`, preparato da `dati/estrai_cielo.py`) |
 | I nomi | le stelle entro 4 parsec e le più luminose del cielo, con la distanza e l'anno in cui il grido sarà così lontano | catalogo HYG v4.1 (`dati/nomi.json`) |
 | I cerchi | distanza della Luna (384.400 km), del Sole (1 unità astronomica), orbita di Nettuno (30,07 UA), 1 giorno luce, 1 anno luce, 100 anni luce | valori astronomici noti |
-| La sfera di punti | il testo del grido in bit (UTF-8): un punto per bit, acceso se vale 1, nel colore della sua lettera | quello che la persona scrive |
+| Il cerchio del grido | il testo del grido in byte (UTF-8): un arco per byte, nel colore della sua lettera; gli spazi restano vuoti | quello che la persona scrive |
 | Il colore di una bolla, di un punto, di un arco | il valore del byte: 26 passi per un giro della ruota dei colori | quello che la persona scrive |
-| Il raggio della sfera | secondi passati dal lancio × velocità della luce, in tempo reale | orologio del telefono |
+| Il raggio del cerchio | secondi passati dal lancio × velocità della luce, in tempo reale | orologio del telefono |
 | La scritta accanto al centro | i km percorsi dal grido, in tempo reale | orologio del telefono |
 | Le celle del segno mentre tieni premuto | il tempo di pressione: otto celle = 1,2 secondi | il gesto |
 
@@ -106,7 +106,7 @@ stella senza nome (HIP 82724) non viene nominata; tre nomi sono resi più ricono
 Epsilon Eridani, 61 Cygni).
 
 Limiti da dire: lo sguardo si allontana più veloce della luce, il grido no (lo dice anche l'opera).
-La luce di un telefono si disperde: la sfera mostra la distanza che quella luce percorrerebbe, non la
+La luce di un telefono si disperde: il cerchio mostra la distanza che quella luce percorrerebbe, non la
 prova che qualcuno possa riceverla. Il catalogo è fitto fino a qualche centinaio di anni luce: oltre,
 le stelle ci sono ma non sono nel catalogo.
 
@@ -118,9 +118,9 @@ le stelle ci sono ma non sono nel catalogo.
 | Tocco breve | sobbalza, poi si sporge verso il dito | verso di spavento, poi di curiosità | un tocco |
 | Tenere premuto | corre sotto il dito, le otto celle si accendono, onde | tono che sale | battiti che accelerano |
 | Risveglio | scatto, compaiono le stelle | quattro note che salgono | cinque colpi |
-| Scrivere | un battito a ogni tasto, la sfera cresce | una nota scelta dal byte | un tocco |
+| Scrivere | un battito a ogni tasto, il segno mostra la lettera, lo sfondo prende il suo colore | una nota scelta dal byte | un tocco |
 | Morse | nove immagini in nove colori, una per impulso | nota pura e crepitio | S.O.S. |
-| Viaggio | la sfera si allarga, lo sguardo vola | la sonificazione di Perseo; una nota sempre più grave a ogni distanza | un tocco a ogni distanza |
+| Viaggio | il cerchio del grido si allarga, lo sguardo vola | la sonificazione di Perseo; una nota sempre più grave a ogni distanza | un tocco a ogni distanza |
 | Don't Panic | un piccolo scatto di gioia | quattro note, poi il centro della Via Lattea | due colpi |
 
 ## Crediti di immagini e suoni

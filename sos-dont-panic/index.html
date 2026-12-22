@@ -16,7 +16,7 @@
   /* Scheda di stile. Un materiale: il nero. Una luce: il colore.
      Nove colori, un giro intero della ruota: dal blu del mare al rosso delle ferite, fino all'indaco dello spazio.
      Sono le nove celle del segno, i nove impulsi di S.O.S., i nove capitoli delle immagini.
-     Ogni lettera ha il suo colore: è il colore della sua bolla e dei suoi bit nella sfera del grido. */
+     Ogni lettera ha il suo colore: è il colore della sua bolla e del suo arco nel cerchio del grido. */
   color-scheme:dark;
   --ground:#060606;   /* la stanza intorno alla lastra, su schermi larghi */
   --slab:#000000;     /* il vuoto */
@@ -46,7 +46,7 @@ button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px soli
 /* L'alfabeto di bit: ogni lettera è un quadrato di 3×3 celle, otto celle per i suoi otto bit */
 .g{display:inline-block;width:.6em;height:.6em;margin:0 .1em;vertical-align:-.02em;background:currentColor;-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
 /* La tastiera è una zattera di bolle di sapone: la disegna il canvas, una bolla per lettera */
-#kb{position:absolute;z-index:2;left:2%;right:2%;width:96%;bottom:calc(30px + env(safe-area-inset-bottom));height:40%;display:none;touch-action:none}
+#kb{position:absolute;z-index:2;left:2%;right:2%;width:96%;bottom:calc(max(9%,56px) + env(safe-area-inset-bottom));height:40%;display:none;touch-action:none}
 #slab[data-state=compose] #kb:not([hidden]){display:block}
 #slab::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px hsl(var(--h) 100% 78%/.6),inset 0 0 34px hsl(var(--h) 100% 60%/.3);opacity:var(--b)}
 
@@ -95,7 +95,7 @@ textarea:focus-visible{outline:none}
 @media (max-height:620px){
   textarea{font-size:17px}
   #composer{top:54px}
-  #kb{bottom:calc(36px + env(safe-area-inset-bottom))}
+  #kb{bottom:calc(38px + env(safe-area-inset-bottom))}
   #note{font-size:9px;letter-spacing:0;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -163,7 +163,7 @@ it:{
   about:[
     "Il telefono è il monolite. Tienilo premuto, scrivi il tuo grido d'aiuto all'universo e guardalo partire.",
     "Questo è un prototipo. Il telefono trasmette S.O.S. con luce, suono e vibrazione. Nessun messaggio viene ancora inviato nello spazio con un'antenna. Anche l'attestato finale lo dice.",
-    "Ogni lettera ha un colore. È il colore della sua bolla sulla tastiera e dei suoi bit nella sfera del grido, che si allarga alla velocità della luce.",
+    "Ogni lettera ha un colore. È il colore della sua bolla sulla tastiera e del suo arco nel cerchio del grido, che si allarga alla velocità della luce.",
     "I punti sono 109.400 stelle vere del catalogo HYG, ognuna alla sua posizione e alla sua distanza. I loro colori sono quelli veri, resi più vivi.",
     "Quello che scrivi resta solo su questo telefono. Non viene inviato a nessuno.",
     "La luce cambia meno di tre volte al secondo. Se sul telefono è attivo «Riduci movimento», non lampeggia e lo sguardo non vola.",
@@ -188,7 +188,7 @@ en:{
   about:[
     "The phone is the monolith. Press and hold it, write your cry for help to the universe, and watch it leave.",
     "This is a prototype. The phone sends S.O.S. with light, sound and vibration. No message is sent into space with an antenna yet. The certificate at the end says this too.",
-    "Each letter has a colour. It is the colour of its bubble on the keyboard and of its bits in the sphere of the cry, which grows at the speed of light.",
+    "Each letter has a colour. It is the colour of its bubble on the keyboard and of its arc in the circle of the cry, which grows at the speed of light.",
     "The dots are 109,400 real stars from the HYG catalogue, each one at its real position and distance. Their colours are the real ones, made stronger.",
     "Your words stay only on this phone. They are not sent to anyone.",
     "The light changes less than three times per second. If “Reduce motion” is on, it does not flash and the view does not fly.",
@@ -438,10 +438,10 @@ function words(anim){
 }
 // Una frase al centro: compare nell'alfabeto di bit, si traduce, resta un poco e svanisce
 function poem(id,text,ms,hue){const el=$(id);if(hue!=null)el.style.color=hsl(hue,100,74);alien(el,text,true);el.classList.add('show');later(()=>el.classList.remove('show'),ms)}
-/* Il grido come dato: ogni carattere diventa i suoi byte, ogni byte otto bit, ogni bit un punto su una sfera, nel colore della sua lettera */
+/* Il grido come dato: ogni carattere diventa i suoi byte, e ogni byte ha il colore della sua lettera */
 const enc=new TextEncoder();
-let bytes=new Uint8Array(0),bits=new Uint8Array(0),bitsDirty=true;
-function setBits(text){bytes=enc.encode(text);bits=new Uint8Array(bytes.length*8);for(let i=0;i<bytes.length;i++)for(let k=0;k<8;k++)bits[i*8+k]=(bytes[i]>>(7-k))&1;bitsDirty=true}
+let bytes=new Uint8Array(0);
+const setBytes=text=>{bytes=enc.encode(text)};
 
 /* ---------- Il segno vivo: senza faccia, ma vivo ---------- */
 const B={x:.5,y:.5,vx:0,vy:0,tx:.5,ty:.5,s:1,sv:0,st:1,breath:0,energy:1,next:0,touched:0,lean:null,asleep:false};
@@ -485,7 +485,7 @@ function wake(){
   hold=null;glow=1;startWipe(1,gx,gy,950);loadImages();
   holdToneStop(true);voice.happy();buzz([30,50,30,50,90]);
   B.sv+=7;V.log=V.target=LOG_HOME;V.alpha=0;
-  setBits('');kbLayer='abc';shift=true;cry.inputMode='none';$('kb').hidden=false;setState('compose');say(T[lang].stWake);layoutKb();fit();
+  setBytes('');kbLayer='abc';shift=true;cry.inputMode='none';$('kb').hidden=false;setState('compose');say(T[lang].stWake);layoutKb();fit();
   try{cry.focus({preventScroll:true})}catch(e){}
 }
 function toIdle(){
@@ -499,7 +499,7 @@ function leave(){startWipe(-1,.5,oy,560,()=>{toIdle();startWipe(1,.5,.5,620)})}
 // Il riquadro del testo cresce con il grido; se il grido è lungo, le lettere si fanno un poco più piccole
 function fit(){cry.style.fontSize=cry.value.length>70?'17px':'';cry.style.height='auto';cry.style.height=cry.scrollHeight+'px';placeCompose()}
 cry.addEventListener('input',e=>{
-  setBits(cry.value);fit();
+  setBytes(cry.value);fit();
   shift=/(^|[.?!]\s)$/.test(cry.value.slice(0,cry.selectionStart??cry.value.length));    // maiuscola da sola all'inizio e dopo un punto
   suggest();
   // Ogni tasto: una nota scelta dal byte, un battito di luce, un tocco nella mano
@@ -518,13 +518,13 @@ const kbc=$('kb'),kx=kbc.getContext('2d'),STRIP=50;
 let kbLayer='abc',shift=true,kbTimers=[],KEYS=[],SUG=[],kbW=0,kbH=0,kbTick=0,kbP=36;
 function layoutKb(){
   const W=kbc.getBoundingClientRect().width;if(!W)return;
-  const p=Math.min(W/10,48),r=p*.52,gap=p*.84,x0=(W-p*10)/2,y1=STRIP+r+3,y4=y1+gap*3+p*.14,H=Math.ceil(y4+p*.68+4);
+  const tall=slab.clientHeight>620,p=Math.min(W/10,48),r=p*.54,gap=p*(tall?.93:.86),x0=(W-p*10)/2,y1=STRIP+r+(tall?8:3),y4=y1+gap*3+p*(tall?.3:.16),H=Math.ceil(y4+p*.76+4);
   const d=Math.min(2,devicePixelRatio||1);kbc.style.height=H+'px';kbc.width=Math.round(W*d);kbc.height=Math.round(H*d);kbW=W;kbH=H;kbP=p;
   const mk=(k,x,y,r,n,rx)=>({k,x,y,hx:x,hy:y,vx:0,vy:0,r,rx:rx||0,s:0,amp:0,ph:hash(n+3)*6.28,hue:k.length===1&&k!==' '&&k!=='⌫'&&k!=='↑'&&k!=='⌨'?hueOf(enc.encode(k)[0]):-1});
   KEYS=[];
   ROWS[kbLayer].forEach((row,ri)=>[...row].forEach((c,i)=>{const x=x0+p*(i+.5+ri*.5),bend=((x-W/2)/(W/2))**2;KEYS.push(mk(c,x,y1+gap*ri-p*.12*bend,r*(.97+.06*hash(ri*11+i)),ri*11+i))}));
   // In basso: cancella, virgola, lo spazio (una bolla lunga), punto, domanda, esclamazione, trasmetti
-  const rb=p*.6,ru=p*.66,xb=x0+rb+1,xc=xb+rb+r+2,xu=W-x0-ru-1,xe=xu-ru-r-2,xq=xe-2*r+1,xd=xq-2*r+1,sa=xc+r+3,sb=xd-r-3;
+  const rb=p*.64,ru=p*.72,xb=x0+rb+1,xc=xb+rb+r+2,xu=W-x0-ru-1,xe=xu-ru-r-2,xq=xe-2*r+1,xd=xq-2*r+1,sa=xc+r+3,sb=xd-r-3;
   KEYS.push(mk('⌫',xb,y4,rb,40),mk(',',xc,y4,r,41),mk(' ',(sa+sb)/2,y4,r*.96,42,(sb-sa)/2),mk('.',xd,y4,r,43),mk('?',xq,y4,r,44),mk('!',xe,y4,r,45),mk('↑',xu,y4,ru,46));
   KEYS.push(mk(kbLayer==='abc'?'12':'ab',x0+r*.82+2,STRIP*.5,r*.82,47));
   if(kbLayer!=='abc')KEYS.push(mk('⌨',W-x0-r*.82-2,STRIP*.5,r*.82,48));
@@ -552,7 +552,7 @@ function typed(txt,from,to){
   return true;
 }
 function erase(){const s=cry.selectionStart??cry.value.length,e=cry.selectionEnd??s;if(s!==e)typed('',s,e);else if(s>0)typed('',s-1,s);else{leave();voice.sigh()}}
-function send(){const text=cry.value.trim();if(!text||state!=='compose')return;cry.blur();setBits(text);unlockTracks();transmit({t:0,text})}
+function send(){const text=cry.value.trim();if(!text||state!=='compose')return;cry.blur();setBytes(text);unlockTracks();transmit({t:0,text})}
 kbc.addEventListener('pointerdown',ev=>{
   ev.preventDefault();audioStart();                       // il campo di testo tiene il cursore
   kbTimers.forEach(clearTimeout);kbTimers=[];
@@ -732,7 +732,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('about').hidden)
 /* ---------- Il cielo in tre dimensioni ---------- */
 const V={log:LOG_HOME,target:LOG_HOME,yaw:.6,pitch:.32,alpha:0,spin:1};
 const glc=$('gl'),hudc=$('hud'),hx=hudc.getContext('2d');
-let gl=null,prog=null,loc3={},bufStars=null,nStars=0,bufShell=null,nShell=0,bufRing=null;
+let gl=null,prog=null,loc3={},bufStars=null,nStars=0,bufRing=null;
 const VS=`attribute vec3 aPos;attribute vec2 aMc;uniform mat3 uRot;uniform float uInv,uAsp,uPx,uAlpha,uSize,uCy;uniform vec3 uTint;varying vec3 vCol;varying float vA;
 void main(){vec3 p=uRot*aPos*uInv;float r=length(p);float w=2.6-p.z;
 gl_Position=vec4(p.x*1.9,p.y*1.9*uAsp+uCy*w,0.,w);
@@ -742,7 +742,6 @@ vA=uAlpha*smoothstep(4.5,2.2,r)*clamp(lum,.3,1.);
 if(w<.25||r>4.5){gl_PointSize=0.;vA=0.;}
 float t=clamp(aMc.y,0.,1.);
 vCol=mix(vec3(.3,.5,1.),vec3(.72,.9,1.),smoothstep(.08,.3,t));vCol=mix(vCol,vec3(1.,.86,.34),smoothstep(.34,.52,t));vCol=mix(vCol,vec3(1.,.5,.2),smoothstep(.56,.74,t));vCol=mix(vCol,vec3(1.,.26,.3),smoothstep(.76,.95,t));
-if(aMc.y>1.5)vCol=mix(vec3(1.),clamp(abs(fract(aMc.y-2.+vec3(0.,.6667,.3333))*6.-3.)-1.,0.,1.),.82);
 vCol*=uTint;}`;
 const FS=`precision mediump float;varying vec3 vCol;varying float vA;uniform float uLine;
 void main(){float a=uLine>0.5?1.:smoothstep(.5,.05,length(gl_PointCoord-.5));gl_FragColor=vec4(vCol*a*vA,1.);}`;
@@ -760,7 +759,6 @@ function glInit(){
   // Un cerchio unitario sul piano dell'eclittica, per le distanze di riferimento
   const ring=[],eps=23.44*Math.PI/180;for(let i=0;i<160;i++){const a=i/160*Math.PI*2;ring.push(Math.cos(a),Math.sin(a)*Math.cos(eps),Math.sin(a)*Math.sin(eps),-2,.3)}
   bufRing=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufRing);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ring),gl.STATIC_DRAW);
-  bufShell=gl.createBuffer();
 }
 // Le stelle vere: 109.400, dal file dati/stelle.js preparato da dati/estrai_cielo.py
 function loadStars(){
@@ -777,12 +775,6 @@ function loadStars(){
     if(gl){bufStars=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufStars);gl.bufferData(gl.ARRAY_BUFFER,f,gl.STATIC_DRAW)}
   }catch(e){slab.dataset.stars='errore'}};
   if(self.SOS_STELLE)decode();else addEventListener('sos-stelle',decode,{once:true});
-}
-function shellBuffer(){
-  bitsDirty=false;nShell=bits.length;if(!gl||!nShell)return;
-  const f=new Float32Array(nShell*5);
-  for(let i=0;i<nShell;i++){const y=1-2*(i+.5)/nShell,r=Math.sqrt(1-y*y),a=i*2.399963;f[i*5]=Math.cos(a)*r;f[i*5+1]=Math.sin(a)*r;f[i*5+2]=y;f[i*5+3]=bits[i]?-3:11.5;f[i*5+4]=2+hueOf(bytes[i>>3])/360}
-  gl.bindBuffer(gl.ARRAY_BUFFER,bufShell);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);
 }
 let rot=[1,0,0,0,1,0,0,0,1];
 function setRot(){const cy=Math.cos(V.yaw),sy=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch);rot=[cy,sp*sy,-cp*sy,-sy,sp*cy,-cp*cy,0,cp,sp]}
@@ -871,7 +863,7 @@ function creature(bx,by,cs,e,now,dt,calm,str){
   }
   hx.restore();
 }
-let prevT=0,hueS=28;
+let prevT=0,hueS=28,ringOf=null,ringBytes=new Uint8Array(0);
 // Se un fotogramma fallisce, il successivo parte lo stesso: l'opera non si ferma mai.
 function frame(now){requestAnimationFrame(frame);try{draw(now)}catch(e){}}
 function draw(now){
@@ -906,18 +898,12 @@ function draw(now){
   const R=10**V.log,inv=1/R,cryS=last?(wall-last.t)/1000:0;
   slab.dataset.field=V.log.toFixed(2);
 
-  /* --- WebGL: stelle, cerchi di riferimento, sfera del grido --- */
+  /* --- WebGL: stelle e cerchi di riferimento --- */
   if(gl){
     gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniformMatrix3fv(loc3.uRot,false,rot);gl.uniform1f(loc3.uAsp,w/h);gl.uniform1f(loc3.uPx,d);gl.uniform1f(loc3.uCy,1-2*oy);
     if(bufStars)drawObj(bufStars,nStars,gl.POINTS,inv,V.alpha*clamp(1.12-.2*Math.max(0,V.log),.34,1),1,false);
     if(state==='journey'||state==='readout')RINGS.forEach((s,i)=>{const k=s*LS_PC*inv;if(k>.03&&k<3.6)drawObj(bufRing,160,gl.LINE_LOOP,k,.75*V.alpha*smooth(.03,.12,k)*smooth(3.6,1.6,k),1,true,RING_RGB[i])});
-    if(bitsDirty)shellBuffer();
-    if(state==='compose')drawObj(bufShell,nShell,gl.POINTS,.17*(1+.03*Math.sin(t*1.7)),.95,1.7,false);
-    else if(last&&(state==='journey'||state==='readout')){
-      const k=Math.max(cryS,.02)*LS_PC*inv;
-      drawObj(bufShell,nShell,gl.POINTS,Math.min(k,3.4),k<3.4?1:0,k<.02?2.4:1.7,false);
-    }
   }
 
   /* --- sovrimpressione: il colore del luogo, i nomi, il segno, la trasmissione --- */
@@ -941,7 +927,18 @@ function draw(now){
     const hit=b=>b[0]<xl||b[2]>xr||b[1]<h*.06||b[3]>h*.9||placed.some(p=>b[0]<p[2]&&b[2]>p[0]&&b[1]<p[3]&&b[3]>p[1]);
     // Il centro: da lì è partito tutto
     const o=project(0,0,0,inv,w,h),here=cryS*LS_PC*inv<.05;
-const kmTxt=`${tt.cry.toUpperCase()} ${fmt(cryS*C)} KM`;slab.dataset.km=String(Math.floor(cryS*C));
+    // Il grido: un cerchio che si allarga alla velocità della luce. Un arco per ogni byte, nel colore della sua lettera
+    if(last){
+      if(last!==ringOf){ringOf=last;ringBytes=enc.encode(last.text)}
+      const rp=cryS*LS_PC*inv*1.9/2.6*.5*w,n=ringBytes.length,TAU=Math.PI*2,a=V.alpha*smooth(1.5*Math.hypot(w,h),.6*Math.hypot(w,h),rp);
+      if(a>.02&&n){
+        hx.lineWidth=clamp(rp*.05,1.5*d,3.2*d);hx.shadowBlur=6*d;
+        const spin=calm?0:t*.05,step=TAU/n;
+        for(let i=0;i<n;i++){if(ringBytes[i]===32)continue;const c=hsl(hueOf(ringBytes[i]),100,66,a);hx.strokeStyle=c;hx.shadowColor=c;hx.beginPath();hx.arc(o.x,o.y,Math.max(1.5*d,rp),spin-Math.PI/2+i*step,spin-Math.PI/2+(i+(n>1?.84:1))*step);hx.stroke()}
+        hx.shadowBlur=0;
+      }
+    }
+    const kmTxt=`${tt.cry.toUpperCase()} ${fmt(cryS*C)} KM`;slab.dataset.km=String(Math.floor(cryS*C));
     if(here){const txt=tt.you.toUpperCase(),tw=Math.max(hx.measureText(txt).width,hx.measureText(kmTxt).width);placed.push([o.x-12*d,o.y-12*d,o.x+11*d+tw,o.y+f*2.2]);lab(txt,o.x+9*d,o.y,V.alpha*.85,'left','255,207,143');lab(kmTxt,o.x+9*d,o.y+f*1.5,V.alpha*.7,'left','255,207,143')}
     else if(last){const k=cryS*LS_PC*inv,p={x:o.x+k*1.9/2.6*.5*w,y:o.y};if(p.x<xr-60*d){placed.push([p.x+4*d,p.y-f*.8,p.x+12*d+hx.measureText(kmTxt).width,p.y+f*.8]);lab(kmTxt,p.x+8*d,p.y,V.alpha*.85,'left','255,207,143')}}
     // Le distanze di riferimento
@@ -994,7 +991,7 @@ const kmTxt=`${tt.cry.toUpperCase()} ${fmt(cryS*C)} KM`;slab.dataset.km=String(M
   const bx=B.x*w,by=B.y*h,sp=Math.hypot(B.vx,B.vy),str=calm?0:Math.min(.5,sp*.9);
   const r0=w*.05*Math.max(.1,B.s)*(1+(calm?0:.07*Math.sin(B.breath)));
   const seen=state!=='journey'||cryS*LS_PC*inv<.5,e=B.energy*(state==='journey'||state==='readout'?.75:1);
-  if(state==='idle'||state==='compose')creature(bx,by,w*(state==='compose'?.02:.042)*Math.max(.3,B.s),e,now,dt,calm,str);
+  if(state==='idle'||state==='compose')creature(bx,by,w*(state==='compose'?.03:.042)*Math.max(.3,B.s),e,now,dt,calm,str);
   $('hint').classList.toggle('show',state==='idle'&&!hold&&idleFor>3500);
   // Onde mentre tieni premuto
   ripples=ripples.filter(r=>now-r.t<900);
