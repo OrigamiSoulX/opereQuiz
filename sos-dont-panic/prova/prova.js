@@ -1,5 +1,5 @@
 // Prova automatica di "S.O.S. – Don't Panic" su telefoni simulati.
-//   node prova.js <cartella di uscita> [parte 1-4]   (senza la parte: tutte, una dopo l'altra)
+//   node prova.js <cartella di uscita> [parte 1-5]   (senza la parte: tutte, una dopo l'altra)
 // Avvia un piccolo server locale, apre la pagina con Chromium e controlla il percorso completo.
 const { chromium, devices } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -22,15 +22,18 @@ const controlla = (cond, testo) => { cond ? ok++ : ko++; console.log(`  ${cond ?
 const scritta = (p, sel) => p.evaluate(s => { const e = document.querySelector(s); return e.dataset.t ?? e.textContent; }, sel);
 const goccia = async (p, k) => { const b = await p.locator('#kb').boundingBox(), pos = JSON.parse(await p.getAttribute('#kb', 'data-k'))[k]; await p.mouse.click(b.x + pos[0], b.y + pos[1]); };
 const stato = p => p.evaluate(() => document.getElementById('slab').dataset.state);
-const aspetta = (p, s, ms = 45000) => p.waitForFunction(x => document.getElementById('slab').dataset.state === x, s, { timeout: ms });
+const aspetta = (p, s, ms = 60000) => p.waitForFunction(x => document.getElementById('slab').dataset.state === x, s, { timeout: ms });
 
-async function apri(browser, url, opz, { senzaVibrazione = false } = {}) {
+// La pupilla tenuta premuta lancia il grido
+const lancia = async p => { const b = await p.locator('#kb').boundingBox(), c = JSON.parse(await p.getAttribute('#kb', 'data-k'))[' ']; await p.mouse.move(b.x + c[0], b.y + c[1]); await p.mouse.down(); await p.waitForFunction(() => document.getElementById('slab').dataset.state === 'transmit', null, { timeout: 8000 }).catch(() => {}); await p.mouse.up(); };
+async function apri(browser, url, opz, { senzaVibrazione = false, soglia = '#gateDark:visible, #gateGo:visible', prima } = {}) {
   const ctx = await browser.newContext(opz);
   await ctx.addInitScript(sv => {
     window.__vib = [];
     if (sv) { try { delete Navigator.prototype.vibrate; } catch (e) {} }
     else Navigator.prototype.vibrate = function (p) { window.__vib.push(p); return true; };
   }, senzaVibrazione);
+  if (prima) await ctx.addInitScript(prima);
   const page = await ctx.newPage();
   const errori = [], esterne = [];
   page.on('console', m => { if (m.type() === 'error') errori.push(m.text()); });
@@ -38,7 +41,9 @@ async function apri(browser, url, opz, { senzaVibrazione = false } = {}) {
   page.on('request', r => { if (!r.url().startsWith(url)) esterne.push(r.url()); });
   await page.goto(url);
   await page.waitForTimeout(400);
-  return { ctx, page, errori, esterne };
+  const avviso = await page.textContent('#gateWarn');
+  if (soglia) { await page.locator(soglia).first().click(); await page.waitForTimeout(900); }
+  return { avviso,  ctx, page, errori, esterne };
 }
 async function tieniPremuto(page, ms) {
   const b = await page.locator('#slab').boundingBox();
@@ -70,6 +75,7 @@ function lampi(luce) {
   const video = { dir: out, size: { width: 412, height: 915 } };
   t = await apri(browser, url, { ...devices['Pixel 7'], locale: 'it-IT', recordVideo: video });
   p = t.page;
+  controlla(t.avviso.includes('epilessia') && !await p.isVisible('#gate'), 'prima di tutto un avviso sulla luce; un tocco e si entra');
   controlla(await stato(p) === 'idle', 'si apre nero, a riposo');
   controlla((await scritta(p, '#hintMain')) === 'Tieni premuto il monolite', 'invito in italiano');
   controlla((await p.textContent('#note')).includes('Prototipo'), 'la riga in basso dice "Prototipo"');
@@ -79,7 +85,7 @@ function lampi(luce) {
   await p.waitForTimeout(1200);
   await p.screenshot({ path: path.join(out, '1-riposo.png') });
   await tieniPremuto(p, 200);
-  controlla(await stato(p) === 'idle', 'un tocco breve non sveglia il monolite (il segno sobbalza)');
+  controlla(await stato(p) === 'idle', 'un tocco breve non sveglia il monolite (parte un\'onda)');
   await p.waitForTimeout(1600);
   const b = await p.locator('#slab').boundingBox();
   await p.mouse.move(b.x + b.width / 2, b.y + b.height * 0.45); await p.mouse.down(); await p.waitForTimeout(900);
@@ -88,13 +94,13 @@ function lampi(luce) {
   controlla(await stato(p) === 'compose', 'tenendo premuto 1,2 secondi il monolite si sveglia');
   const vib1 = await p.evaluate(() => window.__vib);
   controlla(vib1.some(v => Array.isArray(v) && v.length > 10), 'il telefono vibra a battiti mentre tieni premuto');
-  controlla(await p.getAttribute('#cry', 'inputmode') === 'none' && await p.isVisible('#kb'), 'compare la nostra tastiera di bolle; quella del telefono resta chiusa');
-  await goccia(p, '↑'); await p.waitForTimeout(300);
-  controlla(await stato(p) === 'compose', 'senza testo la bolla che trasmette non fa nulla');
+  controlla(await p.getAttribute('#cry', 'inputmode') === 'none' && await p.isVisible('#kb'), 'compare la nostra tastiera, l\'occhio; quella del telefono resta chiusa');
+  { const b = await p.locator('#kb').boundingBox(), c = JSON.parse(await p.getAttribute('#kb', 'data-k'))[' ']; await p.mouse.move(b.x + c[0], b.y + c[1]); await p.mouse.down(); await p.waitForTimeout(1500); await p.mouse.up(); }
+  controlla(await stato(p) === 'compose' && await p.inputValue('#cry') === '', 'senza testo la pupilla tenuta premuta non lancia nulla');
   for (const k of ['c', 'i', 'a', 'o', ' ', 'u', 'n', 'i', 'v', 'e', 'r', 's', 'o']) await goccia(p, k);
-  controlla((await p.inputValue('#cry')) === 'Ciao universo', `toccando le bolle compare il testo, con la maiuscola iniziale (${await p.inputValue('#cry')})`);
+  controlla((await p.inputValue('#cry')) === 'Ciao universo', `toccando l’occhio compare il testo, con la maiuscola iniziale (${await p.inputValue('#cry')})`);
   await goccia(p, '⌫');
-  controlla((await p.inputValue('#cry')) === 'Ciao univers', 'la bolla con la freccia cancella una lettera');
+  controlla((await p.inputValue('#cry')) === 'Ciao univers', 'la freccia cancella una lettera');
   await p.waitForTimeout(400);
   const proposte = JSON.parse(await p.getAttribute('#kb', 'data-sug'));
   controlla(proposte.length > 0 && proposte[0].startsWith('univers'), `la tastiera propone le parole (${proposte.join(', ')})`);
@@ -110,9 +116,9 @@ function lampi(luce) {
   await p.waitForTimeout(1200);
   await p.screenshot({ path: path.join(out, '3-scrivi.png') });
   await p.evaluate(() => { window.__vib = []; });
-  await goccia(p, '↑');
+  await lancia(p);
   await registraLuce(p);
-  await p.waitForFunction(() => document.getElementById('slab').dataset.img > 60 && parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) > .97, null, { timeout: 30000 });
+  await p.waitForFunction(() => document.getElementById('slab').dataset.img > 60 && parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) > .97, null, { timeout: 60000 });
   const fiamma = await p.screenshot({ path: path.join(out, '4-fiamma.png') });
   const colore = await p.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let s = 0; for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); s += mx ? (mx - mn) / mx : 0; } return s / 576; }, fiamma.toString('base64'));
   controlla(colore > 0.25, `la trasmissione è a colori, non in bianco e nero (saturazione media ${colore.toFixed(2)})`);
@@ -126,7 +132,7 @@ function lampi(luce) {
   controlla(l.minimo >= 334, `mai 3 lampi al secondo: tra due lampi passano almeno ${Math.round(l.minimo)} ms (${(1000 / l.minimo).toFixed(1)} al secondo)`);
   controlla(l.salto <= 1 / 60, `la luce sale e scende morbida: per accendersi del tutto impiega almeno ${Math.round(1 / l.salto)} ms`);
   const morse = (await p.evaluate(() => window.__vib)).find(v => Array.isArray(v) && v.length === 53);
-  controlla(!!morse && morse.filter((_, i) => i % 2 === 0).join() === Array(3).fill('220,220,220,660,660,660,220,220,220').join(), 'la vibrazione è S.O.S. in Morse, tre volte');
+  controlla(!!morse && morse.filter((_, i) => i % 2 === 0).join() === Array(3).fill('270,270,270,810,810,810,270,270,270').join(), 'la vibrazione è S.O.S. in Morse, tre volte');
   const c0 = await campo(p);
   await p.waitForTimeout(1400);
   await p.screenshot({ path: path.join(out, '5-luna.png') });
@@ -162,7 +168,7 @@ function lampi(luce) {
   await p.click('#certClose');
   await p.click('#again'); await aspetta(p, 'idle', 4000);
   controlla(await stato(p) === 'idle', '"Un altro grido" riporta al monolite, con la transizione a goccia');
-  await p.reload(); await p.waitForTimeout(600);
+  await p.reload(); await p.waitForTimeout(600); await p.locator('#gateDark:visible, #gateGo:visible').first().click(); await p.waitForTimeout(900);
   controlla(await p.evaluate(() => JSON.parse(localStorage.getItem('sos-proto-v1')).length === 1), 'dopo aver ricaricato la pagina il grido c\'è ancora');
   await p.click('#lang');
   controlla((await scritta(p, '#hintMain')) === 'Press and hold the monolith' && (await p.textContent('#note')).includes('Prototype'), 'il pulsante EN cambia tutti i testi in inglese');
@@ -182,7 +188,7 @@ function lampi(luce) {
   controlla(await stato(p) === 'compose', 'senza vibrazione il gesto funziona lo stesso');
   await p.fill('#cry', 'Is anybody out there? '.repeat(7).slice(0, 140));
   await p.screenshot({ path: path.join(out, '12-iphone-scrivi-en.png') });
-  await goccia(p, '↑'); await aspetta(p, 'readout', 75000); await p.waitForTimeout(3000);
+  await lancia(p); await aspetta(p, 'readout', 90000); await p.waitForTimeout(3000);
   const dentro = await p.evaluate(() => {
     const s = document.getElementById('slab').getBoundingClientRect(), n = document.getElementById('note').getBoundingClientRect();
     const r = [...document.querySelectorAll('#poem > *, #after > *')].map(e => e.getBoundingClientRect());
@@ -199,7 +205,7 @@ function lampi(luce) {
   t = await apri(browser, url, { ...devices['Pixel 7'], locale: 'it-IT', reducedMotion: 'reduce' }); p = t.page;
   await tieniPremuto(p, 1400);
   await p.fill('#cry', 'Piano, per favore.');
-  await goccia(p, '↑'); await registraLuce(p); await aspetta(p, 'journey');
+  await lancia(p); await registraLuce(p); await aspetta(p, 'journey');
   const lc = lampi(await p.evaluate(() => window.__luce));
   controlla(lc.quanti <= 1 && lc.max <= 0.51, `la luce non lampeggia: si accende una volta sola, piano (impulsi ${lc.quanti}, massimo ${lc.max.toFixed(2)})`);
   controlla(await campo(p) > 2.4, 'lo sguardo non vola: il cielo intero compare subito');
@@ -220,6 +226,30 @@ function lampi(luce) {
   for (let i = 0; i < 4; i++) await goccia(p, '⌫');
   await goccia(p, '⌫'); await aspetta(p, 'idle', 4000);
   controlla(await stato(p) === 'idle', 'cancellando oltre il vuoto si torna al monolite');
+  await t.ctx.close();
+
+  }
+  if (fai(5)) {
+  console.log('5. Torcia (finta: registra gli ordini) e versione calma');
+  const finta = () => {
+    window.__torcia = []; window.__fermata = 0;
+    MediaDevices.prototype.getSupportedConstraints = () => ({ torch: true });
+    MediaDevices.prototype.getUserMedia = async () => { const tr = { getCapabilities: () => ({ torch: true }), applyConstraints: async c => { window.__torcia.push([performance.now(), c.advanced[0].torch]); }, stop: () => { window.__fermata++; } }; return { getVideoTracks: () => [tr] }; };
+  };
+  t = await apri(browser, url, { ...devices['Pixel 7'], locale: 'it-IT' }, { prima: finta, soglia: '#gateGo' }); p = t.page;
+  controlla(await p.textContent('#gateGo') === 'Entra con la torcia' && await p.evaluate(() => window.__torcia.length >= 2 && window.__torcia[0][1] === true), 'il primo tocco chiede il permesso e accende subito la torcia per un istante');
+  controlla(await scritta(p, '#torch') === 'Torcia: sì' && await p.evaluate(() => window.__fermata) === 1, 'la torcia resta scelta; la fotocamera intanto è spenta');
+  await tieniPremuto(p, 1400); await p.fill('#cry', 'Luce'); await p.evaluate(() => { window.__torcia = []; }); await lancia(p); await aspetta(p, 'journey');
+  const tor = await p.evaluate(() => window.__torcia), acc = tor.filter(x => x[1]);
+  controlla(acc.length === 27, `la torcia fa i 27 impulsi di S.O.S. (${acc.length})`);
+  controlla(Math.min(...acc.slice(1).map((x, i) => x[0] - acc[i][0])) > 334, 'anche la torcia resta sotto i 3 lampi al secondo');
+  controlla(!tor[tor.length - 1][1] && await p.evaluate(() => window.__fermata) === 2, 'alla fine la torcia è spenta e la fotocamera chiusa');
+  controlla(t.errori.length === 0, `nessun errore nella pagina ${t.errori.join(' | ')}`);
+  await t.ctx.close();
+  t = await apri(browser, url, { ...devices['Pixel 7'], locale: 'it-IT' }, { soglia: '#gateCalm' }); p = t.page;
+  await tieniPremuto(p, 1400); await p.fill('#cry', 'Piano'); await lancia(p); await registraLuce(p); await aspetta(p, 'journey');
+  const lq = lampi(await p.evaluate(() => window.__luce));
+  controlla(lq.quanti <= 1 && lq.max <= 0.51 && !await p.getAttribute('#slab', 'data-img'), 'la versione calma: una luce sola, niente lampi, niente immagini veloci');
   await t.ctx.close();
 
   }

@@ -10,10 +10,11 @@ in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 
 ## L'esperienza
 
-1. Schermo nero. Al centro vive un segno: un quadratino di 3×3 celle, nove celle in nove colori. Dice S·O·S una lettera alla volta, si sposta, sobbalza se lo tocchi appena, si addormenta se nessuno lo tocca. L'invito "Tieni premuto" compare solo dopo qualche secondo.
-2. Tieni premuto per 1,2 secondi: il segno corre sotto il dito, le celle si accendono una dopo l'altra e intorno si allarga una luce colorata. Poi una goccia dal bordo iridescente si apre dal dito e mostra la scena nuova.
-3. Sullo schermo restano solo il testo e la tastiera: bolle di sapone trasparenti e iridescenti che galleggiano a onda, una per lettera. Mentre scrivi, le lettere più probabili si gonfiano. Il grido è lungo al massimo 140 caratteri. In alto, tre bolle più lunghe propongono la parola. Tra il testo e le bolle c'è solo il segno, che mostra l'ultima lettera nel suo alfabeto. La bolla grande con la freccia in su trasmette; quella con la freccia a sinistra cancella, e se non c'è più nulla da cancellare riporta al monolite.
-4. Il telefono trasmette "S.O.S." in Morse tre volte, per 21 secondi. Una goccia si apre su un cerchio, e il cerchio non si sposta più: dentro corrono circa duecento immagini, da 3 a 12 al secondo, dal microbo ai fiori, agli animali, alle opere, alle guerre, alle macchine, ai pianeti, alle galassie. Cambia tutto, il cerchio resta. Un alone di luce colorata batte il Morse. Alla fine tutto si chiude nel punto da cui parte il viaggio.
+0. La soglia: un avviso breve (luce molto forte, immagini veloci) e la scelta. "Entra con la torcia" chiede il permesso e accende la torcia per un istante; "Entra senza torcia"; "Versione calma", senza lampi e senza immagini veloci.
+1. Schermo nero, nessun simbolo al centro. La lastra è una membrana tesa che vibra appena: le linee che restano ferme disegnano S, O, S nell'alfabeto di onde. L'invito "Tieni premuto" compare solo dopo qualche secondo.
+2. Tieni premuto per 1,2 secondi: le onde partono dal dito e si accendono. Poi una goccia si apre dal dito e mostra la scena nuova.
+3. Si apre un occhio: è la tastiera. Nell'iride, dentro ci sono le vocali, fuori le consonanti in ordine alfabetico. Mentre scrivi, le lettere più probabili si dilatano e si accendono; sopra l'occhio compaiono tre parole. Nella pupilla cresce il grido nell'alfabeto di onde. Un tocco sulla pupilla è lo spazio. **Tenuta premuta, la pupilla si dilata, inghiotte lo schermo e lancia**: è lo stesso gesto dell'inizio. Il grido è lungo al massimo 140 caratteri.
+4. Il telefono trasmette "S.O.S." in Morse tre volte, per 26 secondi, con lo schermo alla massima luce che una pagina web può dare e, se scelta, con la torcia. Dalla pupilla si apre un cerchio che non si sposta più: dentro corrono circa duecento immagini, da 3 a 12 al secondo, dal microbo alla galassia. Cambia tutto, il cerchio resta. A ogni impulso intorno al cerchio tutto diventa bianco. Alla fine tutto si chiude nel punto da cui parte il viaggio.
 5. Il grido è un cerchio di colori, un arco per ogni lettera: si allarga alla velocità della luce e supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta: Sole, orbita di Nettuno, un anno luce di vuoto, le stelle vicine, mille anni luce. Il colore dello spazio fa il giro dei nove colori. Sullo schermo ci sono solo la grafica e i nomi dei luoghi. Tre frasi compaiono al centro, una alla volta, e svaniscono.
 6. Alla fine, al centro, il titolo: **DON'T PANIC**, e poi la stessa frase in italiano, francese, tedesco, spagnolo e portoghese, una alla volta, ognuna nel suo colore. Poi resta il cielo, che si può girare con un dito, e due parole: "Un altro grido" e "Attestato".
 
@@ -23,10 +24,10 @@ tre colori, si allarga dal dito e mostra la scena nuova, oppure si chiude sul bu
 ## I colori
 
 Nove colori, un giro intero della ruota: blu del mare, verde acqua, verde, giallo, arancio, rosso,
-magenta, viola, indaco. Sono le nove celle del segno e i nove impulsi di ogni S.O.S.
+magenta, viola, indaco. Sono i nove impulsi di ogni S.O.S.
 
 Ogni lettera ha il suo colore: dalla a alla z si fa un giro intero della ruota. È il colore della sua
-bolla sulla tastiera e del suo arco, nel cerchio del grido e nell'attestato. Così ogni
+cellula nell'occhio e del suo arco, nel cerchio del grido e nell'attestato. Così ogni
 grido ha colori suoi.
 
 Le immagini sono state colorate prima, una volta per tutte: quelle in bianco e nero prendono il colore
@@ -34,21 +35,22 @@ del punto del racconto in cui stanno, quelle già colorate lo tengono e diventan
 dire**: le fotografie in bianco e nero, le lune e le galassie grigie non sono colorate "com'erano":
 hanno una tinta scelta dall'opera.
 
-## L'alfabeto di bit e la tastiera
+## L'alfabeto di onde e l'occhio
 
-Ogni lettera è un quadrato di 3×3 celle. La cella al centro c'è sempre. Le otto intorno, in senso
-orario da in alto a sinistra, sono accese dove il bit del carattere vale 1. Le scritte compaiono prima
-in questo alfabeto e poi si traducono, una lettera alla volta.
+La scrittura aliena non è fatta di segni tracciati da una mano, ma di vibrazioni. Ogni lettera è una goccia
+che vibra: i suoi otto bit sono otto onde possibili intorno al bordo, da due a nove creste. Dove il bit vale
+1 l'onda c'è, dove vale 0 manca. Una frase non è una fila di lettere: le gocce stanno una dentro l'altra,
+come gli anelli di un albero, e il grido intero è una forma sola. La stessa idea muove la lastra a riposo:
+otto onde in otto direzioni, una per bit. Le scritte compaiono prima in questo alfabeto e poi si traducono.
+Parente da dichiarare: le figure di Chladni (la sabbia sulle lastre che vibrano) e, per l'idea di una frase
+circolare, il film *Arrival*; qui però la forma non è disegnata, si calcola dai bit.
 
-La tastiera è nostra. Da vedere non è convenzionale: bolle di sapone che galleggiano a onda, disegnate
-dalla scheda grafica come pellicole sottili (il colore nasce dallo spessore del velo, che scorre).
-Da usare sì: l'ordine delle lettere è quello che le dita conoscono già (QWERTY). In basso: cancella,
-numeri e simboli, spazio, punto, trasmetti.
-
-**Le bolle ascoltano.** Per ogni lettera l'opera conta quante parole d'uso comune continuano così, e
-gonfia quelle più probabili: dopo "univ" cresce la E. La previsione non è un menu, è la forma della
-tastiera; e una bolla più grande è anche più facile da toccare. Una molla riporta ogni bolla al suo
-posto, le bolle si respingono quando si toccano, e dove si toccano nasce una parete piatta.
+La tastiera è un occhio, disegnato dalla scheda grafica come un tessuto vivo: le cellule si spartiscono lo
+spazio e chi è più probabile ne prende di più (dopo "univ" si accende la E). È aliena da vedere, ma ha una
+regola che si impara subito: **vocali dentro, consonanti fuori in ordine alfabetico, in senso orario**. Conta
+l'angolo, non la forma: ogni cellula è uno spicchio intero, largo circa 48 punti su un telefono normale,
+più di un tasto comune. Nei quattro angoli: punto, domanda, numeri e accenti, cancella (oltre il vuoto si torna
+al monolite). È più lenta di una QWERTY per chi scrive tanto; per una frase va bene, e la lentezza è parte del gesto.
 
 Le parole proposte vengono da `dati/parole.js`: le 5000 parole più usate in italiano e in inglese
 (elenchi di frequenza di hermitdave/FrequencyWords, da OpenSubtitles 2018, licenza CC BY-SA 4.0),
@@ -82,12 +84,12 @@ falso. Quando la trasmissione sarà vera, l'immagine è già pronta per diventar
 - **Colori**: il nero `#000000` (il vuoto) e nove colori pieni, un giro della ruota (tinte 200, 165, 110, 52, 28, 0, 318, 272, 228). Testo chiaro `#f4f2ee`; ambra `#ffcf8f` per "tu sei qui" e per la riga sul prototipo. Le stelle hanno il loro colore vero, reso più vivo.
 - **Tre livelli di luce**: buio di base; il colore come accento; le stelle come scintillio.
 - **Un suono**: versi brevi e acuti, senza parole. **Un gesto**: tenere premuto.
-- **Interfaccia**: essenziale. Niente cornici né bottoni: il segno, il testo, le bolle. Poche parole piccole. La scritta "Tieni premuto" compare solo se nessuno tocca per qualche secondo.
+- **Interfaccia**: essenziale. Niente cornici né bottoni: la membrana, il testo, l'occhio. Poche parole piccole. La scritta "Tieni premuto" compare solo se nessuno tocca per qualche secondo.
 
 Riferimenti, una cosa presa da ognuno: il monolite di *2001* (la proporzione 1:4:9 e il silenzio);
 *Powers of Ten* di Charles e Ray Eames (l'allontanamento per potenze di dieci: la somiglianza è voluta
 e va dichiarata nei testi del bando); Ryoji Ikeda (il dato bianco su nero); il robot Cozmo (i piccoli
-gesti che lo fanno sembrare vivo, qui senza faccia); il messaggio di Arecibo (il testo come griglia di bit);
+gesti che lo fanno sembrare vivo, qui senza faccia); l'occhio di HAL 9000 (lo sguardo della macchina; qui è un'iride viva e a colori);
 il prisma che apre la luce bianca nei colori (somiglia alla copertina di *The Dark Side of the Moon*: qui i colori sono nove e hanno un significato);
 le immagini raccolte dall'artista su Pinterest (la goccia morbida con il bordo iridescente; la nuvola di punti su una griglia di misura).
 
@@ -99,10 +101,10 @@ le immagini raccolte dall'artista su Pinterest (la goccia morbida con il bordo i
 | I nomi | le stelle entro 4 parsec e le più luminose del cielo, con la distanza e l'anno in cui il grido sarà così lontano | catalogo HYG v4.1 (`dati/nomi.json`) |
 | I cerchi | distanza della Luna (384.400 km), del Sole (1 unità astronomica), orbita di Nettuno (30,07 UA), 1 giorno luce, 1 anno luce, 100 anni luce | valori astronomici noti |
 | Il cerchio del grido | il testo del grido in byte (UTF-8): un arco per byte, nel colore della sua lettera; gli spazi restano vuoti | quello che la persona scrive |
-| Il colore di una bolla, di un punto, di un arco | il valore del byte: 26 passi per un giro della ruota dei colori | quello che la persona scrive |
+| Il colore di una cellula, di un punto, di un arco | il valore del byte: 26 passi per un giro della ruota dei colori | quello che la persona scrive |
 | Il raggio del cerchio | secondi passati dal lancio × velocità della luce, in tempo reale | orologio del telefono |
 | La scritta accanto al centro | i km percorsi dal grido, in tempo reale | orologio del telefono |
-| Le celle del segno mentre tieni premuto | il tempo di pressione: otto celle = 1,2 secondi | il gesto |
+| Le linee sulla lastra e le forme nella pupilla | i bit delle lettere: un'onda per ogni bit acceso | S, O, S a riposo; poi quello che la persona scrive |
 
 Scelte fatte a mano, dichiarate: Proxima Centauri è a 4,2465 anni luce (il catalogo dice 4,227); una
 stella senza nome (HIP 82724) non viene nominata; tre nomi sono resi più riconoscibili (Alpha Centauri,
@@ -117,12 +119,13 @@ le stelle ci sono ma non sono nel catalogo.
 
 | Momento | Luce | Suono | Vibrazione (Android) |
 | --- | --- | --- | --- |
-| Riposo | il segno dice S·O·S, respira, si sposta, saltella | un verso curioso ogni tanto | — |
-| Tocco breve | sobbalza, poi si sporge verso il dito | verso di spavento, poi di curiosità | un tocco |
-| Tenere premuto | corre sotto il dito, le otto celle si accendono, onde | tono che sale | battiti che accelerano |
-| Risveglio | scatto, compaiono le stelle | quattro note che salgono | cinque colpi |
-| Scrivere | un battito a ogni tasto, le lettere probabili si gonfiano, il segno mostra la lettera, lo sfondo prende il suo colore | una nota scelta dal byte | un tocco |
-| Morse | circa duecento immagini intorno a un cerchio fermo; un alone colorato batte S.O.S. tre volte | nota pura, crepitio, un tocco a ogni immagine che diventa un fremito | S.O.S. tre volte |
+| Riposo | la membrana vibra e disegna S, O, S | — | — |
+| Tocco breve | un'onda parte dal dito | verso di spavento, poi di curiosità | un tocco |
+| Tenere premuto | le onde si addensano sotto il dito e si accendono | tono che sale | battiti che accelerano |
+| Risveglio | si apre l'occhio, compaiono le stelle | quattro note che salgono | cinque colpi |
+| Scrivere | la cellula si accende, le lettere probabili si dilatano, il grido cresce nella pupilla | una nota scelta dal byte | un tocco |
+| Lanciare | la pupilla si dilata e inghiotte lo schermo | tono che sale | tre colpi |
+| Morse | circa duecento immagini intorno a un cerchio fermo; a ogni impulso lo schermo diventa quasi tutto bianco, e la torcia si accende | nota pura, crepitio, un tocco a ogni immagine che diventa un fremito | S.O.S. tre volte |
 | Viaggio | il cerchio del grido si allarga, lo sguardo vola | la sonificazione di Perseo; una nota sempre più grave a ogni distanza | un tocco a ogni distanza |
 | Don't Panic | un piccolo scatto di gioia | quattro note, poi il centro della Via Lattea | due colpi |
 
@@ -170,11 +173,13 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 
 ## Sicurezza e accessibilità
 
-- **Lampi del Morse**: unità di 220 ms, quindi al massimo 2,3 al secondo (limite: 3). La luce sale in 70 ms e scende in 110 ms; tra un impulso e l'altro resta al 66%.
-- **Immagini veloci**: cambiano fino a 12 volte al secondo. Per non creare lampi hanno tutte la stessa luce (disco chiaro, intorno scuro) e ognuna si scioglie nella successiva. Misura fotogramma per fotogramma con la regola WCAG 2.3.1, su tre scelte casuali: la zona che supera i 3 lampi al secondo occupa dal 3% all'11% della finestra di riferimento (limite: 25%); lampi rossi sotto l'1%. **È una misura nostra, non una certificazione**: prima di una mostra conviene un controllo con uno strumento riconosciuto (PEAT o Harding) e un avviso all'ingresso.
-- **Riduci movimento**: niente lampi e niente immagini veloci (i nove colori si accendono una volta, piano), niente tremolio, niente volo: il cielo intero compare subito, e il segno e le bolle stanno fermi.
+- **Avviso all'inizio**: compare prima di tutto, con la "Versione calma" a un tocco.
+- **Lampi del Morse**: unità di 270 ms, quindi meno di 2 al secondo (limite: 3). La luce sale in 70 ms e scende in 110 ms. La torcia segue lo stesso ritmo.
+- **Quanta luce**: la luminanza media dello schermo durante la trasmissione è circa 0,40 su 1 (prima era 0,045: nove volte tanto); nei picchi arriva a 0,85.
+- **Immagini veloci**: cambiano fino a 12 volte al secondo, hanno tutte la stessa luce di partenza e ognuna si scioglie nella successiva. Misura fotogramma per fotogramma con la regola WCAG 2.3.1, su tre scelte casuali: la zona che supera i 3 lampi al secondo occupa dal 6% al 12% della finestra di riferimento (limite: 25%); lampi rossi fino al 14%. Una versione ancora più forte arrivava al 47% ed è stata scartata. **È una misura nostra, non una certificazione**: prima di una mostra conviene un controllo con uno strumento riconosciuto (PEAT o Harding) e un avviso all'ingresso.
+- **Versione calma e «Riduci movimento»**: niente lampi e niente immagini veloci (i nove colori si accendono una volta, piano), niente tremolio, niente volo: il cielo intero compare subito, e la membrana e l'occhio stanno fermi.
 - **Suono**: parte al primo tocco; si regola con il volume del telefono.
-- **Colore**: nessuna informazione passa solo dal colore. Le lettere sono scritte sulle bolle, i luoghi hanno un nome.
+- **Colore**: nessuna informazione passa solo dal colore. Le lettere sono scritte nelle cellule, i luoghi hanno un nome.
 - **Tastiera e lettori di schermo**: Invio sveglia il monolite; gli stati vengono annunciati.
 - **Lingue**: italiano e inglese semplice. Parte nella lingua del telefono.
 
@@ -185,20 +190,27 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 | Luce dello schermo, 3D | sì | sì |
 | Vibrazione | sì | no: restano luce e suono |
 | Suono | sì | sì; **da provare** con il telefono in silenzioso |
-| Torcia vera insieme al Morse | solo da sito HTTPS e con permesso della fotocamera; **da provare su un telefono vero** | no: lampeggia lo schermo |
+| Torcia vera insieme al Morse | sì, con il permesso della fotocamera; **da provare su un telefono vero** | solo se quel Safari dichiara di conoscere la torcia; **da verificare**. Altrimenti lampeggia lo schermo |
+| Più bianco del bianco (HDR) | tentativo: un'immagine HDR sopra il bianco; **da provare** | tentativo; **da provare** |
+
+**Luminosità e torcia, cosa può fare una pagina web.** Non può alzare la luminosità del telefono: per questo la
+soglia chiede di metterla al massimo. Può riempire lo schermo di bianco, e sugli schermi HDR può chiedere una
+luce più forte del bianco normale (`immagini/luce.avif`). Non può accendere la torcia da sola appena si apre
+il QR code: il browser vuole un tocco e un "Consenti". Dopo il primo permesso, di solito, basta il tocco.
+Un'installazione con un telefono nostro può avere tutto già concesso.
 
 ## Prova automatica
 
 ```bash
 cd prova && node prova.js <cartella di uscita>        # tutto
-node prova.js <cartella di uscita> 1                    # solo una parte, da 1 a 4
+node prova.js <cartella di uscita> 1                    # solo una parte, da 1 a 5
 ```
 
-47 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, gesto, tastiera di bolle, parole proposte,
+55 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, avviso, gesto, occhio, lancio tenendo premuto, parole proposte,
 140 caratteri, almeno 120 immagini diverse in un grido, trasmissione a colori, S.O.S. tre volte, mai 3 lampi al secondo,
 salita di almeno 70 ms, vibrazione in Morse, km del grido, frasi al centro che svaniscono, sguardo da
 3 secondi luce a mille anni luce, anni, titolo in più lingue, attestato, inglese, schermo piccolo,
-"riduci movimento", tastiera fisica, nessuna risorsa esterna. Vibrazione, torcia, suono e fluidità veri
+torcia (finta), versione calma, "riduci movimento", tastiera fisica, nessuna risorsa esterna. Vibrazione, torcia, suono e fluidità veri
 si possono verificare solo su telefoni reali.
 
 ## Punti aperti
