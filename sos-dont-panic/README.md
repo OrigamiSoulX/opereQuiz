@@ -12,8 +12,8 @@ in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 
 1. Schermo nero. Al centro vive un segno: un quadratino di 3×3 celle, nove celle in nove colori. Dice S·O·S una lettera alla volta, si sposta, sobbalza se lo tocchi appena, si addormenta se nessuno lo tocca. L'invito "Tieni premuto" compare solo dopo qualche secondo.
 2. Tieni premuto per 1,2 secondi: il segno corre sotto il dito, le celle si accendono una dopo l'altra e intorno si allarga una luce colorata. Poi una goccia dal bordo iridescente si apre dal dito e mostra la scena nuova.
-3. Sullo schermo restano solo il testo e la tastiera: una zattera di bolle di sapone, una per lettera, ognuna nel colore della sua lettera. Scrivi il tuo grido d'aiuto (massimo 140 caratteri). In alto, tre bolle più lunghe propongono la parola. Tra il testo e le bolle c'è solo il segno, che mostra l'ultima lettera nel suo alfabeto. La bolla con tutti i colori e la freccia trasmette; quella con la freccia a sinistra cancella, e se non c'è più nulla da cancellare riporta al monolite.
-4. Il telefono trasmette "S.O.S." in Morse: nove impulsi, nove colori, nove immagini. Lo sguardo arretra: ogni immagine si allontana piano e, quando arriva la successiva, si chiude in una goccia al centro. Tra un impulso e l'altro la luce si abbassa ma non si spegne: è un racconto solo, dal mare ai pianeti. Alla fine tutto si chiude nel punto da cui parte il viaggio.
+3. Sullo schermo restano solo il testo e la tastiera: bolle di sapone trasparenti e iridescenti che galleggiano a onda, una per lettera. Mentre scrivi, le lettere più probabili si gonfiano. Il grido è lungo al massimo 140 caratteri. In alto, tre bolle più lunghe propongono la parola. Tra il testo e le bolle c'è solo il segno, che mostra l'ultima lettera nel suo alfabeto. La bolla grande con la freccia in su trasmette; quella con la freccia a sinistra cancella, e se non c'è più nulla da cancellare riporta al monolite.
+4. Il telefono trasmette "S.O.S." in Morse tre volte, per 21 secondi. Una goccia si apre su un cerchio, e il cerchio non si sposta più: dentro corrono circa duecento immagini, da 3 a 12 al secondo, dal microbo ai fiori, agli animali, alle opere, alle guerre, alle macchine, ai pianeti, alle galassie. Cambia tutto, il cerchio resta. Un alone di luce colorata batte il Morse. Alla fine tutto si chiude nel punto da cui parte il viaggio.
 5. Il grido è un cerchio di colori, un arco per ogni lettera: si allarga alla velocità della luce e supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta: Sole, orbita di Nettuno, un anno luce di vuoto, le stelle vicine, mille anni luce. Il colore dello spazio fa il giro dei nove colori. Sullo schermo ci sono solo la grafica e i nomi dei luoghi. Tre frasi compaiono al centro, una alla volta, e svaniscono.
 6. Alla fine, al centro, il titolo: **DON'T PANIC**, e poi la stessa frase in italiano, francese, tedesco, spagnolo e portoghese, una alla volta, ognuna nel suo colore. Poi resta il cielo, che si può girare con un dito, e due parole: "Un altro grido" e "Attestato".
 
@@ -23,16 +23,16 @@ tre colori, si allarga dal dito e mostra la scena nuova, oppure si chiude sul bu
 ## I colori
 
 Nove colori, un giro intero della ruota: blu del mare, verde acqua, verde, giallo, arancio, rosso,
-magenta, viola, indaco. Sono le nove celle del segno, i nove impulsi di S.O.S. e i nove capitoli delle
-immagini: il mare è blu, le ferite sono rosse, i pianeti sono indaco.
+magenta, viola, indaco. Sono le nove celle del segno e i nove impulsi di ogni S.O.S.
 
 Ogni lettera ha il suo colore: dalla a alla z si fa un giro intero della ruota. È il colore della sua
 bolla sulla tastiera e del suo arco, nel cerchio del grido e nell'attestato. Così ogni
 grido ha colori suoi.
 
-Le immagini vengono colorate dall'opera quando arrivano: quelle in bianco e nero prendono il colore
-del loro capitolo; quelle già colorate lo tengono e diventano più vive. **Limite da dire**: le fotografie
-storiche in bianco e nero non sono state colorate "com'erano": hanno una tinta sola, scelta dall'opera.
+Le immagini sono state colorate prima, una volta per tutte: quelle in bianco e nero prendono il colore
+del punto del racconto in cui stanno, quelle già colorate lo tengono e diventano più vive. **Limite da
+dire**: le fotografie in bianco e nero, le lune e le galassie grigie non sono colorate "com'erano":
+hanno una tinta scelta dall'opera.
 
 ## L'alfabeto di bit e la tastiera
 
@@ -40,12 +40,15 @@ Ogni lettera è un quadrato di 3×3 celle. La cella al centro c'è sempre. Le ot
 orario da in alto a sinistra, sono accese dove il bit del carattere vale 1. Le scritte compaiono prima
 in questo alfabeto e poi si traducono, una lettera alla volta.
 
-La tastiera è nostra. Da vedere non è convenzionale: bolle di sapone impacchettate a nido d'ape, che
-galleggiano, staccate dal bordo basso dello schermo. Da usare sì: l'ordine delle lettere è quello che le dita conoscono già (QWERTY), con
-virgola, spazio, punto, domanda ed esclamazione in basso. Una bolla piccola porta a cifre, accenti e
-simboli. La fisica è quella di una zattera di bolle: una molla riporta ogni bolla al suo posto, le
-bolle vicine si attirano appena e si respingono quando si schiacciano, l'acqua smorza il movimento.
-Dove due bolle si toccano il contorno diventa piatto.
+La tastiera è nostra. Da vedere non è convenzionale: bolle di sapone che galleggiano a onda, disegnate
+dalla scheda grafica come pellicole sottili (il colore nasce dallo spessore del velo, che scorre).
+Da usare sì: l'ordine delle lettere è quello che le dita conoscono già (QWERTY). In basso: cancella,
+numeri e simboli, spazio, punto, trasmetti.
+
+**Le bolle ascoltano.** Per ogni lettera l'opera conta quante parole d'uso comune continuano così, e
+gonfia quelle più probabili: dopo "univ" cresce la E. La previsione non è un menu, è la forma della
+tastiera; e una bolla più grande è anche più facile da toccare. Una molla riporta ogni bolla al suo
+posto, le bolle si respingono quando si toccano, e dove si toccano nasce una parete piatta.
 
 Le parole proposte vengono da `dati/parole.js`: le 5000 parole più usate in italiano e in inglese
 (elenchi di frequenza di hermitdave/FrequencyWords, da OpenSubtitles 2018, licenza CC BY-SA 4.0),
@@ -118,41 +121,38 @@ le stelle ci sono ma non sono nel catalogo.
 | Tocco breve | sobbalza, poi si sporge verso il dito | verso di spavento, poi di curiosità | un tocco |
 | Tenere premuto | corre sotto il dito, le otto celle si accendono, onde | tono che sale | battiti che accelerano |
 | Risveglio | scatto, compaiono le stelle | quattro note che salgono | cinque colpi |
-| Scrivere | un battito a ogni tasto, il segno mostra la lettera, lo sfondo prende il suo colore | una nota scelta dal byte | un tocco |
-| Morse | nove immagini in nove colori, una per impulso | nota pura e crepitio | S.O.S. |
+| Scrivere | un battito a ogni tasto, le lettere probabili si gonfiano, il segno mostra la lettera, lo sfondo prende il suo colore | una nota scelta dal byte | un tocco |
+| Morse | circa duecento immagini intorno a un cerchio fermo; un alone colorato batte S.O.S. tre volte | nota pura, crepitio, un tocco a ogni immagine che diventa un fremito | S.O.S. tre volte |
 | Viaggio | il cerchio del grido si allarga, lo sguardo vola | la sonificazione di Perseo; una nota sempre più grave a ogni distanza | un tocco a ogni distanza |
 | Don't Panic | un piccolo scatto di gioia | quattro note, poi il centro della Via Lattea | due colpi |
 
 ## Crediti di immagini e suoni
 
-Le immagini sono 427, tutte da archivi che le rilasciano senza diritti o in pubblico dominio. L'elenco
-completo, con titolo, autore, licenza e pagina di origine di ognuna, è in `immagini/elenco.json`.
+Le immagini sono 657. L'elenco completo, con titolo, autore, licenza e pagina di origine di ognuna, è
+in `immagini/elenco.json`. **41 immagini della Wellcome Collection sono CC BY 4.0**: si possono usare
+e modificare, ma l'autore va citato (l'elenco lo fa, e va portato anche nei materiali del bando).
 
 | Fonte | Quante | Cosa | Licenza |
 | --- | --- | --- | --- |
-| NASA (images.nasa.gov) | 224 | la Terra dallo spazio, la Luna, i pianeti | pubblico dominio, secondo le linee guida NASA |
-| Cleveland Museum of Art, Open Access | 112 | opere di molte culture: maschere, Buddha, vasi greci, mosaici, miniature, dipinti, incisioni | CC0 |
-| Library of Congress | 53 | fotografie storiche: lavoro minorile, tempeste di polvere, rovine di guerra, baraccopoli, fabbriche, grattacieli, ponti, piramidi | raccolte FSA/OWI, National Child Labor Committee, Detroit Publishing, Bain, Matson, Civil War: pubblico dominio o senza restrizioni note |
-| iNaturalist | 38 | animali, piante, funghi | solo fotografie CC0 |
+| NASA (images.nasa.gov) | 270 | macchine, Terra, Luna, pianeti, nebulose, galassie | pubblico dominio, secondo le linee guida NASA |
+| Cleveland Museum of Art, Open Access | 162 | piatti, monete, specchi, medaglie, maschere, elmi, orologi | CC0 |
+| iNaturalist | 150 | microbi, fiori, funghi, lumache, ragni, animali | solo fotografie CC0 |
+| Wellcome Collection | 43 | cellule, pollini, virus, occhi | 41 CC BY 4.0, 1 CC0, 1 pubblico dominio |
+| Library of Congress | 32 | fotografie storiche: lavoro, fabbriche, guerra, rovine | raccolte FSA/OWI, Detroit Publishing, Bain, Matson: pubblico dominio o senza restrizioni note |
 
-| Capitolo | Impulso | Tema | Immagini |
-| --- | --- | --- | --- |
-| 1 | punto | il mare | 26 |
-| 2 | punto | la terra e il cielo | 66 |
-| 3 | punto | gli animali | 24 |
-| 4 | linea | le prime opere dell'uomo | 73 |
-| 5 | linea | l'arte e il lavoro | 78 |
-| 6 | linea | le città e le ferite | 92 |
-| 7 | punto | la Luna | 26 |
-| 8 | punto | la Terra da lontano | 19 |
-| 9 | punto | i pianeti | 23 |
+L'ordine del racconto: il microscopico, l'acqua, i fiori, la terra, i piccoli animali, gli animali, gli
+oggetti, la storia, le macchine, la Terra da lontano, i mondi, il profondo.
 
-Dentro ci sono cose belle e cose brutte: un leopardo che mangia la preda, una carcassa dipinta, la Morte
-di Dürer, i dannati, rovine di guerra, trincee, corazzate, bambini al lavoro in fabbrica, baraccopoli,
-campi distrutti dall'erosione. Non ci sono fotografie di cadaveri né di violenza su persone
-riconoscibili: negli archivi consultati non le ho cercate, perché qui un'immagine lampeggia per meno
-di un secondo, senza contesto, e il telefono può essere in mano a un bambino. È una scelta di cura, e
-l'artista può cambiarla. Le immagini vengono ritagliate in verticale e colorate dall'opera (vedi "I colori").
+Un programma ha cercato il cerchio in circa 3500 fotografie; la scelta finale è stata fatta a occhio.
+Ogni immagine è allineata sul suo cerchio. Quelle senza un cerchio (rovine, lavoro, battaglie, deserti)
+sono viste dentro un tondo, come da un oblò: così restano anche le cose brutte.
+Non ci sono fotografie di cadaveri né di violenza su persone riconoscibili: qui un'immagine dura meno di
+un decimo di secondo, senza contesto, e il telefono può essere in mano a un bambino. È una scelta di
+cura, e l'artista può cambiarla.
+
+L'idea di far correre immagini diverse intorno a una forma ferma viene da un video indicato
+dall'artista su Pinterest (circa 12 immagini al secondo, 43 secondi, dal microbo alla galassia). La somiglianza è forte e va
+dichiarata: di nuovo qui ci sono il Morse, il colore, la luce del telefono e il viaggio che ne esce.
 
 Suoni del viaggio (pagina "A Universe of Sound" di Chandra, chandra.si.edu/sound):
 - `suoni/perseo.mp3`: sonificazione dell'ammasso di Perseo (le onde di pressione intorno al buco nero, riportate a note udibili), primi 30 secondi;
@@ -167,8 +167,9 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 
 ## Sicurezza e accessibilità
 
-- **Lampi**: unità Morse di 220 ms, quindi al massimo 2,3 lampi al secondo (limite: 3). La luce sale in 70 ms e scende in 110 ms. Il tremolio non supera mai l'8% della luce: resta sotto la soglia di un lampo. Tra un impulso e l'altro la luce scende al 22%, non a zero: il contrasto è più basso di un lampo su nero.
-- **Riduci movimento**: niente lampi (i nove colori si accendono una volta, piano, senza immagini), niente tremolio, niente volo: il cielo intero compare subito, e il segno e le bolle stanno fermi.
+- **Lampi del Morse**: unità di 220 ms, quindi al massimo 2,3 al secondo (limite: 3). La luce sale in 70 ms e scende in 110 ms; tra un impulso e l'altro resta al 66%.
+- **Immagini veloci**: cambiano fino a 12 volte al secondo. Per non creare lampi hanno tutte la stessa luce (disco chiaro, intorno scuro) e ognuna si scioglie nella successiva. Misura fotogramma per fotogramma con la regola WCAG 2.3.1, su tre scelte casuali: la zona che supera i 3 lampi al secondo occupa dal 3% all'11% della finestra di riferimento (limite: 25%); lampi rossi sotto l'1%. **È una misura nostra, non una certificazione**: prima di una mostra conviene un controllo con uno strumento riconosciuto (PEAT o Harding) e un avviso all'ingresso.
+- **Riduci movimento**: niente lampi e niente immagini veloci (i nove colori si accendono una volta, piano), niente tremolio, niente volo: il cielo intero compare subito, e il segno e le bolle stanno fermi.
 - **Suono**: parte al primo tocco; si regola con il volume del telefono.
 - **Colore**: nessuna informazione passa solo dal colore. Le lettere sono scritte sulle bolle, i luoghi hanno un nome.
 - **Tastiera e lettori di schermo**: Invio sveglia il monolite; gli stati vengono annunciati.
@@ -186,11 +187,12 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 ## Prova automatica
 
 ```bash
-cd prova && node prova.js <cartella di uscita>
+cd prova && node prova.js <cartella di uscita>        # tutto
+node prova.js <cartella di uscita> 1                    # solo una parte, da 1 a 4
 ```
 
 47 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, gesto, tastiera di bolle, parole proposte,
-140 caratteri, nove immagini nel Morse, trasmissione a colori, 9 impulsi S.O.S., mai 3 lampi al secondo,
+140 caratteri, almeno 120 immagini diverse in un grido, trasmissione a colori, S.O.S. tre volte, mai 3 lampi al secondo,
 salita di almeno 70 ms, vibrazione in Morse, km del grido, frasi al centro che svaniscono, sguardo da
 3 secondi luce a mille anni luce, anni, titolo in più lingue, attestato, inglese, schermo piccolo,
 "riduci movimento", tastiera fisica, nessuna risorsa esterna. Vibrazione, torcia, suono e fluidità veri
@@ -201,7 +203,8 @@ si possono verificare solo su telefoni reali.
 - Link pubblico (GitHub Pages va attivato dalle impostazioni del repository).
 - Prova su un Android e un iPhone veri.
 - Due schermi collegati (telefono e computer o proiezione): da fare, serve un piccolo servizio di collegamento.
-- Immagini: mancano gli animali del mare e una bomba atomica; gli archivi raggiungibili da qui non li avevano in pubblico dominio.
+- Immagini: manca una bomba atomica; pochi animali del mare.
+- Controllo dei lampi con uno strumento riconosciuto, prima di mostrare l'opera in pubblico.
 - Conferma di Vito Lecci e del Parco Astronomico Sidereus: finché manca, i testi dicono "prototipo".
 - Open Badge vero: servono un ente che lo rilascia, un servizio che lo firma e la trasmissione vera (vedi "L'attestato").
 - Video di 1–2 minuti per il bando A MAZE. Awards 2027 (scadenza 10 gennaio 2027).

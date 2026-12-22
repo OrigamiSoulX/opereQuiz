@@ -1,13 +1,14 @@
 // Prova automatica di "S.O.S. – Don't Panic" su telefoni simulati.
-//   node prova.js <cartella di uscita>
+//   node prova.js <cartella di uscita> [parte 1-4]   (senza la parte: tutte, una dopo l'altra)
 // Avvia un piccolo server locale, apre la pagina con Chromium e controlla il percorso completo.
 const { chromium, devices } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 
-const out = process.argv[2] || 'uscita';
+const out = process.argv[2] || 'uscita', parte = process.argv[3];
+const fai = n => !parte || +parte === n;
 fs.mkdirSync(out, { recursive: true });
 const radice = path.join(__dirname, '..');
-const tipi = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg' };
+const tipi = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
 const server = http.createServer((req, res) => {
   const f = path.join(radice, req.url === '/' ? 'index.html' : path.normalize(req.url.split('?')[0]).replace(/^(\.\.[\/\\])+/, ''));
   fs.readFile(f, (err, dati) => {
@@ -21,7 +22,7 @@ const controlla = (cond, testo) => { cond ? ok++ : ko++; console.log(`  ${cond ?
 const scritta = (p, sel) => p.evaluate(s => { const e = document.querySelector(s); return e.dataset.t ?? e.textContent; }, sel);
 const goccia = async (p, k) => { const b = await p.locator('#kb').boundingBox(), pos = JSON.parse(await p.getAttribute('#kb', 'data-k'))[k]; await p.mouse.click(b.x + pos[0], b.y + pos[1]); };
 const stato = p => p.evaluate(() => document.getElementById('slab').dataset.state);
-const aspetta = (p, s, ms = 15000) => p.waitForFunction(x => document.getElementById('slab').dataset.state === x, s, { timeout: ms });
+const aspetta = (p, s, ms = 45000) => p.waitForFunction(x => document.getElementById('slab').dataset.state === x, s, { timeout: ms });
 
 async function apri(browser, url, opz, { senzaVibrazione = false } = {}) {
   const ctx = await browser.newContext(opz);
@@ -63,10 +64,12 @@ function lampi(luce) {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const campo = p => p.evaluate(() => parseFloat(document.getElementById('slab').dataset.field));
 
+  let t, p;
+  if (fai(1)) {
   console.log('1. Telefono Android, in italiano');
   const video = { dir: out, size: { width: 412, height: 915 } };
-  let t = await apri(browser, url, { ...devices['Pixel 7'], locale: 'it-IT', recordVideo: video });
-  let p = t.page;
+  t = await apri(browser, url, { ...devices['Pixel 7'], locale: 'it-IT', recordVideo: video });
+  p = t.page;
   controlla(await stato(p) === 'idle', 'si apre nero, a riposo');
   controlla((await scritta(p, '#hintMain')) === 'Tieni premuto il monolite', 'invito in italiano');
   controlla((await p.textContent('#note')).includes('Prototipo'), 'la riga in basso dice "Prototipo"');
@@ -109,20 +112,21 @@ function lampi(luce) {
   await p.evaluate(() => { window.__vib = []; });
   await goccia(p, '↑');
   await registraLuce(p);
-  await p.waitForFunction(() => document.getElementById('slab').dataset.img === '5' && parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) > .97, null, { timeout: 8000 });
+  await p.waitForFunction(() => document.getElementById('slab').dataset.img > 60 && parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) > .97, null, { timeout: 30000 });
   const fiamma = await p.screenshot({ path: path.join(out, '4-fiamma.png') });
   const colore = await p.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let s = 0; for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); s += mx ? (mx - mn) / mx : 0; } return s / 576; }, fiamma.toString('base64'));
   controlla(colore > 0.25, `la trasmissione è a colori, non in bianco e nero (saturazione media ${colore.toFixed(2)})`);
   await p.waitForFunction(() => parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) < .03, null, { timeout: 8000 });
   await p.screenshot({ path: path.join(out, '4b-buio.png') });
   await aspetta(p, 'journey');
-  controlla(await p.evaluate(() => document.getElementById('slab').dataset.img) === '9', 'il Morse accende nove immagini colorate, una per impulso');
+  const viste = await p.evaluate(() => +document.getElementById('slab').dataset.img);
+  controlla(viste >= 120, `le immagini corrono: ${viste} diverse in un solo grido`);
   const l = lampi(await p.evaluate(() => window.__luce));
-  controlla(l.quanti === 9, `la luce fa 9 impulsi: S.O.S. (${l.quanti})`);
+  controlla(l.quanti === 27, `la luce fa 27 impulsi: S.O.S. tre volte (${l.quanti})`);
   controlla(l.minimo >= 334, `mai 3 lampi al secondo: tra due lampi passano almeno ${Math.round(l.minimo)} ms (${(1000 / l.minimo).toFixed(1)} al secondo)`);
   controlla(l.salto <= 1 / 60, `la luce sale e scende morbida: per accendersi del tutto impiega almeno ${Math.round(1 / l.salto)} ms`);
-  const morse = (await p.evaluate(() => window.__vib)).find(v => Array.isArray(v) && v.length === 17);
-  controlla(!!morse && morse.filter((_, i) => i % 2 === 0).join() === '220,220,220,660,660,660,220,220,220', 'la vibrazione è S.O.S. in Morse');
+  const morse = (await p.evaluate(() => window.__vib)).find(v => Array.isArray(v) && v.length === 53);
+  controlla(!!morse && morse.filter((_, i) => i % 2 === 0).join() === Array(3).fill('220,220,220,660,660,660,220,220,220').join(), 'la vibrazione è S.O.S. in Morse, tre volte');
   const c0 = await campo(p);
   await p.waitForTimeout(1400);
   await p.screenshot({ path: path.join(out, '5-luna.png') });
@@ -169,6 +173,8 @@ function lampi(luce) {
   controlla(t.esterne.length === 0, `nessuna risorsa esterna: la pagina funziona da sola ${t.esterne.join(' ')}`);
   await t.ctx.close();
 
+  }
+  if (fai(2)) {
   console.log('2. iPhone simulato: niente vibrazione, lingua inglese, schermo piccolo');
   t = await apri(browser, url, { ...devices['iPhone SE'], locale: 'en-GB' }, { senzaVibrazione: true }); p = t.page;
   controlla((await scritta(p, '#hintMain')) === 'Press and hold the monolith', 'su un telefono non italiano parte in inglese');
@@ -176,7 +182,7 @@ function lampi(luce) {
   controlla(await stato(p) === 'compose', 'senza vibrazione il gesto funziona lo stesso');
   await p.fill('#cry', 'Is anybody out there? '.repeat(7).slice(0, 140));
   await p.screenshot({ path: path.join(out, '12-iphone-scrivi-en.png') });
-  await goccia(p, '↑'); await aspetta(p, 'readout', 40000); await p.waitForTimeout(3000);
+  await goccia(p, '↑'); await aspetta(p, 'readout', 75000); await p.waitForTimeout(3000);
   const dentro = await p.evaluate(() => {
     const s = document.getElementById('slab').getBoundingClientRect(), n = document.getElementById('note').getBoundingClientRect();
     const r = [...document.querySelectorAll('#poem > *, #after > *')].map(e => e.getBoundingClientRect());
@@ -187,6 +193,8 @@ function lampi(luce) {
   controlla(t.errori.length === 0, `nessun errore nella pagina ${t.errori.join(' | ')}`);
   await t.ctx.close();
 
+  }
+  if (fai(3)) {
   console.log('3. "Riduci movimento" attivo');
   t = await apri(browser, url, { ...devices['Pixel 7'], locale: 'it-IT', reducedMotion: 'reduce' }); p = t.page;
   await tieniPremuto(p, 1400);
@@ -199,6 +207,8 @@ function lampi(luce) {
   controlla(await p.evaluate(() => document.getElementById('poemBig').classList.contains('show')), 'le frasi compaiono lo stesso, senza animazioni');
   await t.ctx.close();
 
+  }
+  if (fai(4)) {
   console.log('4. Tastiera');
   t = await apri(browser, url, { viewport: { width: 1280, height: 800 }, locale: 'it-IT' }); p = t.page;
   await p.focus('#slab'); await p.keyboard.press('Enter');
@@ -211,6 +221,8 @@ function lampi(luce) {
   await goccia(p, '⌫'); await aspetta(p, 'idle', 4000);
   controlla(await stato(p) === 'idle', 'cancellando oltre il vuoto si torna al monolite');
   await t.ctx.close();
+
+  }
 
   await browser.close(); server.close();
   console.log(`\nRisultato: ${ok} controlli superati, ${ko} falliti`);
