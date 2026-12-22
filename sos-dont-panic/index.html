@@ -43,19 +43,9 @@ button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px soli
 #wipe{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 /* L'alfabeto di bit: ogni lettera è un quadrato di 3×3 celle, otto celle per i suoi otto bit */
 .g{display:inline-block;width:.6em;height:.6em;margin:0 .1em;vertical-align:-.02em;background:currentColor;-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
-#glyphline{font-size:12px;line-height:1.3;color:var(--cold);max-height:3.9em;overflow:hidden}
-/* La nostra tastiera: lettere senza cornice, ognuna con sotto il suo segno di bit */
-#kb{position:absolute;z-index:2;left:1.5%;right:1.5%;bottom:calc(28px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:3px;touch-action:manipulation}
-#slab[data-state=compose] #kb:not([hidden]){display:flex}
-.kr{display:flex;justify-content:center;gap:2px}
-.k{flex:1 1 0;max-width:48px;min-height:46px;padding:0;background:none;border:0;border-radius:10px;color:var(--ink);font:400 19px/1 var(--body);display:grid;justify-items:center;align-content:center;gap:5px}
-.k .g{width:.38em;height:.38em;margin:0;color:var(--cold);opacity:.55}
-.k.fn{flex:1.5 1 0;max-width:72px;font:11px/1 var(--mono);letter-spacing:.08em;color:var(--dim)}
-.k.sp{flex:5 1 0;max-width:none}
-.k.sp b{width:44%;height:1px;background:rgb(255 255 255/.45)}
-.k.lit{color:var(--warm)}
-.k:active,.k.on{background:rgb(255 255 255/.14)}
-/* Il bordo respira con l'essere di luce: l'opacità la decide il suo respiro */
+/* La tastiera è una zattera di bolle di sapone: la disegna il canvas, una bolla per lettera */
+#kb{position:absolute;z-index:2;left:2%;right:2%;width:96%;bottom:calc(26px + env(safe-area-inset-bottom));height:51%;display:none;touch-action:none}
+#slab[data-state=compose] #kb:not([hidden]){display:block}
 #slab::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(255 255 255/.5),inset 0 0 28px rgb(255 255 255/.14);opacity:var(--b)}
 
 #bar{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));transition:opacity .6s}
@@ -72,20 +62,20 @@ button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px soli
 #hint.show{opacity:1}
 #hint b{font:400 11px/1.4 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
 #tools{bottom:calc(30px + env(safe-area-inset-bottom));justify-content:space-between}
+#tools #info{margin-left:auto}
 #note{position:absolute;z-index:2;left:4%;right:4%;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font:10px/1.3 var(--mono);letter-spacing:.06em;color:rgb(169 165 157/.75);pointer-events:none;transition:opacity .6s}
 #composer{top:max(12%,70px);gap:10px}
-textarea{width:100%;font:18px/1.45 var(--body);color:#fff;background:rgb(0 0 0/.6);border:0;border-bottom:1px solid rgb(255 255 255/.55);border-radius:0;padding:10px 0;resize:none;user-select:text;-webkit-user-select:text}
+textarea{width:100%;font:21px/1.4 var(--body);color:#fff;background:none;border:0;border-radius:0;padding:6px 0;resize:none;text-align:center;text-shadow:0 0 10px #000,0 0 3px #000;caret-color:var(--warm);user-select:text;-webkit-user-select:text}
 textarea::placeholder{color:rgb(244 242 238/.5)}
-textarea:focus-visible{outline:none;border-bottom-color:#fff}
+textarea:focus-visible{outline:none}
 #msg{font-size:12.5px;color:var(--warm)}
 .row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-#count{font:11px/1 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
 /* Le frasi stanno al centro, una alla volta, e poi svaniscono */
 #poem{position:absolute;z-index:2;left:9%;right:9%;top:56%;transform:translateY(-50%);display:grid;gap:12px;justify-items:center;text-align:center;pointer-events:none}
 #poemLine,#poemBig{opacity:0;transition:opacity 1.3s;text-shadow:0 0 14px #000,0 0 5px #000,0 0 2px #000}
 #poemLine.show,#poemBig.show{opacity:1}
 #poemLine{font-size:17px;line-height:1.5;color:var(--ink);text-wrap:balance;min-height:1.5em}
-#poemBig{font:500 clamp(28px,9.6vw,48px)/1 var(--display);letter-spacing:.12em;color:var(--warm);white-space:nowrap}
+#poemBig{font:500 clamp(26px,9vw,46px)/1.12 var(--display);letter-spacing:.1em;color:var(--warm);text-wrap:balance}
 #after{position:absolute;z-index:2;left:5%;right:5%;bottom:calc(30px + env(safe-area-inset-bottom));display:none;justify-content:space-between;opacity:0;transition:opacity 1.6s}
 #after.show{opacity:1}
 #slab[data-state=readout] #after{display:flex}
@@ -101,9 +91,9 @@ textarea:focus-visible{outline:none;border-bottom-color:#fff}
 #about button{align-self:flex-start;margin-top:6px}
 
 @media (max-height:620px){
-  .k{min-height:38px;font-size:17px;gap:3px}
-  textarea{font-size:16px}
-  #composer{gap:6px}
+  textarea{font-size:17px}
+  #kb{height:55%;bottom:calc(40px + env(safe-area-inset-bottom))}
+  #note{font-size:9px;letter-spacing:0;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -119,18 +109,17 @@ textarea:focus-visible{outline:none;border-bottom-color:#fff}
   <p id="hint"><b id="hintMain"></b></p>
   <div id="tools">
     <button id="snd" class="txt" type="button"></button>
+    <button id="torch" class="txt" type="button" hidden></button>
     <button id="info" class="txt" type="button">?</button>
   </div>
 
   <form id="composer">
     <label for="cry" id="cryLabel" class="sr"></label>
-    <textarea id="cry" maxlength="140" rows="3" autocomplete="off" inputmode="none" autocapitalize="sentences" spellcheck="false"></textarea>
-    <p id="glyphline" aria-hidden="true"></p>
-    <div class="row"><span id="count">0/140</span><button type="button" class="txt" id="torch" hidden></button><span class="row" style="margin-left:auto"><button type="button" class="txt" id="cancel"></button><button type="submit" class="go" id="send" disabled></button></span></div>
+    <textarea id="cry" maxlength="140" rows="4" autocomplete="off" inputmode="none" autocapitalize="sentences" spellcheck="false"></textarea>
     <p id="msg" role="status"></p>
   </form>
 
-  <div id="kb"></div>
+  <canvas id="kb" aria-hidden="true"></canvas>
 
   <div id="poem" aria-live="polite"><p id="poemBig"></p><p id="poemLine"></p></div>
 
@@ -439,7 +428,6 @@ function words(anim){
   const t=T[lang];
   alien($('hintMain'),t.hint,anim&&state==='idle');
   $('cryLabel').textContent=t.label;cry.placeholder=t.label;
-  alien($('cancel'),t.cancel,anim&&state==='compose');alien($('send'),t.send,anim&&state==='compose');
   alien($('again'),t.again,false);alien($('view'),onCry?t.viewAll:t.viewCry,false);
   $('note').textContent=t.note;
   alien($('snd'),sound?t.sndOn:t.sndOff,anim&&state==='idle');alien($('torch'),torchOn?t.torchOn:t.torchOff,false);
@@ -455,13 +443,13 @@ function poem(id,text,ms){const el=$(id);alien(el,text,true);el.classList.add('s
 /* Il grido come dato: ogni carattere diventa i suoi byte, ogni byte otto bit, ogni bit un punto su una sfera */
 const enc=new TextEncoder();
 let bits=new Uint8Array(0),bitsDirty=true;
-function meta(){const b=enc.encode(cry.value);$('glyphline').replaceChildren(...[...b].map(v=>v===32?document.createTextNode(' '):glyphSpan(v)))}
+function meta(){}
 function setBits(text){const b=enc.encode(text);bits=new Uint8Array(b.length*8);for(let i=0;i<b.length;i++)for(let k=0;k<8;k++)bits[i*8+k]=(b[i]>>(7-k))&1;bitsDirty=true}
 
 /* ---------- L'essere di luce: senza faccia, ma vivo ---------- */
 const B={x:.5,y:.5,vx:0,vy:0,tx:.5,ty:.5,s:1,sv:0,st:1,breath:0,energy:1,next:0,touched:0,lean:null,asleep:false};
 let composeY=.47;                   // mentre si scrive, il centro sta appena sotto il riquadro del testo
-function placeCompose(){const s=slab.getBoundingClientRect(),c=form.getBoundingClientRect(),k=$('kb').getBoundingClientRect();if(c.height)composeY=k.height?clamp(((c.bottom+k.top)/2-s.top)/s.height,.3,.8):clamp((c.bottom-s.top)/s.height+.1,.4,.72)}
+function placeCompose(){const s=slab.getBoundingClientRect(),c=form.getBoundingClientRect(),k=$('kb').getBoundingClientRect();if(c.height)composeY=k.height?clamp(((c.bottom+k.top)/2-s.top)/s.height,.26,.8):clamp((c.bottom-s.top)/s.height+.1,.4,.72)}
 let oy=.37;                         // dove sta il centro dell'universo sullo schermo (si sposta mentre si scrive)
 function nudge(){B.touched=performance.now();if(B.asleep){B.asleep=false;voice.hello();buzz([12,40,12])}}
 
@@ -503,79 +491,155 @@ function wake(){
   hold=null;glow=1;startWipe(1,gx,gy,950);loadImages();
   holdToneStop(true);voice.happy();buzz([30,50,30,50,90]);
   B.sv+=7;V.log=V.target=LOG_HOME;V.alpha=0;
-  setBits('');kbLayer='abc';shift=true;cry.inputMode='none';$('kb').hidden=false;buildKb();setState('compose');say(T[lang].stWake);meta();placeCompose();
+  setBits('');kbLayer='abc';shift=true;cry.inputMode='none';$('kb').hidden=false;setState('compose');say(T[lang].stWake);layoutKb();placeCompose();
   try{cry.focus({preventScroll:true})}catch(e){}
 }
 function toIdle(){
   clearTimers();torchClose();lockOff();
-  cry.value='';$('count').textContent='0/140';$('send').disabled=true;pending=null;journey=null;onCry=false;
+  cry.value='';pending=null;journey=null;onCry=false;
   for(const id of['poemLine','poemBig','after'])$(id).classList.remove('show');
   setState('idle');hush(900);if(ac&&sound)hum.gain.setTargetAtTime(.03,ac.currentTime,.8);
 }
 // Tornare al monolite: la goccia si chiude, poi si riapre sul buio
 function leave(){startWipe(-1,.5,oy,560,()=>{toIdle();startWipe(1,.5,.5,620)})}
 cry.addEventListener('input',e=>{
-  $('count').textContent=cry.value.length+'/140';$('send').disabled=!cry.value.trim();meta();setBits(cry.value);placeCompose();
+  setBits(cry.value);
+  shift=/(^|[.?!]\s)$/.test(cry.value.slice(0,cry.selectionStart??cry.value.length));    // maiuscola da sola all'inizio e dopo un punto
+  suggest();
   // Ogni tasto: una nota scelta dal byte, un battito di luce, un tocco nella mano
   const b=enc.encode(cry.value);if(b.length){voice.key(b[b.length-1]);B.sv+=1.6;buzz(6)}
 });
-/* ---------- La nostra tastiera ----------
-   Il campo di testo resta quello vero (così funzionano anche una tastiera fisica e i lettori di schermo),
-   ma con inputmode="none" il telefono non apre la sua tastiera: si scrive con questa. */
-const KB={
-  abc:[['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l',"'"],['⇧','z','x','c','v','b','n','m','⌫'],['123',',',' ','.','?','!']],
-  num:[['1','2','3','4','5','6','7','8','9','0'],['à','è','é','ì','ò','ù','-',':',';','"'],['(',')','@','&','€','/','+','=','⌫'],['abc','⌨',' ','.','?','!']]
-};
+/* ---------- La nostra tastiera: bolle di sapone sull'acqua ----------
+   Non è una tastiera a righe. Ogni lettera è una bolla che galleggia: le bolle si attirano appena,
+   si appoggiano una all'altra con pareti piatte come nella schiuma, si spingono quando ne tocchi una
+   e tornano piano al loro posto. Stanno su una spirale come i semi di un girasole: le lettere più
+   usate al centro, le più rare ai bordi. In alto, tre bolle più grandi propongono la parola.
+   Il campo di testo resta quello vero (così funziona una tastiera fisica), ma con inputmode="none"
+   il telefono non apre la sua. */
+const FREQ=[' ','e','a','i','o','n','t','r','s','l','c','d','u','m','p','g','v','h','b','f','.',',','q','z',"'",'?','y','k','w','x','j','!'];
+const ALTK=[' ','1','2','3','4','5','6','7','8','9','0','à','è','é','ì','ò','ù','-',':',';','"','(',')','@','&','€','/','+','=','%','#','*'];
 const ACCENT={a:['à'],e:['è','é'],i:['ì'],o:['ò'],u:['ù']};
-let kbLayer='abc',shift=true,kbTimers=[];
-function buildKb(){
-  const kb=$('kb');
-  kb.replaceChildren(...KB[kbLayer].map(row=>{
-    const r=document.createElement('div');r.className='kr';
-    for(const k of row){
-      const b=document.createElement('button');b.type='button';b.className='k';b.dataset.k=k;
-      if(k===' '){b.classList.add('sp');b.appendChild(document.createElement('b'));b.setAttribute('aria-label',lang==='it'?'spazio':'space')}
-      else if(k.length>1||'⇧⌫⌨'.includes(k)){b.classList.add('fn');b.textContent=k;b.setAttribute('aria-label',{'⇧':lang==='it'?'maiuscola':'shift','⌫':lang==='it'?'cancella':'delete','⌨':lang==='it'?'tastiera del telefono':'phone keyboard','123':'123','abc':'abc'}[k]);if(k==='⇧'&&shift)b.classList.add('lit')}
-      else{const ch=shift&&kbLayer==='abc'?k.toUpperCase():k;b.dataset.c=ch;b.append(ch,glyphSpan(enc.encode(ch)[0]))}
-      r.appendChild(b);
-    }
-    return r;
-  }));
+const kbc=$('kb'),kx=kbc.getContext('2d'),STRIP=52;
+let kbLayer='abc',shift=true,kbTimers=[],KEYS=[],SUG=[],kbW=0,kbH=0,kbTick=0;
+function layoutKb(){
+  const r=kbc.getBoundingClientRect(),W=r.width,H=r.height;if(!W||!H)return;
+  const d=Math.min(2,devicePixelRatio||1);kbc.width=Math.round(W*d);kbc.height=Math.round(H*d);kbW=W;kbH=H;
+  const chars=kbLayer==='abc'?FREQ:ALTK,N=chars.length,cy=STRIP+(H-STRIP)/2,ax=W/2-22,ay=(H-STRIP)/2-12,sp=Math.sqrt(Math.PI*ax*ay/N);
+  const mk=(k,x,y,r,n)=>({k,x,y,hx:x,hy:y,vx:0,vy:0,r,s:0,amp:0,ph:hash(n+3)*6.28});
+  KEYS=chars.map((c,n)=>{const rr=Math.sqrt((n+.3)/N),th=n*2.399963+.9;return mk(c,W/2+ax*rr*Math.cos(th)*.96,cy+ay*rr*Math.sin(th)*.96,sp*(.53-.06*rr),n)});
+  const c=Math.min(27,sp*.5);
+  KEYS.push(mk('⌫',c+3,H-c-3,c,40),mk('↑',W-c-5,H-c-5,c*1.12,41),mk(kbLayer==='abc'?'12':'ab',c*.8+3,STRIP*.5,c*.76,42));
+  if(kbLayer!=='abc')KEYS.push(mk('⌨',W-c*.8-3,STRIP*.5,c*.76,43));
+  suggest();kbData();
+}
+function kbData(){kbc.dataset.k=JSON.stringify(Object.fromEntries([...KEYS.map(k=>[k.k,[Math.round(k.x),Math.round(k.y)]]),...SUG.map((g,i)=>['s'+i,[Math.round(g.x),Math.round(g.y)]])]));kbc.dataset.sug=JSON.stringify(SUG.map(g=>g.w))}
+/* Le parole proposte: le più usate che cominciano come quella che stai scrivendo (dati/parole.js) */
+const plain=w=>w.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let DICT=null;
+function suggest(){
+  if(!DICT&&self.SOS_PAROLE)DICT={it:self.SOS_PAROLE.it.split(' '),en:self.SOS_PAROLE.en.split(' ')};
+  const m=/[\p{L}']+$/u.exec(cry.value.slice(0,cry.selectionStart??cry.value.length)),pre=m?m[0]:'',p=plain(pre.toLowerCase()),found=[];
+  if(DICT&&p.length>=1&&kbLayer==='abc')for(const l of[lang,lang==='it'?'en':'it']){for(const w of DICT[l]){if(found.length>=3)break;if(w.length>p.length&&plain(w).startsWith(p)&&!found.includes(w))found.push(w)}}
+  const up=pre&&pre[0]!==pre[0].toLowerCase(),words=found.map(w=>up?w[0].toUpperCase()+w.slice(1):w);
+  kx.save();kx.setTransform(1,0,0,1,0,0);kx.font='15px "Space Grotesk",system-ui,sans-serif';
+  const ws=words.map(w=>Math.max(46,kx.measureText(w).width+30));kx.restore();
+  const x0=62,gap=6,tot=ws.reduce((a,b)=>a+b,0)+gap*(ws.length-1),k=Math.min(1,(kbW-x0-8)/Math.max(1,tot));let x=x0+(kbW-x0-8-tot*k)/2;
+  const old=Object.fromEntries(SUG.map(g=>[g.w,g]));
+  SUG=words.map((w,i)=>{const rx=ws[i]*k/2,g={w,pre,x:x+rx,y:STRIP*.5,rx,ry:19,born:old[w]?old[w].born:performance.now(),s:0,ph:hash(w.length+i*7)*6.28};x+=ws[i]*k+gap*k;return g});
 }
 function typed(txt,from,to){
   const s=from??cry.selectionStart??cry.value.length,e=to??cry.selectionEnd??s;
   if(cry.value.length-(e-s)+txt.length>140)return false;
   cry.setRangeText(txt,s,e,'end');cry.dispatchEvent(new Event('input',{bubbles:true}));
-  // Maiuscola da sola all'inizio e dopo un punto
-  const before=cry.value.slice(0,cry.selectionStart),want=/(^|[.?!]\s)$/.test(before);
-  if(want!==shift&&kbLayer==='abc'){shift=want;buildKb()}
   return true;
 }
-function erase(){const s=cry.selectionStart??cry.value.length,e=cry.selectionEnd??s;if(s!==e)typed('',s,e);else if(s>0)typed('',s-1,s)}
-$('kb').addEventListener('pointerdown',ev=>{
-  const b=ev.target.closest('.k');if(!b)return;
+function erase(){const s=cry.selectionStart??cry.value.length,e=cry.selectionEnd??s;if(s!==e)typed('',s,e);else if(s>0)typed('',s-1,s);else{leave();voice.sigh()}}
+function send(){const text=cry.value.trim();if(!text||state!=='compose')return;cry.blur();setBits(text);unlockTracks();transmit({t:0,text})}
+kbc.addEventListener('pointerdown',ev=>{
   ev.preventDefault();audioStart();                       // il campo di testo tiene il cursore
   kbTimers.forEach(clearTimeout);kbTimers=[];
-  const k=b.dataset.k;b.classList.add('on');
-  if(k==='⇧'){shift=!shift;buildKb();return}
-  if(k==='123'||k==='abc'){kbLayer=k==='123'?'num':'abc';buildKb();placeCompose();return}
-  if(k==='⌨'){cry.inputMode='text';$('kb').hidden=true;cry.blur();cry.focus();placeCompose();return}
-  if(k==='⌫'){erase();const rep=()=>{erase();kbTimers.push(setTimeout(rep,70))};kbTimers.push(setTimeout(rep,420));return}
-  const ch=b.dataset.c||k;
+  const r=kbc.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,sr=slab.getBoundingClientRect();
+  const wave=(px,py)=>ripples.push({t:performance.now(),x:(r.left+px-sr.left)/sr.width,y:(r.top+py-sr.top)/sr.height,small:true});
+  // Una parola proposta: la bolla scoppia e la parola va nel testo
+  for(const g of SUG)if(Math.abs(x-g.x)<g.rx&&Math.abs(y-g.y)<g.ry+6){const p=cry.selectionStart??cry.value.length;g.s=1;wave(g.x,g.y);typed(g.w+' ',p-g.pre.length,p);voice.key(g.w.length*7);return}
+  let key=null,best=1e9;for(const k of KEYS){const q=Math.hypot(k.x-x,k.y-y)/k.r;if(q<1.35&&q<best){best=q;key=k}}
+  if(!key)return;
+  // La bolla toccata si schiaccia e trema; quelle vicine vengono spinte via, come sull'acqua
+  key.s=1;key.amp=1;wave(key.x,key.y);
+  for(const o of KEYS)if(o!==key){const dx=o.x-key.x,dy=o.y-key.y,q=Math.hypot(dx,dy),reach=key.r*3.2;if(q<reach){const f=150*(1-q/reach);o.vx+=dx/q*f;o.vy+=dy/q*f;o.amp=Math.max(o.amp,.45*(1-q/reach))}}
+  const k=key.k;
+  if(k==='12'||k==='ab'){kbLayer=k==='12'?'num':'abc';layoutKb();voice.curious();return}
+  if(k==='⌨'){cry.inputMode='text';kbc.hidden=true;cry.blur();cry.focus();placeCompose();return}
+  if(k==='↑'){send();return}
+  if(k==='⌫'){erase();const rep=()=>{if(cry.value){erase();kbTimers.push(setTimeout(rep,70))}};kbTimers.push(setTimeout(rep,420));return}
+  const ch=shift&&kbLayer==='abc'?k.toUpperCase():k;
   if(!typed(ch))return;
   // Tenendo premuta una vocale arriva l'accento
   const acc=ACCENT[k];
-  if(acc&&kbLayer==='abc')acc.forEach((a,i)=>kbTimers.push(setTimeout(()=>{const p=cry.selectionStart;typed(ch===k?a:a.toUpperCase(),p-1,p);buzz(10)},420+i*420)));
+  if(acc&&kbLayer==='abc')acc.forEach((a,i)=>kbTimers.push(setTimeout(()=>{const p=cry.selectionStart;typed(ch===k?a:a.toUpperCase(),p-1,p);key.s=1;key.amp=1;buzz(10)},420+i*420)));
 });
-for(const t of['pointerup','pointercancel','pointerleave'])$('kb').addEventListener(t,()=>{kbTimers.forEach(clearTimeout);kbTimers=[];document.querySelectorAll('.k.on').forEach(b=>b.classList.remove('on'))});
+for(const t of['pointerup','pointercancel','pointerleave'])kbc.addEventListener(t,()=>{kbTimers.forEach(clearTimeout);kbTimers=[]});
+// Il velo di sapone: colori che girano piano sul bordo
+function film(x,y,rot,a,warm){
+  const cols=warm?['255,207,143','255,150,110','255,230,190','255,207,143']:['120,235,255','255,140,235','255,240,150','150,255,190','120,235,255'];
+  const g=kx.createConicGradient?kx.createConicGradient(rot,x,y):kx.createLinearGradient(x-30,y-30,x+30,y+30);
+  cols.forEach((c,i)=>g.addColorStop(i/(cols.length-1),`rgba(${c},${a})`));return g;
+}
+function drawKb(t,dt,calm){
+  if(state!=='compose'||kbc.hidden||!KEYS.length)return;
+  const d=kbc.width/kbW||1,full=cry.value.length>=140,empty=!cry.value.trim(),n=KEYS.length;
+  /* --- la fisica delle bolle sull'acqua --- */
+  if(!calm)for(let step=0;step<2;step++){
+    const h=dt/2;
+    for(let i=0;i<n;i++){
+      const a=KEYS[i];let fx=(a.hx-a.x)*7,fy=(a.hy-a.y)*7;                              // ognuna torna piano al suo posto
+      fx+=16*(noise(t*.16+a.ph)-.5);fy+=16*(noise(t*.13+a.ph*2.1)-.5);                  // la corrente dell'acqua
+      for(let j=0;j<n;j++)if(j!==i){
+        const b=KEYS[j],dx=b.x-a.x,dy=b.y-a.y,q=Math.hypot(dx,dy)||1,min=(a.r+b.r)*.94;
+        if(q<min){const f=(min-q)*70;fx-=dx/q*f;fy-=dy/q*f}                              // si respingono quando si schiacciano
+        else if(q<min*1.3){const f=(q-min)*5;fx+=dx/q*f;fy+=dy/q*f}                      // si attirano appena quando sono vicine
+      }
+      a.vx=(a.vx+fx*h)*Math.exp(-h*6);a.vy=(a.vy+fy*h)*Math.exp(-h*6);
+    }
+    for(const a of KEYS){a.x=clamp(a.x+a.vx*h,a.r,kbW-a.r);a.y=clamp(a.y+a.vy*h,a.r,kbH-a.r)}
+  }
+  if(++kbTick%12===0)kbData();
+  kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,kbW,kbH);kx.textAlign='center';kx.textBaseline='middle';
+  for(const k of KEYS){
+    k.s=Math.max(0,k.s-dt*3.2);k.amp*=Math.exp(-dt*3.5);
+    const fn=k.k==='⌫'||k.k==='↑'||k.k.length>1||k.k==='⌨',up=k.k==='↑',a=(up&&empty)||(full&&!fn)?.3:1,R=k.r*(1-.1*k.s);
+    // Il contorno: tondo dove è libera, piatto dove tocca un'altra bolla, come nella schiuma
+    kx.beginPath();
+    for(let i=0;i<=40;i++){
+      const ang=i/40*Math.PI*2;let rr=R*(1+(calm?0:.07*k.amp*Math.sin(3*ang+t*17+k.ph)+.012*Math.sin(2*ang+t*1.3+k.ph)));
+      for(const o of KEYS)if(o!==k){const dx=o.x-k.x,dy=o.y-k.y,q=Math.hypot(dx,dy);if(q<k.r+o.r){const p=(q*q+k.r*k.r-o.r*o.r)/(2*q)-.6,c=Math.cos(ang-Math.atan2(dy,dx));if(c>.05&&p/c<rr)rr=p/c}}
+      const px=k.x+Math.cos(ang)*rr,py=k.y+Math.sin(ang)*rr;i?kx.lineTo(px,py):kx.moveTo(px,py);
+    }
+    kx.closePath();
+    const dome=kx.createRadialGradient(k.x-R*.3,k.y-R*.35,R*.1,k.x,k.y,R);
+    dome.addColorStop(0,`rgba(255,255,255,${(.10+.5*k.s)*a})`);dome.addColorStop(.6,`rgba(190,215,255,${(.03+.3*k.s)*a})`);dome.addColorStop(1,`rgba(255,255,255,${(.09+.3*k.s)*a})`);
+    kx.fillStyle=dome;kx.fill();
+    kx.strokeStyle=film(k.x,k.y,(calm?0:t*.5)+k.ph,.78*a,up);kx.lineWidth=1.3+1.2*k.s;kx.stroke();
+    // Il riflesso: un piccolo arco di luce in alto a sinistra
+    kx.strokeStyle=`rgba(255,255,255,${.55*a})`;kx.lineWidth=1.4;kx.beginPath();kx.arc(k.x,k.y,R*.72,Math.PI*1.12,Math.PI*1.42);kx.stroke();
+    kx.fillStyle=up?`rgba(255,207,143,${a})`:`rgba(244,242,238,${(fn?.62:.96)*a})`;
+    if(k.k===' '){kx.fillRect(k.x-R*.34,k.y+R*.12,R*.68,1.2)}
+    else{const lab=fn?({'⌫':'←','12':'12','ab':'ab','⌨':'···','↑':'↑'})[k.k]:(shift&&kbLayer==='abc'?k.k.toUpperCase():k.k);kx.font=`${fn&&!up?R*.62:R*.84}px "Space Grotesk",system-ui,sans-serif`;kx.fillText(lab,k.x,k.y+R*.04)}
+  }
+  // Le parole proposte: bolle allungate che nascono piccole e crescono
+  const now=performance.now();
+  for(const g of SUG){
+    g.s=Math.max(0,g.s-dt*3);
+    const grow=calm?1:Math.min(1,(now-g.born)/260),e=grow*(2-grow),y=g.y+(calm?0:1.6*Math.sin(t*.9+g.ph)),rx=g.rx*e*(1-.08*g.s),ry=g.ry*e*(1-.08*g.s);
+    kx.beginPath();kx.ellipse(g.x,y,Math.max(1,rx),Math.max(1,ry),0,0,7);
+    kx.fillStyle=`rgba(255,255,255,${.06+.4*g.s})`;kx.fill();kx.strokeStyle=film(g.x,y,(calm?0:t*.4)+g.ph,.7*e,false);kx.lineWidth=1.2;kx.stroke();
+    kx.fillStyle=`rgba(244,242,238,${.95*e})`;kx.font='15px "Space Grotesk",system-ui,sans-serif';kx.fillText(g.w,g.x,y+1);
+  }
+}
 
-$('cancel').addEventListener('click',()=>{leave();voice.sigh();slab.focus()});
 $('again').addEventListener('click',()=>{leave();slab.focus()});
-form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const text=cry.value.trim();if(!text||state!=='compose')return;
-  cry.blur();setBits(text);unlockTracks();transmit({t:0,text});
-});
+form.addEventListener('submit',e=>{e.preventDefault();send()});
+cry.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send()}});
 
 /* ---------- Trasmissione: S.O.S. con una fiamma di luce bianca, vibrazione, suono (e torcia, se accesa) ---------- */
 let txStart=0,pending=null;
@@ -607,10 +671,9 @@ function launch(c){
 function arrive(){
   journey=null;setState('readout');say(T[lang].stLand);
   fade('perseo',0,5000);fade('centro-galattico',.6,3500,true);
-  // L'ultima parola, poi il suo giro nelle lingue; alla fine resta solo il cielo
-  const each=still.matches?1400:2300,total=1200+PANIC.length*each;
-  later(()=>{poem('poemBig',"DON'T PANIC",total);voice.happy();buzz([20,40,20])},500);
-  PANIC.forEach((p,i)=>later(()=>poem('poemLine',p,each-300),1700+i*each));
+  // Il titolo, alla fine: la stessa frase in tutte le lingue, una alla volta, grande. Nessun sottotitolo. Poi resta solo il cielo.
+  const titles=["DON'T PANIC",...PANIC.slice(0,-1).map(p=>p.toUpperCase()),"DON'T PANIC"],each=still.matches?1500:2400;
+  titles.forEach((p,i)=>later(()=>{poem('poemBig',p,each-(i<titles.length-1?500:0));if(!i){voice.happy();buzz([20,40,20])}},500+i*each));
   later(()=>$('after').classList.add('show'),still.matches?0:2500);
 }
 function zoomTo(l){V.target=clamp(l,LOG_MIN,LOG_MAX)}
@@ -622,7 +685,7 @@ $('view').addEventListener('click',()=>{
 });
 
 /* ---------- Comandi ---------- */
-$('lang').addEventListener('click',()=>{lang=lang==='it'?'en':'it';store.set('sos-lang',lang);hintLang=lang;words(true);if(state==='compose')buildKb()});
+$('lang').addEventListener('click',()=>{lang=lang==='it'?'en':'it';store.set('sos-lang',lang);hintLang=lang;words(true)});
 $('snd').addEventListener('click',()=>{sound=!sound;if(sound){audioStart();voice.hello()}else audioMute();words(true)});
 if(torchEligible)$('torch').hidden=false;
 $('torch').addEventListener('click',async()=>{
@@ -700,7 +763,7 @@ function size(){
   for(const c of[glc,hudc,wipec]){c.width=w;c.height=h}
   if(gl)gl.viewport(0,0,w,h);
 }
-new ResizeObserver(size).observe(slab);
+new ResizeObserver(()=>{size();if(state==='compose'){layoutKb();placeCompose()}}).observe(slab);
 function drawObj(buf,n,mode,inv,alpha,sizeK,line,tint){
   if(!n||alpha<=.004)return;
   gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(loc3.aPos,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(loc3.aMc,2,gl.FLOAT,false,20,12);
@@ -887,7 +950,8 @@ const kmTxt=`${tt.cry.toUpperCase()} ${fmt(cryS*C)} KM`;slab.dataset.km=String(M
   $('hint').classList.toggle('show',state==='idle'&&!hold&&idleFor>3500);
   // Onde mentre tieni premuto
   ripples=ripples.filter(r=>now-r.t<900);
-  for(const r of ripples){const k=Math.max(0,(now-r.t)/900);hx.strokeStyle=`rgba(182,198,255,${.4*(1-k)})`;hx.lineWidth=d;hx.beginPath();hx.arc(r.x*w,r.y*h,w*(.06+.5*k),0,7);hx.stroke()}
+  for(const r of ripples){const k=Math.max(0,(now-r.t)/900);hx.strokeStyle=`rgba(182,198,255,${(r.small?.5:.4)*(1-k)})`;hx.lineWidth=d;hx.beginPath();hx.arc(r.x*w,r.y*h,w*(r.small?.05+.12*k:.06+.5*k),0,7);hx.stroke()}
+  drawKb(t,dt,calm);
 
   /* --- la fiamma elettronica: fa · e –, trema appena, e a ogni impulso accende un'immagine --- */
   if(txStart){
@@ -921,6 +985,7 @@ glInit();loadStars();words();size();B.touched=performance.now();requestAnimation
 }
 </script>
 <script async src="dati/stelle.js"></script>
+<script async src="dati/parole.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

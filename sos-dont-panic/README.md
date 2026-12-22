@@ -12,10 +12,10 @@ in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 
 1. Schermo nero. Al centro vive un segno del nostro alfabeto: un quadratino di 3×3 celle che dice S·O·S una lettera alla volta, si sposta, sobbalza se lo tocchi appena, si addormenta se nessuno lo tocca. L'invito "Tieni premuto" compare solo dopo qualche secondo, e si traduce da solo da una lingua all'altra.
 2. Tieni premuto per 1,2 secondi: il segno corre sotto il dito e le sue otto celle si accendono una dopo l'altra. Il telefono fa le fusa. Poi una goccia dal bordo iridescente si apre dal dito e mostra la scena nuova.
-3. Compare la nostra tastiera, non quella del telefono. Scrivi il tuo grido d'aiuto (massimo 140 caratteri). Sotto ogni lettera c'è il suo segno; sotto il testo, il grido nell'alfabeto di bit; al centro, una sfera con un punto per ogni bit. Ogni tasto ha una nota.
+3. Sullo schermo restano solo il testo e la nostra tastiera, che non è una tastiera a righe: è una zattera di bolle di sapone che galleggiano sull'acqua. Le bolle si attirano appena, si appoggiano una all'altra con pareti piatte come nella schiuma, si spingono via quando ne tocchi una e tornano piano al loro posto. Stanno su una spirale come i semi di un girasole, con le lettere più usate al centro. In alto, tre bolle più lunghe propongono la parola che stai scrivendo. Scrivi il tuo grido d'aiuto (massimo 140 caratteri). La bolla ambra con la freccia trasmette; quella con la freccia a sinistra cancella, e se non c'è più nulla da cancellare riporta al monolite.
 4. Il telefono trasmette "S.O.S." in Morse: nove impulsi di luce, e a ogni impulso un'immagine. Le immagini sono 427, in nove capitoli, e a ogni grido se ne sceglie una per capitolo: il mare, la terra e il cielo, gli animali, le prime opere dell'uomo, l'arte e il lavoro, le città e le ferite, la Luna, la Terra da lontano, i pianeti.
 5. La sfera di bit si allarga alla velocità della luce e supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta: Sole, orbita di Nettuno, un anno luce di vuoto, le stelle vicine, mille anni luce. Sullo schermo ci sono solo il cielo e i nomi dei luoghi. Al centro passano tre frasi, una alla volta, e svaniscono.
-6. Alla fine, al centro: **DON'T PANIC**, e sotto "niente panico" in sei lingue. Poi anche questo svanisce e resta il cielo, con accanto al centro i km percorsi dal grido (299.792 km/s).
+6. Alla fine, al centro, il titolo: **DON'T PANIC**, e poi la stessa frase in italiano, francese, tedesco, spagnolo e portoghese, una alla volta, grande, senza sottotitoli. Poi anche questo svanisce e resta il cielo, con accanto al centro i km percorsi dal grido (299.792 km/s).
 
 Dopo si può esplorare: un dito per ruotare il cielo, due dita per avvicinarsi o allontanarsi, "Trova il grido" per tornare a vederlo.
 
@@ -27,13 +27,25 @@ tre colori, si allarga dal dito e mostra la scena nuova, oppure si chiude sul bu
 Ogni lettera è un quadrato di 3×3 celle. La cella al centro c'è sempre. Le otto intorno, in senso
 orario da in alto a sinistra, sono accese dove il bit del carattere vale 1. Le scritte compaiono prima
 in questo alfabeto e poi si traducono, una lettera alla volta. Sotto il testo che scrivi compare il tuo
-grido in questi segni, uno per byte. Alla fine "niente panico" fa il giro delle lingue: italiano,
-francese, tedesco, spagnolo, portoghese, inglese.
+grido in questi segni. Alla fine il titolo "Don't Panic" fa il giro delle lingue: italiano, francese,
+tedesco, spagnolo, portoghese.
 
-La tastiera è nostra: lettere senza cornice, ognuna con sotto il suo segno. Il campo di testo resta
-quello vero, con `inputmode="none"`: così il telefono non apre la sua tastiera, ma una tastiera fisica
-e i lettori di schermo funzionano lo stesso. Tenendo premuta una vocale arriva l'accento. Dal secondo
-strato (tasto 123) si può richiamare la tastiera del telefono, per chi scrive in un altro alfabeto.
+La tastiera è nostra e non è convenzionale: 32 bolle su una spirale di fillotassi (angolo aureo), in
+ordine di frequenza delle lettere, più due bolle fisse negli angoli (cancella, trasmetti) e una piccola
+per cifre, accenti e simboli. La fisica è quella di una zattera di bolle: una molla debole riporta
+ogni bolla al suo posto, le bolle vicine si attirano appena e si respingono quando si schiacciano,
+l'acqua smorza il movimento e una corrente lenta le fa oscillare. Dove due bolle si toccano il
+contorno diventa piatto. Il bordo ha i colori di un velo di sapone che gira piano.
+
+Le parole proposte vengono da `dati/parole.js`: le 5000 parole più usate in italiano e in inglese
+(elenchi di frequenza di hermitdave/FrequencyWords, da OpenSubtitles 2018, licenza CC BY-SA 4.0),
+senza volgarità. La tastiera propone le più frequenti che cominciano come la parola in corso, anche
+senza accenti: scrivendo "perche" propone "perché".
+
+Il campo di testo resta quello vero, con `inputmode="none"`: così il telefono non apre la sua
+tastiera, ma una tastiera fisica funziona lo stesso. La maiuscola arriva da sola all'inizio e dopo un
+punto. Tenendo premuta una vocale arriva l'accento. Dal secondo strato si può richiamare la tastiera
+del telefono, per chi scrive in un altro alfabeto o usa un lettore di schermo.
 
 ## Scheda di stile
 
