@@ -110,6 +110,9 @@ function lampi(luce) {
   await p.screenshot({ path: path.join(out, '3a-tastiera.png') });
   await p.fill('#cry', 'x'.repeat(200));
   controlla((await p.inputValue('#cry')).length === 140, 'il grido si ferma a 140 caratteri');
+  const posto = await p.evaluate(() => { const s = document.getElementById('slab').getBoundingClientRect(), k = document.getElementById('kb').getBoundingClientRect(), c = document.getElementById('cry').getBoundingClientRect(), e = JSON.parse(document.getElementById('kb').dataset.k)[' ']; return { dx: Math.abs(k.left + e[0] - s.left - s.width / 2), dy: Math.abs(k.top + e[1] - s.top - s.height / 2), spazio: k.top - c.bottom }; });
+  controlla(posto.dx < 2 && posto.dy < 2, 'la pupilla è al centro esatto, dove si aprirà il cerchio delle immagini');
+  controlla(posto.spazio >= 0, 'anche un grido di 140 caratteri resta sopra l\'occhio');
   const grido = 'C\'è qualcuno? Qui va tutto bene, ma non del tutto.';
   await p.fill('#cry', grido);
   const nb = Buffer.byteLength(grido, 'utf8');
