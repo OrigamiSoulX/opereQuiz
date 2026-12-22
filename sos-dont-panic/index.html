@@ -743,7 +743,7 @@ cry.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send()
 
 /* ---------- Trasmissione: S.O.S. in nove colori, con vibrazione, suono (e torcia, se accesa) ---------- */
 let txStart=0,pending=null,txEye=null;const lux=$('lux');
-if(matchMedia('(dynamic-range: high)').matches){lux.src='immagini/luce.avif';lux.hidden=false}
+if(matchMedia('(dynamic-range: high)').matches){lux.onload=()=>{lux.hidden=false};lux.src='immagini/luce.png'}
 async function transmit(c){
   pending=c;shown=new Set();mx.globalAlpha=1;mx.fillStyle='#000';mx.fillRect(0,0,IW,IH);setState('transmit');say(T[lang].stTx);lockOn();
   if(torchOn)await Promise.race([torchOpen().catch(()=>{}),wait(1500)]);

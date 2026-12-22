@@ -195,7 +195,7 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 
 **Luminosità e torcia, cosa può fare una pagina web.** Non può alzare la luminosità del telefono: per questo la
 soglia chiede di metterla al massimo. Può riempire lo schermo di bianco, e sugli schermi HDR può chiedere una
-luce più forte del bianco normale (`immagini/luce.avif`). Non può accendere la torcia da sola appena si apre
+luce più forte del bianco normale (`immagini/luce.png`). Non può accendere la torcia da sola appena si apre
 il QR code: il browser vuole un tocco e un "Consenti". Dopo il primo permesso, di solito, basta il tocco.
 Un'installazione con un telefono nostro può avere tutto già concesso.
 
