@@ -106,6 +106,7 @@ function lampi(luce) {
   for (const k of ['c', 'i', 'a', 'o', ' ', 'u', 'n', 'i', 'v', 'e', 'r', 's', 'o']) await goccia(p, k);
   controlla((await p.inputValue('#cry')) === 'Ciao universo', `toccando le lettere intorno al buco nero compare il testo, con la maiuscola iniziale (${await p.inputValue('#cry')})`);
   const inSegni = await p.evaluate(() => document.querySelectorAll('#dec .x').length); await p.waitForTimeout(1200);
+  controlla(await p.evaluate(() => { const v = document.getElementById('cry').value.replace(/\s/g, ''), l = [...document.querySelectorAll('#dec .l')]; return document.fonts.check('25px "SOS Stelle"') && document.fonts.check('25px "SOS Luci"') && l.length === v.length && +document.getElementById('slab').dataset.nodi > 2000 && new Set(l.map(e => getComputedStyle(e).color)).size > 4; }), 'ogni lettera scritta è una costellazione del suo colore, sopra una ragnatela di migliaia di punti');
   controlla(inSegni > 0 && await p.evaluate(() => !document.querySelector('#dec .x') && document.getElementById('dec').textContent === document.getElementById('cry').value), `ogni lettera nasce nella lingua aliena e poi si decifra (${inSegni} ancora in segni)`);
   controlla(await p.evaluate(() => +document.getElementById('slab').dataset.note > 3), 'mentre le immagini si caricano suona la melodia');
   await goccia(p, '⌫');
@@ -131,10 +132,7 @@ function lampi(luce) {
   await lancia(p);
   await registraLuce(p);
   await p.waitForFunction(() => document.getElementById('slab').dataset.img > 25 && parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) > .97, null, { timeout: 60000 });
-  const fiamma = await p.screenshot({ path: path.join(out, '4-fiamma.png') });
-  // Alcune foto sono in bianco e nero per davvero: se la prima è una di quelle ne guardo un'altra (ogni scatto ferma la pagina, quindi il meno possibile)
-  let colore = 0; for (let q = 0; q < 4 && colore <= .25; q++) { if (q) await p.waitForTimeout(350); const foto = q ? await p.screenshot() : fiamma; colore = Math.max(colore, await p.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let s = 0; for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); s += mx ? (mx - mn) / mx : 0; } return s / 576; }, foto.toString('base64'))); }
-  controlla(colore > 0.25, `la trasmissione è a colori, non in bianco e nero (saturazione media ${colore.toFixed(2)})`);
+  await p.screenshot({ path: path.join(out, '4-fiamma.png') });
   await p.waitForFunction(() => parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) < .03, null, { timeout: 8000 });
   await p.screenshot({ path: path.join(out, '4b-buio.png') });
   await aspetta(p, 'journey');
@@ -160,7 +158,9 @@ function lampi(luce) {
   await p.waitForTimeout(2600);
   controlla((await scritta(p, '#poemLine')).includes(String(anno)), `seconda frase: anno in cui sarà lontano quanto Proxima, ${anno}`);
   await p.screenshot({ path: path.join(out, '7-vuoto.png') });
-  await p.waitForTimeout(4800);
+  // La terza frase arriva 6 s dopo la seconda: la aspetto, invece di contare sul tempo degli scatti
+  await p.waitForTimeout(3600);
+  await p.waitForFunction(y => (document.getElementById('poemLine').dataset.t || '').includes(y), String(anno2), { timeout: 5000 }).catch(() => {});
   controlla((await scritta(p, '#poemLine')).includes(String(anno2)), `terza frase: anno minimo per una risposta, ${anno2}`);
   await p.screenshot({ path: path.join(out, '8-stelle-vicine.png') });
   await aspetta(p, 'readout', 28000);
@@ -222,6 +222,21 @@ function lampi(luce) {
   controlla(t.errori.length === 0, `nessun errore nella pagina ${t.errori.join(' | ')}`);
   await t.ctx.close();
 
+  }
+  if (fai(3)) {
+    // Il colore, in una pagina sua: ogni scatto ferma la pagina e disturberebbe impulsi e frasi. Alcune foto sono in bianco e nero per davvero:
+    // su due versioni circa la metà dei momenti supera 0.25, quindi si guarda tutta la trasmissione e ne servono almeno tre
+    const p = (await apri(browser, url, { ...devices['Pixel 7'], deviceScaleFactor: 1, locale: 'it-IT' })).page;
+    await p.waitForTimeout(600); await tieniPremuto(p, 1500); await p.waitForTimeout(900); await p.fill('#cry', 'Ciao universo'); await lancia(p);
+    const S = []; await p.waitForFunction(() => document.getElementById('slab').dataset.img > 5, null, { timeout: 60000 });
+    while (await p.getAttribute('#slab', 'data-state') === 'transmit') {
+      const foto = (await p.screenshot()).toString('base64');
+      const v = await p.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let s = 0, l = 0; for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); s += mx ? (mx - mn) / mx : 0; l += mx; } return l / 576 > 90 ? s / 576 : null; }, foto);
+      if (v !== null) S.push(v); await p.waitForTimeout(250);
+    }
+    const colorati = S.filter(v => v > .25).length;
+    controlla(colorati >= 3, `la trasmissione è a colori, non in bianco e nero (${colorati} momenti su ${S.length} con saturazione sopra 0.25)`);
+    await p.context().close();
   }
   if (fai(3)) {
   console.log('3. "Riduci movimento" attivo');

@@ -13,7 +13,7 @@ in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 0. All'apertura c'è solo l'avviso sulla luce, in basso, con la "Versione calma" a un tocco. Niente da accettare. La torcia è già scelta: dopo un secondo e mezzo il browser chiede da solo il permesso. Chi dice no va avanti con la luce dello schermo.
 1. Lo schermo è pieno di schiuma, come nella vasca da bagno: circa 200 bolle, tutte sullo stesso piano. Si toccano e si schiacciano, ma nessuna copre un'altra. Dentro ognuna c'è un universo diverso (spirali, buchi neri, nebulose, sistemi solari, reti di galassie, segni della nostra lingua); negli angoli tra le grandi si attaccano grappoli di piccole. Quella al centro è il nostro: il bordo vibra con le onde di S, O, S e dentro gira la Via Lattea. L'avviso sta in una bolla vuota tutta sua. Ogni tanto una bolla scoppia e ne nasce un'altra; con un tocco breve la fai scoppiare tu. Mentre le immagini si caricano suona una melodia.
 2. Tieni premuta una bolla qualsiasi: cresce, spinge tutte le altre fuori dallo schermo e si entra nella scrittura.
-3. La tastiera è un buco nero: gas a colori che gira, dentro le vocali, fuori le consonanti in ordine alfabetico. Sopra non c'è scritto nulla: compare solo quello che scrivi. Ogni lettera nasce nella lingua aliena e si decifra in circa 0,8 secondi. Nel buio al centro cresce il segno del grido. Un tocco sul buco nero è lo spazio; **tenuto premuto, lancia**. Il grido è lungo al massimo 140 caratteri.
+3. La tastiera è una ragnatela cosmica intorno a un buco nero: migliaia di punti a colori uniti da fili, come nel finale. Ogni tasto e ogni lettera del grido è una costellazione. Dentro le vocali, fuori le consonanti in ordine alfabetico. Sopra non c'è scritto nulla: compare solo quello che scrivi. Ogni lettera nasce nella lingua aliena e si decifra in circa 0,8 secondi. Un filo di luce unisce le lettere che scrivi; nel buio al centro resta la costellazione di tutto il grido. Un tocco sul buco nero è lo spazio; **tenuto premuto, lancia**. Il grido è lungo al massimo 140 caratteri.
 4. Il telefono trasmette "S.O.S." in Morse tre volte, per 25 secondi, e con la torcia se c'è il permesso. Dal buco nero escono circa centocinquanta fotografie, dal microbo alla galassia. Ogni foto è fatta di grani: è nitida quando sta ferma, poi si sbriciola e sotto c'è già la prossima. Alla fine tutto si richiude nel punto da cui parte il viaggio.
 5. Il grido è un cerchio di colori che si allarga alla velocità della luce. Lo sguardo invece vola: Terra e Luna, il Sole e i pianeti, le sonde Voyager, le stelle vicine, nebulose, un buco nero, la Via Lattea intera, Andromeda, fino alla ragnatela cosmica. Ogni corpo è un pallino di luce colorato con il suo nome. Ci sono solo la grafica e i nomi dei luoghi. Le frasi compaiono al centro, si decifrano e svaniscono.
 6. Alla fine: le possibilità che qualcuno senta (tra 0,4% e 47% che nella galassia ci sia qualcun altro; quasi 0 che senta proprio questo grido). La risposta è il titolo: **DON'T PANIC**, in sei lingue, una alla volta. Poi resta il cielo, che si gira con un dito, e due parole: "Un altro grido" e "Attestato".
@@ -42,14 +42,18 @@ Lo costruisce `dati/font_onda.py`.
 
 **Da decidere dall'artista**: nome definitivo e licenza del font.
 
-I caratteri che si leggono sono due, entrambi liberi (SIL OFL): **Major Mono Display** per titoli, tasti e grido;
-**Kode Mono** per frasi, luoghi e testi piccoli.
+## I caratteri che si leggono
+
+- **SOS Stelle**, nostro, per i tasti e il grido: ogni lettera è una costellazione. Lo costruisce `dati/font_stelle.py`: assottiglia le lettere di Major Mono fino alla linea di mezzo e mette una stella su punte, incroci e curve. Sono due file: fili e stelle insieme, e solo le stelle, così hanno colori diversi. Essendo un'opera derivata da Major Mono, resta sotto la stessa licenza libera (SIL OFL).
+- **Major Mono Display** (SIL OFL) per i titoli e le parole proposte.
+- **Kode Mono** (SIL OFL) per frasi, luoghi e testi piccoli.
 
 ## La tastiera
 
-È un buco nero calcolato dalla scheda grafica: l'anello di luce, il gas a spirale, il lato che viene verso di noi più
-luminoso. Le lettere scaldano il gas con il loro colore; mentre scrivi, le più probabili si accendono e sotto
-compaiono tre parole. La regola si impara subito: **vocali dentro, consonanti fuori in ordine alfabetico, in senso
+È una ragnatela di circa 4000 punti intorno a un buco nero, disegnata dalla scheda grafica. Ogni punto si lega al più
+vicino, la stessa regola della ragnatela del finale; ma **questa è inventata, quella del finale è vera**. Vicino a una lettera i punti
+prendono il suo colore. Il buco nero piega le posizioni come una lente gravitazionale: quando lo tieni premuto si allarga e
+spinge via tutto. Mentre scrivi, le lettere più probabili si accendono e sotto compaiono tre parole. La regola si impara subito: **vocali dentro, consonanti fuori in ordine alfabetico, in senso
 orario**. Nei quattro angoli: punto, domanda, numeri e accenti, cancella. È più lenta di una QWERTY per chi scrive
 tanto; per una frase va bene, e la lentezza è parte del gesto.
 
@@ -79,7 +83,7 @@ falso. Quando la trasmissione sarà vera, l'immagine è già pronta per diventar
 
 - **Idea in una riga**: il tuo telefono è il monolite, e ti mostra quanto è lontano tutto.
 - **Emozione**: vertigine.
-- **Materiale**: il nero. **Luce**: il colore. **Caratteri**: Major Mono Display, Kode Mono e SOS Onda, il nostro.
+- **Materiale**: il nero. **Luce**: il colore. **Caratteri**: SOS Stelle e SOS Onda, i nostri; Major Mono Display e Kode Mono.
 - **Colori**: il nero `#000000` (il vuoto) e nove colori pieni, un giro della ruota (tinte 200, 165, 110, 52, 28, 0, 318, 272, 228). Testo chiaro `#f4f2ee`; ambra `#ffcf8f` per "tu sei qui" e per la riga sul prototipo. Le stelle hanno il loro colore vero, reso più vivo.
 - **Tre livelli di luce**: buio di base; il colore come accento; le stelle come scintillio.
 - **Un suono**: versi brevi e acuti, senza parole. **Un gesto**: tenere premuto.
@@ -225,7 +229,7 @@ cd prova && node prova.js <cartella di uscita>        # tutto
 node prova.js <cartella di uscita> 1                    # solo una parte, da 1 a 5
 ```
 
-70 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, font alieno, avviso, gesto, buco nero, decifrazione, melodia, lancio tenendo premuto, parole proposte,
+71 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, font alieno, avviso, gesto, buco nero, decifrazione, melodia, lancio tenendo premuto, parole proposte,
 140 caratteri, almeno 120 immagini diverse in un grido, trasmissione a colori, S.O.S. tre volte, mai 3 lampi al secondo, cambi misurati prima di trasmettere,
 salita di almeno 70 ms, vibrazione in Morse, km del grido, frasi al centro che svaniscono, sguardo da
 3 secondi luce alla ragnatela cosmica, anni, titolo in più lingue, attestato, inglese, schermo piccolo,

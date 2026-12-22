@@ -11,9 +11,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-/* Tre caratteri: Major Mono per la voce (piene come monoliti, sottili come orbite), Kode Mono per le righe piccole, SOS Onda per la lingua di onde */
+/* I caratteri: SOS Stelle per il grido e i tasti (ogni lettera è una costellazione), Major Mono per i titoli, Kode Mono per le righe piccole, SOS Onda per la lingua di onde */
 @font-face{font-family:"Major Mono";src:url("caratteri/major-mono.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Kode Mono";src:url("caratteri/kode-mono.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"SOS Stelle";src:url("caratteri/sos-stelle.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"SOS Luci";src:url("caratteri/sos-stelle-luci.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"SOS Onda";src:url("caratteri/sos-onda.woff2") format("woff2");font-display:block}
 :root{
   /* Scheda di stile. Un materiale: il nero. Una luce: il colore.
@@ -53,9 +55,9 @@ button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px soli
 .w{position:relative;display:inline-block;white-space:nowrap}
 .w::after{content:attr(data-w);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:min(3.2em,96px)/1 "SOS Onda";letter-spacing:0;color:var(--c);opacity:0;transition:opacity .4s,transform .6s;pointer-events:none}
 .w.sig::after{opacity:1}.w:not(.sig)::after{transform:translate(-50%,-50%) scale(1.7)}
-/* La tastiera è un buco nero: lo disegna il canvas */
+/* La tastiera è una ragnatela cosmica intorno a un buco nero: la disegnano i canvas. #kbw copre tutto lo schermo */
 #kb,#kbw{position:absolute;z-index:2;left:2%;right:2%;width:96%;top:28%;height:44%;display:none;touch-action:none}
-#kbw{pointer-events:none}
+#kbw{pointer-events:none;inset:0;width:100%;height:100%}
 #slab[data-state=compose] #kb:not([hidden]),#slab[data-state=compose] #kbw:not([hidden]){display:block}
 
 /* I comandi sono parole piccole, senza cornice: il congegno non ha bottoni */
@@ -69,10 +71,13 @@ button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px soli
 #note{position:absolute;z-index:2;left:4%;right:4%;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font:10px/1.3 var(--mono);letter-spacing:.06em;color:rgb(169 165 157/.75);pointer-events:none;transition:opacity .6s}
 #composer{top:max(9%,44px)}
 /* Il campo vero è trasparente: si vede solo il cursore. Le lettere le disegna #dec, sopra, mentre si decifrano */
-textarea,#dec{width:100%;margin:0;font:23px/1.4 var(--display);background:none;border:0;border-radius:0;padding:6px 0;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;letter-spacing:0}
+textarea,#dec{width:100%;margin:0;font:25px/1.42 "SOS Stelle",var(--display);background:none;border:0;border-radius:0;padding:6px 0;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;letter-spacing:0}
 textarea{display:block;color:transparent;resize:none;overflow:hidden;caret-color:var(--warm);user-select:text;-webkit-user-select:text}
 textarea::selection{background:hsl(var(--h) 100% 60%/.35);color:transparent}
-#dec{position:absolute;inset:0 0 auto;pointer-events:none;color:#fff;-webkit-text-stroke:.35px;text-shadow:0 0 12px hsl(var(--h) 100% 70%/.55)}
+#dec{position:absolute;inset:0 0 auto;pointer-events:none;color:#fff}
+/* Ogni lettera è una costellazione: i fili nel colore della lettera, le stelle bianche sopra */
+#dec .l{position:relative;color:var(--c);text-shadow:0 0 10px var(--c),0 0 3px #000}
+#dec .l::after{content:attr(data-c);position:absolute;left:0;top:0;font-family:"SOS Luci";line-height:1;color:#fff;text-shadow:0 0 6px var(--c)}
 textarea:focus-visible{outline:none}
 /* Le frasi stanno al centro, una alla volta, e poi svaniscono */
 #poem{position:absolute;z-index:2;left:9%;right:9%;top:56%;transform:translateY(-50%);display:grid;gap:12px;justify-items:center;text-align:center;pointer-events:none}
@@ -116,7 +121,7 @@ textarea:focus-visible{outline:none}
 #about button{align-self:flex-start;margin-top:6px}
 
 @media (max-height:620px){
-  textarea{font-size:17px}
+  textarea,#dec{font-size:19px}
   #composer{top:54px}
   #kbHint{font-size:9px}
   #gate{bottom:66px}#gate p{font-size:11.5px;line-height:1.4}#hint{top:62%}#hint b{font-size:14px}
@@ -196,7 +201,7 @@ it:{
   about:[
     "Il telefono è il monolite. All'inizio c'è un mare di bolle, come schiuma: ogni bolla è un universo immaginato, quella al centro è il nostro. Tienine premuta una: si apre un buco nero. Intorno girano le lettere: dentro le vocali, fuori le consonanti in ordine alfabetico. Tocca il centro per lo spazio, tienilo premuto per lanciare il grido.",
     "Questo è un prototipo. Il telefono trasmette S.O.S. con luce, suono e vibrazione. Nessun messaggio viene ancora inviato nello spazio con un'antenna. Anche l'attestato finale lo dice.",
-    "Ogni lettera ha un colore. È il colore della sua luce intorno al buco nero e del suo arco nel cerchio del grido, che si allarga alla velocità della luce.",
+    "Ogni lettera ha un colore. Quando scrivi, ogni lettera è una costellazione, e un filo di luce la unisce a quella prima. La ragnatela intorno ai tasti è disegnata da noi. Lo stesso colore torna nel suo arco nel cerchio del grido, che si allarga alla velocità della luce.",
     "I punti sono 109.400 stelle vere del catalogo HYG, ognuna alla sua posizione e alla sua distanza. I loro colori sono quelli veri, resi più vivi. Pianeti, sonde, nebulose e galassie sono punti di luce: la distanza è vera, la grandezza no, altrimenti non si vedrebbero. Pianeti e sonde sono circa dove si trovano oggi. La Via Lattea è un modello: nessuno l'ha mai vista da fuori. La ragnatela alla fine è vera: 44.782 galassie misurate dai telescopi (2MASS e Sloan). È solo una fetta, e le zone nere ai lati non sono vuote: lì non abbiamo misure. I colori dicono quanto è affollata la zona.",
     "Quello che scrivi resta solo su questo telefono. Non viene inviato a nessuno.",
     "La scrittura aliena è nostra, ed è un vero carattere: si chiama SOS Onda. Ogni lettera è un piccolo sistema solare. Il bordo ha un'onda per ogni bit acceso, e sull'orbita c'è un pianeta per ogni bit acceso. Una parola è un segno solo: le orbite stanno una dentro l'altra.",
@@ -228,7 +233,7 @@ en:{
   about:[
     "The phone is the monolith. It starts with a sea of bubbles, like foam: each bubble is an imagined universe, and the one in the centre is ours. Press and hold one: a black hole opens. The letters turn around it: the vowels are inside, the consonants are outside in alphabetical order. Tap the centre for a space, press and hold it to launch your cry.",
     "This is a prototype. The phone sends S.O.S. with light, sound and vibration. No message is sent into space with an antenna yet. The certificate at the end says this too.",
-    "Each letter has a colour. It is the colour of its light around the black hole and of its arc in the circle of the cry, which grows at the speed of light.",
+    "Each letter has a colour. When you write, each letter is a constellation, and a thread of light joins it to the letter before. We drew the web around the keys. The same colour comes back in its arc in the circle of the cry, which grows at the speed of light.",
     "The dots are 109,400 real stars from the HYG catalogue, each one at its real position and distance. Their colours are the real ones, made stronger. Planets, probes, nebulae and galaxies are dots of light: the distance is real, the size is not, or you could not see them. Planets and probes are about where they are today. The Milky Way is a model: no one has ever seen it from outside. The web at the end is real: 44,782 galaxies measured by telescopes (2MASS and Sloan). It is only one slice, and the black areas at the sides are not empty: we have no data there. The colours show how crowded each area is.",
     "Your words stay only on this phone. They are not sent to anyone.",
     "The alien writing is ours, and it is a real font: its name is SOS Onda. Each letter is a small solar system. Its edge has one wave for each bit that is on, and its orbit has one planet for each bit that is on. A word is one single sign: the orbits sit one inside the other.",
@@ -609,13 +614,14 @@ function decode(){
   if(!DEC.run){DEC.run=true;decTick()}
 }
 function decTick(){
-  const now=performance.now(),el=$('dec'),v=DEC.v;let run='',live=0;el.textContent='';
+  const now=performance.now(),el=$('dec'),v=DEC.v;let live=0;el.textContent='';
   for(let i=0;i<v.length;i++){
-    const e=now-DEC.b[i];if(e>=DEC_MS||v[i]===' '||v[i]==='\n'){run+=v[i];continue}
-    live++;if(run){el.append(run);run=''}
-    const x=document.createElement('span');x.className='x';x.textContent=v[i];if(e>=0)x.dataset.g=sign();x.style.setProperty('--c',hsl(hueOf(enc.encode(v[i])[0]),100,72));el.append(x);
+    const e=now-DEC.b[i];if(v[i]===' '||v[i]==='\n'){el.append(v[i]);continue}
+    const c=hsl(hueOf(enc.encode(plain(v[i].toLowerCase()))[0]),95,72);
+    if(e>=DEC_MS){const l=document.createElement('span');l.className='l';l.textContent=l.dataset.c=v[i];l.style.setProperty('--c',c);el.append(l);continue}
+    live++;
+    const x=document.createElement('span');x.className='x';x.textContent=v[i];if(e>=0)x.dataset.g=sign();x.style.setProperty('--c',c);el.append(x);
   }
-  if(run)el.append(run);
   if(live)setTimeout(decTick,50);else DEC.run=false;
 }
 function fit(){
@@ -630,32 +636,36 @@ cry.addEventListener('input',e=>{
   // Ogni tasto: una nota scelta dal byte, un battito di luce, un tocco nella mano
   if(bytes.length){voice.key(bytes[bytes.length-1]);buzz(6)}
 });
-/* ---------- La nostra tastiera: un buco nero ----------
-   Non ci sono file di tasti. Al centro c'è il buio; intorno gira la luce che sta per caderci dentro. Le lettere sono in due orbite:
-   dentro le vocali, fuori le consonanti in ordine alfabetico, in senso orario. Il centro è l'unico comando: un tocco è lo spazio;
-   tenuto premuto si allarga, inghiotte lo schermo e lancia. Dentro cade il grido, nell'alfabeto di onde. Le lettere più
-   probabili si accendono.
+/* ---------- La nostra tastiera: una ragnatela intorno a un buco nero ----------
+   Non ci sono file di tasti. Ogni lettera è una costellazione dentro un ammasso di punti; fili di luce uniscono gli ammassi, come nella
+   ragnatela cosmica del finale. Le lettere sono in due orbite: dentro le vocali, fuori le consonanti in ordine alfabetico, in senso orario.
+   Il centro è l'unico comando: un tocco è lo spazio; tenuto premuto si allarga, spinge via la ragnatela e lancia. Chi scrive traccia un filo
+   da una lettera all'altra: nel buio resta la costellazione di tutto il grido. Le lettere più probabili si accendono.
    Il campo di testo resta quello vero (così funziona una tastiera fisica), ma con inputmode="none"
    il telefono non apre la sua. */
 const RINGS_K={abc:["aeiou'",'bcdfghjklmnpqrstvwxyz'],num:['"()@&€','1234567890àèéìòù!,;:-']},LAUNCH=850;
 const ACCENT={a:['à'],e:['è','é'],i:['ì'],o:['ò'],u:['ù']};
 const kbc=$('kb'),kx=kbc.getContext('2d'),STRIP=46;
 let kbLayer='abc',shift=true,kbTimers=[],KEYS=[],SUG=[],kbW=0,kbH=0,kbTick=0;
+let KPOS={};
 const EYE={x:0,y:0,R:0,p:0,hold:null,k:0};
 function layoutKb(){
   const W=kbc.getBoundingClientRect().width;if(!W)return;
   const D=Math.min(W,slab.clientHeight*.48,440),R=D/2-2,cx=W/2,cy=R+2,H=Math.ceil(STRIP+D+4);
-  const d=Math.min(DMAX,devicePixelRatio||1);kbc.style.height=kbw.style.height=H+'px';
-  kbc.style.top=kbw.style.top=slab.clientHeight/2-cy+'px';   // la pupilla sta al centro esatto: lì si aprirà il cerchio delle immagini
+  const d=Math.min(DMAX,devicePixelRatio||1);kbc.style.height=H+'px';
+  kbc.style.top=slab.clientHeight/2-cy+'px';   // la pupilla sta al centro esatto: lì si aprirà il cerchio delle immagini
   kbc.width=Math.round(W*d);kbc.height=Math.round(H*d);
-  const dw=Math.min(1.5,d);kbw.width=Math.round(W*dw);kbw.height=Math.round(H*dw);kbW=W;kbH=H;Object.assign(EYE,{x:cx,y:cy,R,p:R*.25,hold:null,k:0});
+  kbw.width=Math.round(slab.clientWidth*d);kbw.height=Math.round(slab.clientHeight*d);kbW=W;kbH=H;Object.assign(EYE,{x:cx,y:cy,R,p:R*.25,hold:null,k:0});
   const mk=(k,x,y,r,n,ring,a)=>({k,x,y,r:r*.3,r0:r,want:r,ring,a,pw:0,s:0,ph:hash(n+3)*6.28,hue:/^[⌫⌨]$|^12$|^ab$/.test(k)?-1:hueOf(enc.encode(k)[0])});
   const[inn,out]=RINGS_K[kbLayer],on=(k,i,n,q,r,ring)=>{const a=-Math.PI/2+(i+(ring?.5:0))/n*Math.PI*2;return mk(k,cx+Math.cos(a)*R*q,cy+Math.sin(a)*R*q,r,i+ring*30,ring,a)};
   KEYS=[...[...inn].map((c,i,l)=>on(c,i,l.length,.465,R*.2,0)),...[...out].map((c,i,l)=>on(c,i,l.length,.815,R*.135,1))];
+  // Il posto di ogni segno, anche di quelli dell'altra tastiera: serve alla costellazione del grido
+  KPOS={};for(const l of['num','abc'])RINGS_K[l].forEach((g,ring)=>[...g].forEach((c,i,a)=>{const k=on(c,i,a.length,ring?.815:.465,1,ring);KPOS[c]={x:k.x,y:k.y,hue:k.hue}}));
   // Quattro satelliti negli angoli: numeri, cancella, punto, domanda
   const q=Math.min(R*1.17/Math.SQRT2,W/2-R*.13),r=R*.125,abc=kbLayer==='abc';
   KEYS.push(mk('.',cx-q,cy-q,r,60,2),mk(abc?'?':'⌨',cx+q,cy-q,r,61,2),mk(abc?'12':'ab',cx-q,cy+q,r,62,2),mk('⌫',cx+q,cy+q,r,63,2));
-  suggest();swell();kbData();placeCompose();
+  for(const k of KEYS)if(k.ring===2&&k.hue>=0)KPOS[k.k]={x:k.x,y:k.y,hue:k.hue};
+  suggest();swell();kbData();placeCompose();kbWeb();
 }
 /* L'occhio ascolta: per ogni lettera, quante parole d'uso comune continuano così */
 function swell(){
@@ -715,52 +725,64 @@ for(const t of['pointerup','pointercancel','pointerleave'])kbc.addEventListener(
   const q=EYE.hold;if(!q)return;EYE.hold=null;holdToneStop(false);
   if(t==='pointerup'&&performance.now()-q.t<340&&state==='compose')typed(' ');
 });
-/* Il disco di luce, disegnato dalla scheda grafica. Gira più in fretta vicino al centro, come fanno le orbite vere. Il lato che
-   viene verso di noi è più chiaro (effetto Doppler). Sul bordo del buio c'è l'anello di luce che la gravità piega in cerchio. */
-const kbw=$('kbw'),NB=27;let kg=null,kgU={},kbA=new Float32Array(NB*4),kbB=new Float32Array(NB*4),kbS=new Float32Array(16);
-const KFS=`precision highp float;
-uniform vec4 uA[${NB}];uniform vec4 uB[${NB}];uniform vec4 uS[4];uniform vec4 uE;uniform vec3 uR;uniform float uT,uK;
-float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
-vec3 hue(float h){return clamp(abs(fract(h+vec3(0.,.6667,.3333))*6.-3.)-1.,0.,1.);}
-mat2 rt(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
-float gas(vec2 u,float l,float P,float ph){vec2 v=rt(ph*2.6*pow(P*1.6/max(l,P*.5),1.5))*u;return n2(v*2.6+vec2(l/P*5.2,-l/P*2.1))*.62+n2(v*6.+vec2(l/P*13.,l/P*4.))*.38;}
-void main(){
-  vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)/uR.z,q=p-uE.xy;
-  float l=length(q),R=uE.z,P=uE.w;vec2 u=q/max(l,.001);
-  // Ogni lettera scalda il gas intorno a sé, nel suo colore. Nessun contorno
-  vec3 own=vec3(0.),glow=vec3(0.);float W=0.,lit=0.,op=0.;
-  for(int i=0;i<${NB};i++){vec4 k=uA[i];if(k.z<.5)continue;vec2 g=p-k.xy;float d2=dot(g,g)/(k.z*k.z),w=exp(-d2*1.3)+1e-5;vec3 h=hue(uB[i].x);W+=w;own+=h*w;lit+=uB[i].w*w;op+=uB[i].z*w;glow+=h*exp(-d2*1.5)*uB[i].y;}
-  own/=W;lit/=W;op/=W;
-  // Il gas a spirale: due strati che si danno il cambio, così il giro non si aggroviglia mai
-  float a1=fract(uT*.045),a2=fract(uT*.045+.5),g=mix(gas(u,l,P,a1*6.),gas(u,l,P,a2*6.),abs(a1*2.-1.));
-  g=smoothstep(.22,.86,g);float x=(l-P)/(R-P),dop=1.+.62*dot(u,normalize(vec2(-1.,.28)));
-  float disk=smoothstep(.0,.16,x)*(1.-smoothstep(.62,1.12,x));
-  vec3 hot=mix(vec3(1.,.93,.78),vec3(1.,.52,.16),smoothstep(0.,.42,x));hot=mix(hot,own,smoothstep(.10,.55,x)*.86);
-  vec3 c=hot*(.05+1.05*g*g)*disk*dop*(.72+.95*lit);
-  c+=own*lit*lit*.42*disk;c+=mix(glow,vec3(1.)*dot(glow,vec3(.34)),.3)*1.15;
-  for(int i=0;i<4;i++){float r=length(p-uS[i].xy)/uS[i].z;c+=vec3(.75,.85,1.)*uS[i].w*exp(-r*r*1.6)*.7;}
-  // Una lama di luce di lato: il disco visto di taglio, che la gravità piega intorno al buio
-  float bl=exp(-abs(q.y)/(P*.035+abs(q.x)*.012))*exp(-abs(q.x)/(R*.62))*smoothstep(P*1.02,P*1.5,abs(q.x));c+=vec3(1.,.80,.52)*bl*.75*(1.-.55*sign(q.x));
-  c*=op;
-  float e1=(l-P*1.07)/(P*.030),e2=(l-P*1.19)/(P*.075);
-  c*=smoothstep(P*.98,P*1.06,l);
-  c+=(vec3(1.,.95,.86)*exp(-e1*e1)*1.15+vec3(1.,.62,.26)*exp(-e2*e2)*.42)*dop*(.75+.8*uK);
-  c+=mix(own,vec3(1.),.6)*exp(-max(l-P,0.)/(P*.35))*uK*.5*step(P,l);
-  float al=clamp(max(max(c.r,c.g),c.b)+1.-smoothstep(P*1.02,P*1.12,l),0.,1.);
-  c+=(h2(gl_FragCoord.xy)-.5)/255.;
-  gl_FragColor=vec4(max(c,0.),al);
-}`;
+/* La ragnatela della tastiera, disegnata dalla scheda grafica: punti e fili. È inventata (quella del finale è vera), ma cresce con la stessa
+   regola: ogni punto si lega al più vicino. Il buco nero al centro piega le posizioni come una lente gravitazionale: l' = (l + √(l² + 4E²)) / 2 */
+const kbw=$('kbw'),NB=31;let kg=null,kgU={},kbA=new Float32Array(NB*4),kbP=null,kbL=null,nP=0,nL=0;
+const KVS=`attribute vec4 a;attribute vec4 b;uniform vec4 uA[${NB}];uniform vec4 uE,uR;uniform vec3 uT;varying vec4 v;
+void main(){vec2 p=a.xy;float ph=b.w*6.283,s=0.,pw=.3;
+if(a.w>-.5){vec4 k=uA[int(a.w)];s=k.z;pw=k.w;p=k.xy+(p-k.xy)*(1.+.38*s+.10*pw);}
+p+=uT.y*vec2(sin(uT.x*.6+ph*3.),cos(uT.x*.5+ph*5.));
+vec2 q=p-uE.xy;float l=max(length(q),.5),e=uE.w,m=l-e*e/l,f=.5*(m+sqrt(m*m+4.*uE.z*uE.z));q*=f/l;p=uE.xy+q;
+float on=.62+.5*pw+1.5*s,o=.82+.30*sin(l*.045+uT.x*1.3*uT.y+ph*.6);
+v=vec4(mix(b.rgb,vec3(1.),min(.7,.75*s)),1.)*on*o*uT.z;
+gl_Position=vec4((p.x+uR.z)/uR.x*2.-1.,1.-(p.y+uR.w)/uR.y*2.,0.,1.);
+if(a.z<0.)v*=-a.z;else gl_PointSize=max(1.,a.z*(.85+.35*pw+.5*s)*uE_px);}`.replace('uE_px','uPx').replace('uniform vec3 uT;','uniform vec3 uT;uniform float uPx;');
+const KFS=`precision mediump float;varying vec4 v;uniform float uL;void main(){float l=length(gl_PointCoord-.5),k=uL>.5?1.:smoothstep(.5,.18,l)*.75+smoothstep(.24,.05,l)*.6;vec3 c=v.rgb*k+(uL>.5?0.:smoothstep(.2,.0,l)*.35*v.a);gl_FragColor=vec4(c,max(c.r,max(c.g,c.b)));}`;
+function kbWeb(){
+  if(!kg||!EYE.R)return;
+  let q=11;const rn=()=>(q=(q*16807)%2147483647)/2147483647,gs=()=>(rn()+rn()+rn()+rn()-2)*1.05,R=EYE.R,cx=EYE.x,cy=EYE.y,sr=slab.getBoundingClientRect(),kr=kbc.getBoundingClientRect(),ox=kr.left-sr.left,oy=kr.top-sr.top,
+    x0=-ox,x1=sr.width-ox,y0=-oy,y1=sr.height-oy,P=[],hole=KEYS.map(k=>k.ring===2?k.r0*.8:k.ring?R*.076:R*.105);
+  const put=(x,y,k,z)=>{const l=Math.hypot(x-cx,y-cy);if(l<EYE.p*1.04||x<x0-20||x>x1+20||y>y1+20||y<y0)return;for(let i=0;i<KEYS.length;i++)if(Math.hypot(x-KEYS[i].x,y-KEYS[i].y)<hole[i])return;P.push([x,y,k,z||1])};
+  // Un filamento: punti lungo una curva, più fitti alle punte
+  const fil=(a,b,n,w,bow,ka,kb,z)=>{const dx=b.x-a.x,dy=b.y-a.y;for(let i=0;i<n;i++){let t=rn();t=t<.5?2*t*t:1-2*(1-t)*(1-t);const c=bow*4*t*(1-t),e=w*(.5+1.6*t*(1-t));put(a.x+dx*t-dy*c+gs()*e,a.y+dy*t+dx*c+gs()*e,t<.28?ka:t>.72?kb:-1,z)}};
+  const K=KEYS.map((k,i)=>({k,i})),inn=K.filter(o=>o.k.ring===0),out=K.filter(o=>o.k.ring===1),cor=K.filter(o=>o.k.ring===2),near=(o,l,n)=>l.slice().sort((a,b)=>Math.hypot(a.k.x-o.x,a.k.y-o.y)-Math.hypot(b.k.x-o.x,b.k.y-o.y)).slice(0,n);
+  for(const{k,i}of K){const n=k.ring===0?64:k.ring?42:12;for(let j=0;j<n;j++){const a=rn()*6.283,l=hole[i]*(1.02+1.0*Math.pow(rn(),1.8));put(k.x+Math.cos(a)*l,k.y+Math.sin(a)*l,i,1.15)}}
+  out.forEach((o,i)=>{const b=out[(i+1)%out.length];fil(o.k,b.k,26,3.2,(rn()-.5)*.5,o.i,b.i)});
+  inn.forEach((o,i)=>{const b=inn[(i+1)%inn.length];fil(o.k,b.k,46,4,-.16+(rn()-.5)*.2,o.i,b.i);for(const c of near(o.k,out,5))fil(o.k,c.k,24,3.4,(rn()-.5)*.35,o.i,c.i);
+    for(let j=0;j<2;j++){const a=o.k.a+.5+j*.6;fil(o.k,{x:cx+Math.cos(a)*EYE.p*1.06,y:cy+Math.sin(a)*EYE.p*1.06},26,2.6,.22,o.i,-1)}});
+  cor.forEach(o=>{for(const c of near(o.k,out,2))fil(o.k,c.k,18,3,(rn()-.5)*.3,o.i,c.i)});
+  // Fuori dalla tastiera la ragnatela continua fino ai bordi, più rada. In alto si ferma: lì c'è il grido
+  const ext=[],top=-R*.10;for(let i=0;i<400&&ext.length<46;i++){const x=x0+rn()*(x1-x0),y=top+rn()*(y1-top);if(Math.hypot(x-cx,y-cy)<R*1.12||ext.some(e=>Math.hypot(e.x-x,e.y-y)<R*.27))continue;ext.push({x,y})}
+  ext.forEach((e,i)=>{for(let j=0;j<9;j++)put(e.x+gs()*7,e.y+gs()*7,-1,.95);
+    for(const b of ext.slice(0,i).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y)).slice(0,2))fil(e,b,24,3,(rn()-.5)*.4,-1,-1,.8);const o=near(e,out,1)[0];if(Math.hypot(o.k.x-e.x,o.k.y-e.y)<R*.55)fil(o.k,e,26,3,(rn()-.5)*.4,o.i,-1,.9)});
+  for(let i=0;i<150;i++)put(cx+(rn()-.5)*2*R,cy+(rn()-.5)*2*R,-1,.6);
+  for(let i=0;i<130;i++){const a=rn()*6.283;const l=EYE.p*(1.05+.16*rn()*rn());put(cx+Math.cos(a)*l,cy+Math.sin(a)*l,-1,.8)}   // l'anello di luce intorno al buio
+  for(let i=P.length-1;i>0;i--){const j=rn()*(i+1)|0;[P[i],P[j]]=[P[j],P[i]]}
+  // Ogni punto si lega al più vicino tra quelli già nati
+  const G=new Map(),C=22,cell=(x,y)=>Math.floor(x/C)+':'+Math.floor(y/C),pt=[],ln=[],col=P.map(o=>{
+    let best=1e9,h=0,wt=0,X=0,Y=0;for(const k of KEYS){if(k.hue<0)continue;const d=(o[0]-k.x)**2+(o[1]-k.y)**2,w=1/(d*d+2e4);const a=k.hue*Math.PI/180;X+=Math.cos(a)*w;Y+=Math.sin(a)*w;if(d<best)best=d}
+    const far=smooth(R*.10,R*.34,Math.sqrt(best)),H=(Math.atan2(Y,X)*180/Math.PI+360)%360,c=rgbOf(H,1,.62),g=rn(),w=g<.62?[90,140,255]:g<.82?[150,215,255]:g<.94?[255,206,110]:[255,120,190],m=.35+.55*far;
+    return c.map((v,i)=>(v*(1-m)+w[i]*m)/255)});
+  P.forEach((o,i)=>{const X=Math.floor(o[0]/C),Y=Math.floor(o[1]/C);let b=-1,bd=C*C;for(let u=-1;u<2;u++)for(let v=-1;v<2;v++)for(const j of G.get((X+u)+':'+(Y+v))||[]){const d=(P[j][0]-o[0])**2+(P[j][1]-o[1])**2;if(d<bd){bd=d;b=j}}
+    const c=cell(o[0],o[1]);(G.get(c)||G.set(c,[]).get(c)).push(i);
+    const dl=Math.hypot(o[0]-cx,o[1]-cy)/R,fade=(dl>1?Math.max(.34,1.25-.5*dl):1)*smooth(top-R*.05,top+R*.3,o[1])*o[3]*(1-.78*Math.exp(-(((o[1]-(kbH-STRIP*.5))/20)**2))),ph=rn(),big=Math.pow(rn(),7);o.f=fade;o.ph=ph;
+    pt.push(o[0],o[1],(1.7+1.3*rn()+5*big)*(.75+.25*fade),o[2],...col[i].map(v=>v*fade*(1+.5*big)),ph);
+    if(b>=0)for(const j of[i,b])ln.push(P[j][0],P[j][1],-.50,P[j][2],...col[j].map(v=>v*P[j].f),P[j].ph)});
+  nP=pt.length/8;nL=ln.length/8;kg.bindBuffer(kg.ARRAY_BUFFER,kbP);kg.bufferData(kg.ARRAY_BUFFER,new Float32Array(pt),kg.STATIC_DRAW);kg.bindBuffer(kg.ARRAY_BUFFER,kbL);kg.bufferData(kg.ARRAY_BUFFER,new Float32Array(ln),kg.STATIC_DRAW);
+  EYE.ox=ox;EYE.oy=oy;slab.dataset.nodi=String(nP);
+}
 function kbGl(){
-  try{kg=kbw.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false})}catch(e){kg=null}
+  try{kg=kbw.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true})}catch(e){kg=null}
   if(!kg)return;
   const sh=(t,src)=>{const o=kg.createShader(t);kg.shaderSource(o,src);kg.compileShader(o);kg.attachShader(P,o)},P=kg.createProgram();
-  sh(kg.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');sh(kg.FRAGMENT_SHADER,KFS);kg.linkProgram(P);
+  sh(kg.VERTEX_SHADER,KVS);sh(kg.FRAGMENT_SHADER,KFS);kg.bindAttribLocation(P,0,'a');kg.bindAttribLocation(P,1,'b');kg.linkProgram(P);
   if(!kg.getProgramParameter(P,kg.LINK_STATUS)){slab.dataset.kbErr=kg.getProgramInfoLog(P)||'?';kg=null;return}
-  kg.useProgram(P);kg.bindBuffer(kg.ARRAY_BUFFER,kg.createBuffer());kg.bufferData(kg.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),kg.STATIC_DRAW);
-  kg.enableVertexAttribArray(0);kg.bindAttribLocation(P,0,'a');const l=kg.getAttribLocation(P,'a');kg.enableVertexAttribArray(l);kg.vertexAttribPointer(l,2,kg.FLOAT,false,0,0);
-  for(const n of['uA','uB','uS','uE','uK','uR','uT'])kgU[n]=kg.getUniformLocation(P,n);
+  kg.useProgram(P);kbP=kg.createBuffer();kbL=kg.createBuffer();kg.enableVertexAttribArray(0);kg.enableVertexAttribArray(1);kg.enable(kg.BLEND);kg.blendFunc(kg.ONE,kg.ONE);kg.clearColor(0,0,0,0);
+  for(const n of['uA','uE','uR','uT','uPx','uL'])kgU[n]=kg.getUniformLocation(P,n);
+  if(state==='compose')kbWeb();
 }
+// Da una lettera del grido al punto della tastiera. Lo spazio passa dal centro
+const keyAt=c=>{if(c===' ')return{x:EYE.x,y:EYE.y,hue:210,c:1};const b=plain(c.toLowerCase());const o=KPOS[b]||KPOS[c];return o&&{...o,k:KEYS.some(k=>k.k===b||k.k===c)}};
 kbw.addEventListener('webglcontextlost',e=>{e.preventDefault();kg=null});
 kbw.addEventListener('webglcontextrestored',kbGl);
 function drawKb(t,dt,calm){
@@ -769,33 +791,41 @@ function drawKb(t,dt,calm){
   // La pupilla respira; tenuta premuta si dilata
   const held=EYE.hold&&EYE.hold.full?clamp((now-EYE.hold.t-160)/(LAUNCH-160),0,1):0;
   EYE.k+=(held-EYE.k)*(calm?1:1-Math.exp(-dt*(held?22:9)));
-  const P=EYE.p*(1+(calm?0:.035*Math.sin(B.breath))+(EYE.hold?.06:0))+EYE.R*.62*EYE.k*EYE.k;
+  const P=EYE.p*(1+(calm?0:.035*Math.sin(B.breath))+(EYE.hold?.06:0))+EYE.R*.80*EYE.k*EYE.k;
   if(held>=1){EYE.hold=null;holdToneStop(true);buzz([40,30,120]);send();return}
   for(const k of KEYS){k.r+=(k.want-k.r)*(calm?1:1-Math.exp(-dt*7));k.s=Math.max(0,k.s-dt*3.2)}
   if(++kbTick%12===0)kbData();
-  kbA.fill(0);let u=0,v=0;
-  for(const k of KEYS){
-    k.al=(full&&k.k!=='⌫'?.35:1)*(1-.9*EYE.k);
-    const wob=calm||k.ring===2?0:1.6,x=k.x+wob*Math.sin(t*.7+k.ph),y=k.y+wob*Math.cos(t*.6+k.ph*2);k.dx=x;k.dy=y;
-    if(k.ring===2)kbS.set([x,y,k.r*(1+.12*k.s),k.s],v++*4);
-    else if(u<NB){kbA.set([x,y,k.r*(1+.16*k.s),0],u*4);kbB.set([k.hue/360,k.s,k.al,k.pw],u*4);u++}
-  }
+  KEYS.forEach((k,i)=>{
+    k.al=(full&&k.k!=='⌫'?.35:1)*(1-Math.min(1,1.5*EYE.k));
+    const wob=calm||k.ring===2?0:1.2;k.dx=k.x+wob*Math.sin(t*.7+k.ph);k.dy=k.y+wob*Math.cos(t*.6+k.ph*2);
+    if(i<NB)kbA.set([k.x,k.y,calm?.5*k.s:k.s,k.ring===2?.3:k.pw],i*4)});
   kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,kbW,kbH);kx.textAlign='center';kx.textBaseline='middle';
   if(kg){
-    kg.viewport(0,0,kbw.width,kbw.height);kg.uniform4fv(kgU.uA,kbA);kg.uniform4fv(kgU.uB,kbB);kg.uniform4fv(kgU.uS,kbS);kg.uniform4f(kgU.uE,EYE.x,EYE.y,EYE.R,P);kg.uniform1f(kgU.uK,EYE.k);kg.uniform3f(kgU.uR,kbw.width,kbw.height,kbw.width/kbW);kg.uniform1f(kgU.uT,calm?3:t%1000);kg.drawArrays(kg.TRIANGLES,0,3);
+    const w=kbw.width,h=kbw.height;kg.viewport(0,0,w,h);kg.clear(kg.COLOR_BUFFER_BIT);kg.uniform4fv(kgU.uA,kbA);kg.uniform4f(kgU.uE,EYE.x,EYE.y,P,EYE.p);kg.uniform4f(kgU.uR,w/d,h/d,EYE.ox||0,EYE.oy||0);
+    kg.uniform3f(kgU.uT,t%5000,calm?0:1,(full?.5:1)*(1-.35*EYE.k));kg.uniform1f(kgU.uPx,d);
+    for(const[b,n,m]of[[kbL,nL,1],[kbP,nP,0]]){kg.bindBuffer(kg.ARRAY_BUFFER,b);kg.vertexAttribPointer(0,4,kg.FLOAT,false,32,0);kg.vertexAttribPointer(1,4,kg.FLOAT,false,32,16);kg.uniform1f(kgU.uL,m);kg.drawArrays(m?kg.LINES:kg.POINTS,0,n)}
   }else{                                                                                  // senza WebGL: macchie semplici
     for(const k of KEYS){kx.beginPath();kx.arc(k.dx,k.dy,k.r,0,TAU);kx.fillStyle=hsl(k.hue<0?210:k.hue,80,45,(k.ring===2?.5*k.s:.3+.4*k.s)*k.al);kx.fill()}
   }
-  // Nella pupilla, il grido scritto finora: una forma sola, un anello per lettera
-  if(bytes.length)cryForm(kx,bytes,EYE.x,EYE.y,P*.9,calm?0:t,clamp(P*.5/bytes.length,.5,1.5));
-  kx.shadowColor='rgba(0,0,0,.95)';kx.shadowBlur=7*d;kx.lineWidth=.8;
+  // L'orlo del buio: la luce che la gravità piega in cerchio
+  kx.lineWidth=1.1;kx.strokeStyle='rgba(255,236,206,.85)';kx.shadowColor='rgba(255,190,110,1)';kx.shadowBlur=12*d;kx.beginPath();kx.arc(EYE.x,EYE.y,P,0,TAU);kx.stroke();
+  // Il filo del grido: unisce le ultime lettere scritte. Nel buio, piccola, la costellazione di tutto il grido
+  {const V=[...cry.value].map(keyAt).filter(Boolean),n=V.length,z=P*.80/EYE.R,A=1-Math.min(1,1.5*EYE.k);kx.lineCap='round';
+    for(let i=Math.max(1,n-9);i<n;i++){const a=V[i-1],b=V[i],q=Math.pow(1-(n-1-i)/9,1.6)*A;if((a.x===b.x&&a.y===b.y)||q<.02||!(a.k||a.c)||!(b.k||b.c))continue;const c=hsl(b.hue<0?210:b.hue,100,78,q*.9),L=Math.hypot(b.x-a.x,b.y-a.y),ux=(b.x-a.x)/L,uy=(b.y-a.y)/L,ra=a.c?P*1.05:EYE.R*.075,rb=b.c?P*1.05:EYE.R*.075;
+      if(L<ra+rb)continue;kx.strokeStyle=kx.shadowColor=c;kx.shadowBlur=9*d;kx.lineWidth=.7+1.1*q;let mx=(a.x+b.x)/2,my=(a.y+b.y)/2;const px=-uy,py=ux,h=(mx-EYE.x)*px+(my-EYE.y)*py,sg=h<0?-1:1,push=a.c||b.c?0:2*Math.max(0,P*1.45-Math.abs(h))*sg;      // il filo gira intorno al buco nero
+      kx.beginPath();kx.moveTo(a.x+ux*ra,a.y+uy*ra);kx.quadraticCurveTo(mx+px*push,my+py*push,b.x-ux*rb,b.y-uy*rb);kx.stroke()}
+    kx.shadowBlur=0;kx.lineWidth=.8;const X=o=>EYE.x+(o.x-EYE.x)*z,Y=o=>EYE.y+(o.y-EYE.y)*z;
+    for(let i=1;i<n;i++){kx.strokeStyle=hsl(V[i].hue<0?210:V[i].hue,90,70,.62*Math.min(1,.35+18/n));kx.beginPath();kx.moveTo(X(V[i-1]),Y(V[i-1]));kx.lineTo(X(V[i]),Y(V[i]));kx.stroke()}
+    for(let i=0;i<n;i++){const o=V[i],l=i===n-1;kx.fillStyle=l?'#fff':hsl(o.hue<0?210:o.hue,100,86);kx.beginPath();kx.arc(X(o),Y(o),l?2.6:1.5,0,TAU);kx.fill()}}
   for(const k of KEYS){
-    kx.fillStyle=`rgba(255,255,255,${(k.ring===2?.9:.84+.16*Math.min(1,k.pw*1.4))*k.al})`;
-    if(k.k==='⌫'){const q=k.r*.36;kx.strokeStyle=kx.fillStyle;kx.lineWidth=1.5;kx.lineCap=kx.lineJoin='round';kx.beginPath();kx.moveTo(k.dx+q,k.dy);kx.lineTo(k.dx-q,k.dy);kx.moveTo(k.dx-q*.35,k.dy-q*.65);kx.lineTo(k.dx-q,k.dy);kx.lineTo(k.dx-q*.35,k.dy+q*.65);kx.stroke();continue}
-    const lab=k.k==='⌨'?'···':shift&&kbLayer==='abc'&&k.k.length===1?k.k.toUpperCase():k.k;
-    const px=k.ring===2?k.r*(k.k.length>1?.72:1.05):(k.ring?EYE.R*.108:EYE.R*.15)*(1+.3*k.s)*(.9+.2*k.pw)+2;
-    kx.font=`${px}px "Major Mono",monospace`;kx.fillText(lab,k.dx,k.dy+px*.05);kx.strokeStyle=kx.fillStyle;kx.strokeText(lab,k.dx,k.dy+px*.05);
+    const W=`rgba(255,255,255,${k.al})`,C=k.hue<0?`rgba(190,215,255,${.9*k.al})`:hsl(k.hue,95,74,k.al);kx.shadowColor=k.hue<0?'rgba(120,170,255,.9)':hsl(k.hue,100,60);kx.shadowBlur=(7+12*k.s+6*k.pw)*d;
+    if(k.k==='⌫'){const q=k.r*.42,N=[[q,0],[-q,0],[-q*.3,-q*.68],[-q*.3,q*.68]];kx.strokeStyle=C;kx.lineWidth=.9;for(const[a,b]of[[0,1],[1,2],[1,3]]){kx.beginPath();kx.moveTo(k.dx+N[a][0],k.dy+N[a][1]);kx.lineTo(k.dx+N[b][0],k.dy+N[b][1]);kx.stroke()}
+      kx.fillStyle=W;for(const[x,y]of N){kx.beginPath();kx.arc(k.dx+x,k.dy+y,1.7,0,TAU);kx.fill()}continue}
+    const lab=k.k==='⌨'?'...':shift&&kbLayer==='abc'&&k.k.length===1?k.k.toUpperCase():k.k;
+    const px=k.ring===2?k.r*(k.k.length>1?.95:1.3):(k.ring?EYE.R*.128:EYE.R*.178)*(1+.3*k.s)*(.9+.2*k.pw)+1;
+    kx.fillStyle=C;kx.font=`${px}px "SOS Stelle","Major Mono",monospace`;kx.fillText(lab,k.dx,k.dy+px*.05);kx.shadowBlur=0;kx.fillStyle=W;kx.font=`${px}px "SOS Luci"`;kx.fillText(lab,k.dx,k.dy+px*.05);
   }
+  kx.shadowColor='rgba(0,0,0,.95)';kx.shadowBlur=7*d;
   // Le parole proposte: solo luce, senza cornice
   for(const g of SUG){const e=calm?1:Math.min(1,(now-g.born)/260);kx.fillStyle=hsl(g.hue,100,84,e*(1-EYE.k));kx.font='15px "Kode Mono",monospace';kx.fillText(g.w,g.x,g.y-(1-e)*6)}
   kx.shadowBlur=0;
