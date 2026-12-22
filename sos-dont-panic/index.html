@@ -894,17 +894,19 @@ function drawWipe(now,w,h,d){
    In ognuna c'è un cerchio, sempre nello stesso punto e della stessa misura: cambia tutto, il cerchio resta.
    A ogni grido se ne scelgono circa duecento, sempre in quest'ordine. Colore e luce sono già pareggiati nei file:
    per questo il ritmo può essere veloce senza lampeggiare. Elenco e crediti: immagini/elenco.json. */
-const POOL=657,IW=360,IH=864,IR=130,MIX=.095,BASE=.66,mixc=document.createElement('canvas'),mx=mixc.getContext('2d');mixc.width=IW;mixc.height=IH;
+const POOL=657,PACKS=24,USE=8,IW=360,IH=864,IR=130,MIX=.095,BASE=.66,mixc=document.createElement('canvas'),mx=mixc.getContext('2d');mixc.width=IW;mixc.height=IH;
 let IMGS=[],shown=new Set();
+/* Le immagini stanno in 24 pacchetti (dati/impacchetta.py): se ne scaricano 8 a caso. Ogni pacchetto copre tutto il
+   racconto, quindi con una rete lenta la storia resta intera, solo più rada. */
 function loadImages(){
   if(still.matches)return;
-  const pick=[...Array(POOL).keys()];for(let i=pick.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pick[i],pick[j]]=[pick[j],pick[i]]}
-  const set=pick.slice(0,CUTS.length).sort((a,b)=>a-b),n=set.length;IMGS=set.map(k=>({k,im:null,ok:false}));
-  // Arrivano sparse su tutto il racconto: se la rete è lenta, il racconto resta intero e solo più rado
-  const run=IMGS,order=[];for(let st=16;st>=1;st/=2)for(let i=0;i<n;i+=st)if(st===16||i%(st*2))order.push(i);let q=0;
-  const next=()=>{if(q>=order.length||IMGS!==run)return;const o=run[order[q++]],im=o.im=new Image();im.decoding='async';
-    im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{o.ok=true;slab.dataset.ready=String(run.filter(x=>x.ok).length)});next()};im.onerror=next;im.src=`immagini/${String(o.k+1).padStart(3,'0')}.webp`};
-  for(let i=0;i<8;i++)next();
+  const pk=[...Array(PACKS).keys()];for(let i=PACKS-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pk[i],pk[j]]=[pk[j],pk[i]]}
+  const use=pk.slice(0,USE),run=[],by={};for(let k=0;k<POOL;k++)if(use.includes(k%PACKS))run.push(by[k]={k,im:null,ok:false});IMGS=run;
+  let ready=0;
+  const fill=async d=>{for(const k in d){const o=by[k];if(!o||o.ok)continue;const im=new Image();im.src='data:image/webp;base64,'+d[k];try{await im.decode()}catch(e){if(!im.naturalWidth)continue}o.im=im;o.ok=true;if(IMGS===run)slab.dataset.ready=String(++ready)}};
+  self.SOS_IMG=fill;
+  const next=()=>{if(!use.length||IMGS!==run)return;const s=document.createElement('script');s.async=true;s.src=`immagini/pacchi/${String(use.pop()+1).padStart(2,'0')}.js`;s.onload=s.onerror=()=>{s.remove();next()};document.head.append(s)};
+  next();next();next();
 }
 /* Il segno vivo: un quadrato di 3×3 celle del nostro alfabeto, nove celle in nove colori. A riposo dice S·O·S una lettera alla volta,
    si sposta, sobbalza, dorme. Mentre tieni premuto le otto celle intorno si accendono una dopo l'altra. */
@@ -1072,7 +1074,7 @@ function draw(now){
       const run=clamp(e/TOTAL,0,1),end=clamp((e-TOTAL-REL)/360,0,1),open=clamp(e/900,0,1),tw=t*2.4,hue=HUES[Math.max(0,ONS.filter(([a0])=>e>=a0).length-1)%9];
       const cx=.5*w,cy=(.46+(oy-.46)*smooth(TOTAL-1500,TOTAL,e))*h,K=w/IW*(1.02+.16*run),R=IR*K;
       // L'immagine di questo momento (o, se non è ancora arrivata, l'ultima arrivata prima)
-      let i=0;while(i<CUTS.length-1&&CUTS[i+1]<=e)i++;let j=Math.min(i,IMGS.length-1);while(j>=0&&!IMGS[j].ok)j--;
+      let i=0;while(i<CUTS.length-1&&CUTS[i+1]<=e)i++;let j=Math.round(i*(IMGS.length-1)/(CUTS.length-1));while(j>=0&&!IMGS[j].ok)j--;
       if(j>=0){mx.globalAlpha=shown.size?1-Math.exp(-dt/MIX):1;mx.drawImage(IMGS[j].im,0,0,IW,IH);shown.add(IMGS[j].k);slab.dataset.img=String(shown.size)}
       if(end<1){
         const k=end>0?(1-end)*(1-end):open*open*(3-2*open);

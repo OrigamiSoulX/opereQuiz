@@ -140,6 +140,9 @@ e modificare, ma l'autore va citato (l'elenco lo fa, e va portato anche nei mate
 | Wellcome Collection | 43 | cellule, pollini, virus, occhi | 41 CC BY 4.0, 1 CC0, 1 pubblico dominio |
 | Library of Congress | 32 | fotografie storiche: lavoro, fabbriche, guerra, rovine | raccolte FSA/OWI, Detroit Publishing, Bain, Matson: pubblico dominio o senza restrizioni note |
 
+Online servono solo i 24 pacchetti di `immagini/pacchi/`, preparati da `dati/impacchetta.py`: a ogni grido se
+ne scaricano 8, circa 4 MB. I file `.webp` singoli servono per guardare e cambiare le immagini.
+
 L'ordine del racconto: il microscopico, l'acqua, i fiori, la terra, i piccoli animali, gli animali, gli
 oggetti, la storia, le macchine, la Terra da lontano, i mondi, il profondo.
 
