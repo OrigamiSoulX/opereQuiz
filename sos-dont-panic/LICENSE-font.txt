@@ -1,4 +1,15 @@
-Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+I caratteri dell'opera.
+
+Major Mono Display (caratteri/major-mono.woff2)
+Copyright 2018 The Major Mono Project Authors (https://github.com/googlefonts/majormono)
+
+Kode Mono (caratteri/kode-mono.woff2)
+Copyright 2023 The Kode Mono Project Authors (https://github.com/isaozler/kode-mono)
+
+SOS Onda (caratteri/SOS-Onda.ttf, caratteri/sos-onda.woff2)
+Font originale di quest'opera, costruito da dati/font_onda.py. La licenza è da decidere: per ora tutti i diritti sono riservati.
+
+La licenza che segue vale per Major Mono Display e Kode Mono.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

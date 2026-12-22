@@ -1,9 +1,8 @@
-# Prepara le foto della trasmissione: allineate sul cerchio, colorate, nitide fino ai bordi, chiare, tutte con la stessa luce.
+# Prepara le foto della trasmissione: allineate sul cerchio, nitide fino ai bordi, chiare. Nessun filtro colore: si tocca solo la luce.
 # Serve scelte.json (percorsi degli originali e posizione del cerchio): gli originali non sono nel repository, pesano troppo.
-# Uso: Q=46 T=.38 SG=26 F1=.8 F2=.78 python3 luce.py <cartella> 1
+# Uso: Q=48 T=.40 SG=34 F1=.45 python3 luce.py <cartella> 1
 import cv2,json,numpy as np,os,sys,concurrent.futures as cf
 cv2.setNumThreads(1)
-HUES=[200,165,110,52,28,0,318,272,228]
 lin=lambda v:np.where(v<=.04045,v/12.92,((v+.055)/1.055)**2.4)
 srgb=lambda v:np.where(v<=.0031308,v*12.92,1.055*np.clip(v,0,None)**(1/2.4)-.055)
 ss=lambda a,b,v:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))
@@ -35,23 +34,17 @@ def one(a):
     # dove la foto finisce continua a specchio: resta nitida fino ai bordi
     M=np.float32([[k,0,CX-cx*k],[0,k,CY-cy*k]]);b=max(3,int(.04*min(h,w)));G=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY)
     liscio=max(G[:b].std(),G[-b:].std(),G[:,:b].std(),G[:,-b:].std())<.09
-    if liscio:                                                           # sfondo liscio (cielo, muro, vuoto): continua com'è
-        o=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC);m=cv2.warpAffine(np.ones((h,w),np.float32),M,(W,H));m=cv2.erode((m>.99).astype(np.float32),np.ones((7,7)),borderValue=1);m=cv2.GaussianBlur(m,(0,0),4)*(m>0);o=fill(o,m)
+    if liscio:                                                           # sfondo liscio (cielo, muro, vuoto): continua dal bordo
+        o=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE);m=cv2.warpAffine(np.ones((h,w),np.float32),M,(W,H))
+        m=cv2.GaussianBlur(cv2.erode((m>.99).astype(np.float32),np.ones((9,9)),borderValue=1),(0,0),3)*(m>0);o=np.clip(o,0,1);o=o*m[...,None]+cv2.GaussianBlur(o,(0,0),22,borderType=cv2.BORDER_REPLICATE)*(1-m[...,None])
     else:o=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101)
     o=np.clip(o,0,1)
-    mx=o.max(2);mn=o.min(2);q=((mx-mn)/(mx+.02))*(mx>.08);disc=DD<R;sat=float(max(q[disc].mean(),q[DD<R*1.6].mean()))
-    g=float(1-np.clip((sat-.09)/.14,0,1));hu=HUES[int(n/N*27)%9]
-    y=(o@K3)[...,None];duo=hsl(hu+45,1,.13)*(1-y)**1.5+hsl(hu,1,.52)*y*1.25+y**3*.55
-    o=o*(1-g*.92)+duo*g*.92;Y=(o@K3)[...,None];o=np.clip(Y+(o-Y)*(1.5 if g<.5 else 1.05),0,1)
-    # luce. 1: la porto su senza toccare il dettaglio  2: dove è nero metto luce colorata  3: pareggio
-    L=lin(o);Yl=L@KL;low=cv2.GaussianBlur(Yl,(0,0),SG)
-    gain=np.clip((TG/(low+.01))**F1,.35,5.);L=L*gain[...,None]
-    Yl=L@KL;Y2=np.where(Yl>.5,.5+.5*(1-np.exp(-(Yl-.5)/.5)),Yl);L=L*(Y2/np.maximum(Yl,1e-4))[...,None]
-    c=hsl(hu+(20 if g>.5 else 0),1,.6);c=lin(c);c=c/(c@KL)
-    for _ in range(2):
-        L=np.clip(L,0,1);e=(TG-cv2.GaussianBlur(L@KL,(0,0),SG))*F2
-        L=np.where(e[...,None]>0,L+np.maximum(e,0)[...,None]*(.8*c+.2),L*(1+np.minimum(e,0)/TG)[...,None])
-    o=srgb(np.clip(L,0,1));o=np.clip(o+.5*(o-cv2.GaussianBlur(o,(0,0),1.1)),0,1)
+    # Nessun filtro colore: chi è a colori resta com'era, chi è in bianco e nero resta in bianco e nero.
+    # Tocco solo la luce, uguale sui tre canali: schiarisco le foto buie e pareggio un poco le zone
+    L=lin(o);Yl=L@KL;low=cv2.GaussianBlur(Yl,(0,0),SG*1.6)
+    gain=(1+(np.clip((T/(low+.02))**F1,.5,4.)-1)*np.clip(low/.03,0,1))*np.clip((T/(Yl.mean()+.02))**.35,.6,2.2);L=L*gain[...,None]
+    Yl=L@KL;m=np.maximum(L.max(2),Yl);S2=np.where(m>.6,.6+.4*(1-np.exp(-(m-.6)/.4)),m);L=L*(S2/np.maximum(m,1e-4))[...,None]
+    o=srgb(np.clip(L,0,1));o=np.clip(o+.4*(o-cv2.GaussianBlur(o,(0,0),1.1)),0,1)
     p=f'{out}/{n+1:03d}.webp';cv2.imwrite(p,(o*255+.5).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,Q]);return p
 if __name__=='__main__':
     S=json.load(open('scelte.json'));out=sys.argv[1];step=int(sys.argv[2]);os.makedirs(out,exist_ok=True)

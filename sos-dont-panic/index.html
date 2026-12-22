@@ -11,7 +11,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-@font-face{font-family:"Space Grotesk";src:url("space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
+/* Tre caratteri: Major Mono per la voce (piene come monoliti, sottili come orbite), Kode Mono per le righe piccole, SOS Onda per la lingua di onde */
+@font-face{font-family:"Major Mono";src:url("caratteri/major-mono.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Kode Mono";src:url("caratteri/kode-mono.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"SOS Onda";src:url("caratteri/sos-onda.woff2") format("woff2");font-display:block}
 :root{
   /* Scheda di stile. Un materiale: il nero. Una luce: il colore.
      Nove colori, un giro intero della ruota: dal blu del mare al rosso delle ferite, fino all'indaco dello spazio.
@@ -24,10 +27,10 @@
   --dim:#a9a59d;      /* testo secondario */
   --warm:#ffcf8f;     /* ambra: la Terra, Don't Panic */
   --cold:#b6c6ff;     /* azzurro-viola: ciò che è lontano */
-  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --body:var(--display);
+  --display:"Major Mono",ui-monospace,Menlo,Consolas,monospace;
+  --body:"Kode Mono",ui-monospace,Menlo,Consolas,monospace;
   --h:28;
-  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --mono:var(--body);
 }
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -38,58 +41,63 @@ button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px soli
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 #stage{position:fixed;inset:0;display:grid;place-items:center}
-#slab{position:relative;height:86%;aspect-ratio:4/9;background:var(--slab);border-radius:6px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 30px 80px rgb(0 0 0/.7);--m:0;--b:.3}
+#slab{position:relative;height:86%;aspect-ratio:4/9;background:var(--slab);border-radius:6px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 30px 80px rgb(0 0 0/.7);--m:0}
 @media (max-width:600px),(max-aspect-ratio:3/5){#slab{height:100%;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}}
 #gl,#hud{position:absolute;inset:0;width:100%;height:100%}
 /* Le transizioni tra una scena e l'altra: una goccia che si apre o si chiude, sopra tutto */
 #wipe{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
-/* L'alfabeto di onde: ogni lettera è una goccia che vibra, con un'onda per ogni bit acceso */
-.g{display:inline-block;width:.74em;height:.74em;margin:0 .1em;vertical-align:-.02em;background:currentColor;-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
-/* La tastiera è un occhio: lo disegna il canvas */
+/* La decifrazione: la lettera vera tiene il suo posto, invisibile; sopra, un segno della lingua di onde cambia finché non si capisce.
+   Una parola intera nasce come un segno solo, poi si apre nelle sue lettere */
+.x{position:relative;color:transparent;text-shadow:none;-webkit-text-stroke:0}
+.x::before{content:attr(data-g);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:.95em/1 "SOS Onda";font-feature-settings:"calt" 0;letter-spacing:0;color:var(--c);text-shadow:0 0 .5em var(--c)}
+.w{position:relative;display:inline-block;white-space:nowrap}
+.w::after{content:attr(data-w);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:min(3.2em,96px)/1 "SOS Onda";letter-spacing:0;color:var(--c);opacity:0;transition:opacity .4s,transform .6s;pointer-events:none}
+.w.sig::after{opacity:1}.w:not(.sig)::after{transform:translate(-50%,-50%) scale(1.7)}
+/* La tastiera è un buco nero: lo disegna il canvas */
 #kb,#kbw{position:absolute;z-index:2;left:2%;right:2%;width:96%;top:28%;height:44%;display:none;touch-action:none}
 #kbw{pointer-events:none}
 #slab[data-state=compose] #kb:not([hidden]),#slab[data-state=compose] #kbw:not([hidden]){display:block}
-#slab::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px hsl(var(--h) 100% 78%/.6),inset 0 0 34px hsl(var(--h) 100% 60%/.3);opacity:var(--b)}
 
-#bar{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));transition:opacity .6s}
-#bar strong{font:500 12px/1 var(--mono);letter-spacing:.3em;color:var(--dim)}
-#bar span{flex:1}
 /* I comandi sono parole piccole, senza cornice: il congegno non ha bottoni */
 .txt{background:none;border:0;color:var(--dim);padding:0 8px;font:11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .txt:hover,.txt:focus-visible{color:var(--ink)}
 #hint,#tools,#composer{position:absolute;z-index:2;left:8%;right:8%;display:none}
-#hint{top:70%;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s}
+#hint{top:65%;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s}
 #hint.show{opacity:1}
-#hint b{font:400 11px/1.4 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-#tools{bottom:calc(30px + env(safe-area-inset-bottom));justify-content:space-between}
-#tools #info{margin-left:auto}
+#hint b{font:400 17px/1.4 var(--display);letter-spacing:.06em;color:var(--ink);-webkit-text-stroke:.3px}
+#tools{bottom:calc(26px + env(safe-area-inset-bottom));justify-content:space-between;left:4%;right:4%}
 #note{position:absolute;z-index:2;left:4%;right:4%;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font:10px/1.3 var(--mono);letter-spacing:.06em;color:rgb(169 165 157/.75);pointer-events:none;transition:opacity .6s}
-#composer{top:max(12%,70px);gap:10px}
-textarea{width:100%;font:21px/1.4 var(--body);color:#fff;background:none;border:0;border-radius:0;padding:6px 0;resize:none;overflow:hidden;text-align:center;text-shadow:0 0 10px #000,0 0 3px #000;caret-color:var(--warm);user-select:text;-webkit-user-select:text}
-textarea::placeholder{color:rgb(244 242 238/.5)}
+#composer{top:max(9%,44px)}
+/* Il campo vero è trasparente: si vede solo il cursore. Le lettere le disegna #dec, sopra, mentre si decifrano */
+textarea,#dec{width:100%;margin:0;font:23px/1.4 var(--display);background:none;border:0;border-radius:0;padding:6px 0;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;letter-spacing:0}
+textarea{display:block;color:transparent;resize:none;overflow:hidden;caret-color:var(--warm);user-select:text;-webkit-user-select:text}
+textarea::selection{background:hsl(var(--h) 100% 60%/.35);color:transparent}
+#dec{position:absolute;inset:0 0 auto;pointer-events:none;color:#fff;-webkit-text-stroke:.35px;text-shadow:0 0 12px hsl(var(--h) 100% 70%/.55)}
 textarea:focus-visible{outline:none}
 /* Le frasi stanno al centro, una alla volta, e poi svaniscono */
 #poem{position:absolute;z-index:2;left:9%;right:9%;top:56%;transform:translateY(-50%);display:grid;gap:12px;justify-items:center;text-align:center;pointer-events:none}
 #poemLine,#poemBig{opacity:0;transition:opacity 1.3s;text-shadow:0 0 14px #000,0 0 5px #000,0 0 2px #000}
 #poemLine.show,#poemBig.show{opacity:1}
-#poemLine{font-size:17px;line-height:1.5;color:var(--ink);text-wrap:balance;min-height:1.5em}
-#poemBig{font:500 clamp(26px,9vw,46px)/1.12 var(--display);letter-spacing:.1em;color:var(--warm);text-wrap:balance;transition:opacity 1.3s,color .6s}
+#poemBig.t{font-size:clamp(44px,15vw,74px);line-height:1.04}
+#slab[data-state=readout] #poem{top:69%}
+#poemLine{font-size:16px;line-height:1.55;color:var(--ink);text-wrap:balance;min-height:1.5em}
+#poemBig{font:clamp(28px,10vw,50px)/1.1 var(--display);letter-spacing:0;-webkit-text-stroke:.5px;color:var(--warm);text-wrap:balance;transition:opacity 1.3s,color .6s}
 #after{position:absolute;z-index:2;left:5%;right:5%;bottom:calc(30px + env(safe-area-inset-bottom));display:none;justify-content:space-between;opacity:0;transition:opacity 1.6s}
 #after.show{opacity:1}
 #slab[data-state=readout] #after{display:flex}
 #slab[data-state=idle] #hint{display:grid}
 #slab[data-state=idle] #tools{display:flex}
 #slab[data-state=compose] #composer{display:grid}
-#slab[data-state=transmit] #note,#slab[data-state=journey] #note,#slab[data-state=transmit] #bar,#slab[data-state=journey] #bar{opacity:0;pointer-events:none}
+#slab[data-state=transmit] #note,#slab[data-state=journey] #note,#slab[data-state=compose] #note{opacity:0;pointer-events:none}
 
-/* La soglia: un avviso breve e una scelta. Il tocco qui è anche quello che permette al telefono di accendere la torcia */
-#gate{position:absolute;z-index:6;inset:0;background:#000;display:grid;align-content:center;justify-items:center;gap:14px;padding:8% 10%;text-align:center;transition:opacity .7s}
-#gate.off{opacity:0;pointer-events:none}
-#gate[hidden]{display:none}
-#gate p{max-width:21em;text-wrap:balance}
-#gateWarn{font-size:19px;line-height:1.45;color:var(--ink)}
-#gateTip,#gateCam{font-size:14px;line-height:1.5;color:var(--dim)}
-.big{background:none;border:0;color:#fff;font:500 26px/1.2 var(--display);letter-spacing:.02em;padding:18px 26px;margin-top:20px;text-shadow:0 0 26px hsl(var(--h) 100% 65%),0 0 60px hsl(var(--h) 100% 55%)}
+/* L'avviso sulla luce: nessun bottone da accettare. Resta sotto la bolla finché non si entra */
+#gate{position:absolute;z-index:2;left:7%;right:7%;bottom:calc(78px + env(safe-area-inset-bottom));display:none;justify-items:center;text-align:center;transition:opacity .5s}
+#slab[data-state=idle] #gate{display:grid}
+#gate,#tools,#note{transition:opacity .35s}
+#slab.held :is(#gate,#tools,#note){opacity:0}
+#gate p{font-size:13px;line-height:1.5;color:var(--ink);max-width:27em;text-wrap:balance;pointer-events:none}
+#gate #gateCam{color:var(--dim)}
+#gateCalm{color:var(--ink);text-decoration:underline;text-decoration-color:rgb(255 255 255/.35);text-underline-offset:5px}
 #kbHint{position:absolute;z-index:2;left:4%;right:4%;bottom:calc(26px + env(safe-area-inset-bottom));white-space:nowrap;text-align:center;font:11px/1.3 var(--mono);color:var(--ink);opacity:0;transition:opacity .8s;pointer-events:none;display:none}
 #kbHint.show{opacity:.85}
 #slab[data-state=compose] #kbHint{display:block}
@@ -101,7 +109,7 @@ textarea:focus-visible{outline:none}
 #cert[hidden]{display:none}
 #cert img{width:100%;max-width:520px;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 #cert div{display:flex;gap:22px}
-#about h2{font-size:22px;font-weight:500;text-wrap:balance}
+#about h2{font:22px/1.3 var(--display);-webkit-text-stroke:.4px;text-wrap:balance}
 #about p{font-size:15px;line-height:1.5;color:var(--ink);max-width:34em}
 #about button{align-self:flex-start;margin-top:6px}
 
@@ -109,7 +117,7 @@ textarea:focus-visible{outline:none}
   textarea{font-size:17px}
   #composer{top:54px}
   #kbHint{font-size:9px}
-  #gate{gap:8px}#gateWarn{font-size:17px}
+  #gate{bottom:66px}#gate p{font-size:11.5px;line-height:1.4}#hint{top:62%}#hint b{font-size:14px}
   #note{font-size:9px;letter-spacing:0;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -121,10 +129,9 @@ textarea:focus-visible{outline:none}
   <canvas id="gl" aria-hidden="true"></canvas>
   <canvas id="hud" aria-hidden="true"></canvas>
 
-  <header id="bar"><strong>S.O.S.</strong><span></span><button id="lang" class="txt" type="button">EN</button></header>
-
   <p id="hint"><b id="hintMain"></b></p>
   <div id="tools">
+    <button id="lang" class="txt" type="button">EN</button>
     <button id="torch" class="txt" type="button" hidden></button>
     <button id="info" class="txt" type="button">?</button>
   </div>
@@ -132,6 +139,7 @@ textarea:focus-visible{outline:none}
   <form id="composer">
     <label for="cry" id="cryLabel" class="sr"></label>
     <textarea id="cry" maxlength="140" rows="1" autocomplete="off" inputmode="none" autocapitalize="sentences" spellcheck="false"></textarea>
+    <div id="dec" aria-hidden="true"></div>
   </form>
 
   <canvas id="kbw" aria-hidden="true"></canvas>
@@ -147,13 +155,7 @@ textarea:focus-visible{outline:none}
   <p id="status" class="sr" aria-live="polite"></p>
   <canvas id="wipe" aria-hidden="true"></canvas>
 
-  <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateWarn">
-    <p id="gateWarn"></p><p id="gateTip"></p>
-    <button id="gateGo" class="big" type="button"></button>
-    <button id="gateDark" class="txt" type="button" hidden></button>
-    <button id="gateCalm" class="txt" type="button"></button>
-    <p id="gateCam" hidden></p>
-  </div>
+  <div id="gate"><p id="gateWarn"></p><p id="gateCam" hidden></p><button id="gateCalm" class="txt" type="button"></button></div>
 
   <div id="cert" role="dialog" aria-modal="true" hidden><img id="certImg" alt=""><div><button id="certSave" class="txt" type="button"></button><button id="certClose" class="txt" type="button"></button></div></div>
 
@@ -171,7 +173,7 @@ textarea:focus-visible{outline:none}
 /* ---------- Testi: italiano e inglese semplice ---------- */
 const T={
 it:{
-  hint:"Tieni premuto il monolite",label:"Il tuo grido d'aiuto all'universo",
+  hint:"Tieni premuto",label:"Il tuo grido d'aiuto all'universo",
   again:"Un altro grido",badge:"Attestato",save:"Salva",
   far:y=>`Nel ${y} sarà lontano quanto Proxima Centauri.`,
   back:y=>`Una risposta da lì non può arrivare prima del ${y}.`,
@@ -180,9 +182,8 @@ it:{
   note:"Prototipo · nulla viene ancora trasmesso nello spazio",
   cry:"grido",you:"tu sei qui",ly:"a.l.",
   rings:["Luna","Sole","orbita di Nettuno","1 giorno luce","1 anno luce","100 anni luce"],
-  gWarn:"Luce molto forte e immagini veloci. Se soffri di epilessia o la luce ti dà fastidio, scegli la versione calma.",gTip:"Alza al massimo la luminosità del telefono.",
-  gTorch:"Entra con la torcia",gGo:"Entra",gDark:"Entra senza torcia",gCalm:"Versione calma",gCam:"Per accendere la torcia il telefono chiede la fotocamera. L'opera non riprende e non salva nulla.",
-  eye:"Tocca l'occhio: spazio. Tienilo premuto: lancia.",
+  gWarn:"Luce molto forte e immagini veloci. Se sei fotosensibile o soffri di epilessia, scegli la versione calma.",gCalm:"Versione calma",gCalmOn:"Versione calma: sì",gCam:"Il telefono chiede la fotocamera: serve solo per la torcia. L'opera non riprende nulla.",
+  eye:"Tocca il buco nero: spazio. Tienilo premuto: lancia.",
   torchOn:"Torcia: sì",torchOff:"Torcia: no",noTorch:"Qui la torcia non si può usare. Lampeggia lo schermo.",
   info:"Informazioni",close:"Chiudi",
   aria:"Monolite. Tieni premuto per svegliarlo. Con la tastiera: Invio.",
@@ -190,20 +191,20 @@ it:{
   b1:"Un grido d'aiuto è partito da questo telefono",b2:(c,b)=>`${c} caratteri · ${b} bit · come luce, suono e vibrazione`,
   b3:"Prototipo: il grido non è stato trasmesso nello spazio con un'antenna.",
   about:[
-    "Il telefono è il monolite. Tienilo premuto: si apre un occhio. Dentro ci sono le vocali, fuori le consonanti in ordine alfabetico. Tocca la pupilla per lo spazio, tienila premuta per lanciare il grido.",
+    "Il telefono è il monolite. Tieni premuta la bolla: si apre un buco nero. Intorno girano le lettere: dentro le vocali, fuori le consonanti in ordine alfabetico. Tocca il centro per lo spazio, tienilo premuto per lanciare il grido.",
     "Questo è un prototipo. Il telefono trasmette S.O.S. con luce, suono e vibrazione. Nessun messaggio viene ancora inviato nello spazio con un'antenna. Anche l'attestato finale lo dice.",
-    "Ogni lettera ha un colore. È il colore della sua cellula nell'occhio e del suo arco nel cerchio del grido, che si allarga alla velocità della luce.",
-    "I punti sono 109.400 stelle vere del catalogo HYG, ognuna alla sua posizione e alla sua distanza. I loro colori sono quelli veri, resi più vivi.",
+    "Ogni lettera ha un colore. È il colore della sua luce intorno al buco nero e del suo arco nel cerchio del grido, che si allarga alla velocità della luce.",
+    "I punti sono 109.400 stelle vere del catalogo HYG, ognuna alla sua posizione e alla sua distanza. I loro colori sono quelli veri, resi più vivi. Pianeti e nebulose sono foto della NASA fatte di particelle: la distanza è vera, la grandezza no, altrimenti non si vedrebbero. I pianeti sono circa dove si trovano oggi. Il buco nero è calcolato, non fotografato. La Via Lattea alla fine è un modello: nessuno l'ha mai vista da fuori.",
     "Quello che scrivi resta solo su questo telefono. Non viene inviato a nessuno.",
-    "La scrittura aliena è nostra. Ogni lettera è una goccia che vibra: ha un'onda per ogni bit acceso, fino a otto. Una frase non è una fila: le gocce stanno una dentro l'altra.",
-    "Attenzione: durante la trasmissione lo schermo è molto luminoso e le immagini cambiano fino a 12 volte al secondo. Il segnale lampeggia due volte al secondo. Se sei sensibile alle luci, scegli la «Versione calma» all'inizio, o attiva «Riduci movimento» sul telefono: niente lampi e niente immagini veloci.",
+    "La scrittura aliena è nostra, ed è un vero carattere: si chiama SOS Onda. Ogni lettera è un piccolo sistema solare. Il bordo ha un'onda per ogni bit acceso, e sull'orbita c'è un pianeta per ogni bit acceso. Una parola è un segno solo: le orbite stanno una dentro l'altra.",
+    "Attenzione: durante la trasmissione lo schermo è molto luminoso e le immagini cambiano fino a 12 volte al secondo. Il segnale lampeggia due volte al secondo. Se sei sensibile alle luci, tocca «Versione calma» all'inizio, o attiva «Riduci movimento» sul telefono: niente lampi e niente immagini veloci.",
     "Torcia: il browser la accende solo con il permesso della fotocamera. L'opera non guarda, non riprende e non salva nulla.",
-    "Immagini: 657, da NASA, Cleveland Museum of Art, iNaturalist, Library of Congress e Wellcome Collection (in parte CC BY 4.0). Sono state ritagliate e colorate dall'opera. A ogni grido ne vedi circa centocinquanta, dal microbo alla galassia: cambia tutto, il cerchio resta. Suoni: due sonificazioni di NASA/CXC/SAO (K. Arcand) e SYSTEM Sounds (M. Russo, A. Santaguida). Parole proposte: FrequencyWords, CC BY-SA 4.0.",
+    "Immagini: 657, da NASA, Cleveland Museum of Art, iNaturalist, Library of Congress e Wellcome Collection (in parte CC BY 4.0). Sono state ritagliate e schiarite dall'opera. I colori sono quelli delle foto. A ogni grido ne vedi circa centocinquanta, dal microbo alla galassia: cambia tutto, il cerchio resta. Suoni: due sonificazioni di NASA/CXC/SAO (K. Arcand) e SYSTEM Sounds (M. Russo, A. Santaguida). Parole proposte: FrequencyWords, CC BY-SA 4.0.",
     "Le possibilità alla fine: tra 0,4% e 47% che nella galassia ci sia un'altra civiltà che si può rilevare. Lo ricaviamo da uno studio di Sandberg, Drexler e Ord (Università di Oxford, 2018), che calcola la possibilità opposta: essere soli. Che qualcuno senta proprio questo grido non lo ha calcolato nessuno. «Quasi 0» è un nostro giudizio: la luce di un telefono si disperde subito.",
     "Meglio al buio, con il volume alto."
   ]},
 en:{
-  hint:"Press and hold the monolith",label:"Your cry for help to the universe",
+  hint:"Press and hold",label:"Your cry for help to the universe",
   again:"Another cry",badge:"Certificate",save:"Save",
   far:y=>`In ${y} it will be as far away as Proxima Centauri.`,
   back:y=>`An answer from there cannot arrive before ${y}.`,
@@ -212,9 +213,8 @@ en:{
   note:"Prototype · nothing is sent into space yet",
   cry:"cry",you:"you are here",ly:"ly",
   rings:["Moon","Sun","orbit of Neptune","1 light day","1 light year","100 light years"],
-  gWarn:"Very strong light and fast pictures. If you have epilepsy, or if light hurts you, choose the calm version.",gTip:"Turn your phone brightness up to the maximum.",
-  gTorch:"Enter with the torch",gGo:"Enter",gDark:"Enter without the torch",gCalm:"Calm version",gCam:"To turn on the torch, your phone asks for the camera. The work does not film or save anything.",
-  eye:"Tap the eye: space. Press and hold it: launch.",
+  gWarn:"Very strong light and fast pictures. If you are sensitive to light or have epilepsy, choose the calm version.",gCalm:"Calm version",gCalmOn:"Calm version: on",gCam:"Your phone asks for the camera: it is only for the torch. The work does not film anything.",
+  eye:"Tap the black hole: space. Hold it: launch.",
   torchOn:"Torch: on",torchOff:"Torch: off",noTorch:"The torch cannot be used here. The screen flashes instead.",
   info:"About",close:"Close",
   aria:"Monolith. Press and hold to wake it. With a keyboard: Enter.",
@@ -222,15 +222,15 @@ en:{
   b1:"A cry for help left this phone",b2:(c,b)=>`${c} characters · ${b} bits · as light, sound and vibration`,
   b3:"Prototype: the cry was not sent into space with an antenna.",
   about:[
-    "The phone is the monolith. Press and hold it: an eye opens. The vowels are inside, the consonants are outside in alphabetical order. Tap the pupil for a space, press and hold it to launch your cry.",
+    "The phone is the monolith. Press and hold the bubble: a black hole opens. The letters turn around it: the vowels are inside, the consonants are outside in alphabetical order. Tap the centre for a space, press and hold it to launch your cry.",
     "This is a prototype. The phone sends S.O.S. with light, sound and vibration. No message is sent into space with an antenna yet. The certificate at the end says this too.",
-    "Each letter has a colour. It is the colour of its cell in the eye and of its arc in the circle of the cry, which grows at the speed of light.",
-    "The dots are 109,400 real stars from the HYG catalogue, each one at its real position and distance. Their colours are the real ones, made stronger.",
+    "Each letter has a colour. It is the colour of its light around the black hole and of its arc in the circle of the cry, which grows at the speed of light.",
+    "The dots are 109,400 real stars from the HYG catalogue, each one at its real position and distance. Their colours are the real ones, made stronger. Planets and nebulae are NASA photos made of particles: the distance is real, the size is not, or you could not see them. The planets are about where they are today. The black hole is calculated, not photographed. The Milky Way at the end is a model: no one has ever seen it from outside.",
     "Your words stay only on this phone. They are not sent to anyone.",
-    "The alien writing is ours. Each letter is a drop that vibrates: it has one wave for each bit that is on, up to eight. A sentence is not a line: the drops sit one inside the other.",
-    "Warning: during the transmission the screen is very bright and the pictures change up to 12 times per second. The signal flashes two times per second. If light is a problem for you, choose the “Calm version” at the start, or turn on “Reduce motion” on your phone: no flashes and no fast pictures.",
+    "The alien writing is ours, and it is a real font: its name is SOS Onda. Each letter is a small solar system. Its edge has one wave for each bit that is on, and its orbit has one planet for each bit that is on. A word is one single sign: the orbits sit one inside the other.",
+    "Warning: during the transmission the screen is very bright and the pictures change up to 12 times per second. The signal flashes two times per second. If light is a problem for you, tap “Calm version” at the start, or turn on “Reduce motion” on your phone: no flashes and no fast pictures.",
     "Torch: the browser turns it on only with the camera permission. The work does not look, film or save anything.",
-    "Pictures: 657, from NASA, Cleveland Museum of Art, iNaturalist, Library of Congress and Wellcome Collection (some are CC BY 4.0). The work crops and colours them. Each cry shows you about one hundred and fifty, from microbe to galaxy: everything changes, the circle stays. Sounds: two sonifications by NASA/CXC/SAO (K. Arcand) and SYSTEM Sounds (M. Russo, A. Santaguida). Word suggestions: FrequencyWords, CC BY-SA 4.0.",
+    "Pictures: 657, from NASA, Cleveland Museum of Art, iNaturalist, Library of Congress and Wellcome Collection (some are CC BY 4.0). The work crops them and makes them brighter. The colours are the ones in the photos. Each cry shows you about one hundred and fifty, from microbe to galaxy: everything changes, the circle stays. Sounds: two sonifications by NASA/CXC/SAO (K. Arcand) and SYSTEM Sounds (M. Russo, A. Santaguida). Word suggestions: FrequencyWords, CC BY-SA 4.0.",
     "The chances at the end: between 0.4% and 47% that our galaxy has another civilization that can be detected. We take this from a study by Sandberg, Drexler and Ord (University of Oxford, 2018), which gives the opposite chance: that we are alone. Nobody has calculated the chance that someone hears this cry. “Almost 0” is our own judgement: the light of a phone fades very soon.",
     "Best in the dark, with the volume up."
   ]}
@@ -297,7 +297,7 @@ const NAMED=[
 ];
 // Distanze di riferimento: [secondi luce]
 const RINGS=[384400/C,AU_S,30.07*AU_S,86400,LY_S,100*LY_S];
-const LOG_MIN=Math.log10(1.5*LS_PC),LOG_START=Math.log10(3*LS_PC),LOG_HOME=Math.log10(4.3),LOG_MAX=Math.log10(320);
+const LOG_MIN=Math.log10(1.5*LS_PC),LOG_START=Math.log10(3*LS_PC),LOG_HOME=Math.log10(4.3),LOG_MAX=Math.log10(12500);   // si arriva a vedere tutta la Via Lattea
 
 /* I colori. Nove, un giro intero della ruota: mare, terra, animali, prime opere, arte e lavoro, ferite, Luna, Terra da lontano, pianeti.
    Sono i nove impulsi di S.O.S. */
@@ -351,27 +351,26 @@ const TICKS=[];
    Non segni tracciati da una mano: vibrazioni. Ogni lettera è una goccia che vibra. I suoi otto bit sono otto onde
    possibili intorno al bordo, da due a nove creste: dove il bit vale 1 l'onda c'è, dove vale 0 manca.
    Una frase non è una fila di lettere: le gocce stanno una dentro l'altra, come gli anelli di un albero. */
-const GLYPH={},WAVE=[.2,.17,.15,.13,.11,.06,.05,.05];
+const WAVE=[.2,.17,.15,.13,.11,.06,.05,.05];
 function radius(b,a,t=0){let r=1,n=0;for(let k=0;k<8;k++)if((b>>k)&1){r+=WAVE[k]*Math.cos((k+2)*a+k*1.9+t*(k%2?.5:-.4));n+=WAVE[k]*WAVE[k]}return r/(1+1.5*Math.sqrt(n))}
-function ringPath(c,b,x,y,R,t,mix,b2){c.beginPath();for(let i=0;i<=60;i++){const a=i/60*Math.PI*2,r=R*(mix==null?radius(b,a,t):radius(b,a,t)*(1-mix)+radius(b2,a,t)*mix),X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath()}
+function ringPath(c,b,x,y,R,t,rot){c.beginPath();for(let i=0;i<=60;i++){const a=i/60*Math.PI*2,r=R*radius(b,a+rot,t),X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath()}
 // Il grido intero: una sola forma, un anello per ogni byte, dal primo (al centro) all'ultimo (fuori)
-function cryForm(c,by,x,y,R,t,lw){const n=by.length;for(let i=0;i<n;i++){if(by[i]===32)continue;c.strokeStyle=hsl(hueOf(by[i]),100,68);c.lineWidth=lw;ringPath(c,by[i],x,y,R*(i+1)/n,t+i*.13);c.stroke()}}
-function glyph(b){
-  if(!GLYPH[b]){const f=(k,q)=>Array.from({length:40},(_,i)=>{const j=q?39-i:i,a=j/40*Math.PI*2,r=radius(b,a)*k;return`${i?'L':'M'}${(5+Math.cos(a)*r).toFixed(2)} ${(5+Math.sin(a)*r).toFixed(2)}`}).join('')+'z';
-    GLYPH[b]=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='${f(4.9)}${f(3.3,true)}M5 4.2a.8.8 0 1 0 .01 0z'/%3E%3C/svg%3E")`}
-  return GLYPH[b];
-}
-function glyphSpan(b){const g=document.createElement('span');g.className='g';g.style.setProperty('--g',glyph(b));g.style.color=hsl(hueOf(b),100,72);g.setAttribute('aria-hidden','true');return g}
-// Scrive un testo: prima nell'alfabeto di onde, poi le lettere si traducono una alla volta
+function cryForm(c,by,x,y,R,t,lw){const n=by.length;for(let i=0;i<n;i++){if(by[i]===32)continue;c.strokeStyle=hsl(hueOf(by[i]),100,68);c.lineWidth=lw;ringPath(c,by[i],x,y,R*(i+1)/n,t+i*.13,i*2.4);c.stroke()}}
+/* La decifrazione. Il testo vero è già al suo posto, ma non si vede. Prima ogni parola è un segno solo della lingua di onde.
+   Poi il segno si apre, le lettere cambiano segno molte volte e una dopo l'altra si capiscono. */
+const SIGNS='abcdefghijklmnopqrstuvwxyz0123456789àèìòù?!',sign=()=>SIGNS[Math.random()*SIGNS.length|0];
 function alien(el,text,anim){
   el.dataset.t=text;if(el.tagName==='BUTTON')el.setAttribute('aria-label',text);
   if(!anim||still.matches||!text){el.textContent=text;return}
-  const chars=[...text],live=()=>el.dataset.t===text&&el.isConnected;
-  el.textContent='';
-  const spans=chars.map(ch=>{if(ch===' ')return el.appendChild(document.createTextNode(' '));return el.appendChild(glyphSpan(enc.encode(ch)[0]))});
-  const step=Math.min(38,900/chars.length);
-  chars.forEach((ch,i)=>{if(ch!==' ')setTimeout(()=>{if(live()&&spans[i].parentNode===el)el.replaceChild(document.createTextNode(ch),spans[i])},420+i*step+120*hash(i+text.length))});
-  setTimeout(()=>{if(live())el.textContent=text},420+chars.length*step+260);
+  el.textContent='';const L=[],words=[];
+  text.split(/( )/).forEach(w=>{if(w===' '||!w){el.append(w);return}
+    const s=document.createElement('span');s.className='w sig';s.dataset.w=w;s.style.setProperty('--c',hsl(hueOf(enc.encode(w)[0]),100,72));words.push(s);
+    for(const ch of w){const x=document.createElement('span');x.className='x';x.textContent=ch;x.style.setProperty('--c',hsl(hueOf(enc.encode(ch)[0]),100,72));s.append(x);L.push(x)}el.append(s)});
+  const t0=performance.now(),A=620,step=Math.min(46,900/L.length),end=L.map((_,i)=>A+260+i*step+160*Math.random());
+  const id=setInterval(()=>{const e=performance.now()-t0;if(el.dataset.t!==text||!el.isConnected){clearInterval(id);return}
+    if(e<A)return;for(const w of words)w.classList.remove('sig');let left=0;
+    L.forEach((x,i)=>{if(!x)return;if(e>=end[i]){x.className='';L[i]=null}else{left++;x.dataset.g=sign()}});
+    if(!left){clearInterval(id);setTimeout(()=>{if(el.dataset.t===text)el.textContent=text},500)}},48);
 }
 let hintLang=null,hintTimer=0;
 function setState(s){
@@ -399,7 +398,8 @@ function audioStart(){
       noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     }
     if(ac.state==='suspended')ac.resume();
-    hum.gain.setTargetAtTime(.03,ac.currentTime,.8);
+    if(ac.state==='suspended')ac.resume().catch(()=>{});
+    hum.gain.setTargetAtTime(.03,ac.currentTime,.8);melody();
   }catch(e){ac=null}
 }
 // Una nota che scivola: il mattone di ogni verso
@@ -420,6 +420,33 @@ const voice={
   key(b){const st=[0,2,4,7,9][b%5]+12*((b>>5)%2);note(660*2**(st/12),660*2**(st/12),.045,.03)},
   mark(i){const f=880/1.32**i;note(f,f,1.1,.05,0,'sine');note(f/2,f/2,1.4,.04,0,'sine')}
 };
+/* La melodia dell'attesa. Mentre le immagini si caricano suona S.O.S. in Morse, ma piano e intonato: punto = nota breve,
+   linea = nota lunga. Mentre scrivi, le note sono le lettere del tuo grido. Più immagini arrivano, più il suono si apre. */
+let mel=null;
+function melody(){
+  if(!ac||mel)return;
+  const g=ac.createGain(),f=ac.createBiquadFilter(),d=ac.createDelay(1.5),fb=ac.createGain(),w=ac.createGain();
+  g.gain.value=0;f.type='lowpass';f.frequency.value=700;d.delayTime.value=.62;fb.gain.value=.48;w.gain.value=.6;
+  f.connect(g);f.connect(d);d.connect(fb);fb.connect(d);d.connect(w);w.connect(g);g.connect(master);
+  mel={g,f,next:0,i:0,k:0};setInterval(melTick,120);
+}
+const SCALA=[0,3,5,7,10,12,15,17,19,22],RIT=[1,1,1,0,3,3,3,0,1,1,1,0,0],BASE=[0,-4,-2,-5];
+function melTick(){
+  if(!ac||ac.state!=='running')return;
+  const on=(state==='idle'||state==='compose')&&!document.hidden,ready=Math.min(1,(+slab.dataset.ready||0)/180),now=ac.currentTime;
+  mel.g.gain.setTargetAtTime(on?.5:0,now,on?1.2:.35);mel.f.frequency.setTargetAtTime(700+2600*ready,now,.6);
+  if(!on){mel.next=0;return}
+  if(!mel.next)mel.next=now+.15;
+  while(mel.next<now+.3){
+    const u=RIT[mel.i%RIT.length],bar=Math.floor(mel.i/RIT.length),dur=u===3?.95:u===1?.36:.5;
+    if(u){
+      const b=state==='compose'&&bytes.length?bytes[mel.k++%bytes.length]:[7,3,5,9,4,8,2,6,1][mel.k++%9]*7+bar,n=SCALA[b%10]+BASE[bar%4],f0=220*2**(n/12);
+      for(const[m,v,ty]of[[1,.085,'sine'],[2.003,.028+.03*ready,'triangle'],[3.01,.012*ready,'sine']]){const o=ac.createOscillator(),q=ac.createGain(),t=mel.next;o.type=ty;o.frequency.value=f0*m;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(v,t+.03);q.gain.exponentialRampToValueAtTime(.0006,t+dur+1.1);o.connect(q);q.connect(mel.f);o.start(t);o.stop(t+dur+1.2)}
+      if(mel.i%RIT.length===0){const o=ac.createOscillator(),q=ac.createGain(),t=mel.next;o.frequency.value=110*2**(BASE[bar%4]/12);q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(.07,t+1.4);q.gain.linearRampToValueAtTime(0,t+6.5);o.connect(q);q.connect(mel.f);o.start(t);o.stop(t+6.6)}
+    }
+    mel.next+=dur;slab.dataset.note=String(++mel.i);
+  }
+}
 function holdToneStart(){
   if(!ac)return;
   const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
@@ -468,7 +495,7 @@ function hush(ms){for(const n in tracks)fade(n,0,ms)}
    Serve un sito HTTPS, un telefono e il permesso della fotocamera. Non guardo il nome del telefono:
    chiedo al browser se conosce la torcia. Se non c'è, resta lo schermo. */
 const torchEligible=!!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&navigator.mediaDevices.getSupportedConstraints&&navigator.mediaDevices.getSupportedConstraints().torch)&&matchMedia('(pointer: coarse)').matches;
-let torchOn=false,torchTrack=null;
+let torchOn=torchEligible,torchTrack=null;
 async function torchOpen(){
   const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});
   const t=s.getVideoTracks()[0],caps=t.getCapabilities?t.getCapabilities():{};
@@ -489,11 +516,11 @@ const fmt=n=>Math.floor(n).toLocaleString(loc());
 function words(anim){
   const t=T[lang];
   alien($('hintMain'),t.hint,anim&&state==='idle');
-  $('cryLabel').textContent=t.label;cry.placeholder=t.label;
+  $('cryLabel').textContent=t.label;
   alien($('again'),t.again,false);alien($('badge'),t.badge,false);
   $('note').textContent=t.note;
   alien($('torch'),torchOn?t.torchOn:t.torchOff,false);
-  $('gateWarn').textContent=t.gWarn;$('gateTip').textContent=t.gTip;$('gateCam').textContent=t.gCam;$('gateGo').textContent=torchEligible?t.gTorch:t.gGo;$('gateDark').textContent=t.gDark;$('gateCalm').textContent=t.gCalm;$('kbHint').textContent=t.eye;
+  $('gateWarn').textContent=t.gWarn;$('gateCam').textContent=t.gCam;$('gateCalm').textContent=calmPick?t.gCalmOn:t.gCalm;$('gateCalm').setAttribute('aria-pressed',calmPick);$('kbHint').textContent=t.eye;
   $('info').setAttribute('aria-label',t.info);$('closeAbout').textContent=t.close;$('certClose').textContent=t.close;$('certSave').textContent=t.save;
   $('lang').textContent=lang==='it'?'EN':'IT';$('lang').setAttribute('aria-label',lang==='it'?'English':'Italiano');
   slab.setAttribute('aria-label',t.aria);
@@ -501,7 +528,7 @@ function words(anim){
   document.documentElement.lang=lang;
 }
 // Una frase al centro: compare nell'alfabeto di onde, si traduce, resta un poco e svanisce
-function poem(id,text,ms,hue){const el=$(id);if(hue!=null)el.style.color=hsl(hue,100,74);alien(el,text,true);el.classList.add('show');later(()=>el.classList.remove('show'),ms)}
+function poem(id,text,ms,hue,big){const el=$(id);el.classList.toggle('t',!!big);if(hue!=null)el.style.color=hsl(hue,100,74);alien(el,text,true);el.classList.add('show');later(()=>el.classList.remove('show'),ms)}
 /* Il grido come dato: ogni carattere diventa i suoi byte, e ogni byte ha il colore della sua lettera */
 const enc=new TextEncoder();
 let bytes=new Uint8Array(0);
@@ -521,7 +548,7 @@ let hold=null,glow=0,gx=.5,gy=.5,ripples=[];
 let drag=null;
 function point(e){const r=slab.getBoundingClientRect();gx=(e.clientX-r.left)/r.width;gy=(e.clientY-r.top)/r.height}
 slab.addEventListener('pointerdown',e=>{
-  if(e.target.closest('button,textarea,#about,#cert,#gate'))return;
+  if(e.target.closest('button,textarea,#about,#cert'))return;
   audioStart();nudge();
   if(state==='readout'){drag=[e.clientX,e.clientY];try{slab.setPointerCapture(e.pointerId)}catch(_){}return}
   if(state!=='idle'||e.button)return;
@@ -542,21 +569,21 @@ function release(e){
   // Un tocco breve: un'onda parte dal dito
   if(short){B.tap=performance.now();ripples.push({t:B.tap,x:gx,y:gy});voice.startle();later(()=>voice.curious(),260);buzz(14)}
 }
-slab.addEventListener('pointerup',release);
+slab.addEventListener('pointerup',e=>{release(e);audioStart();fullscreen()});   // sul telefono suono e schermo intero partono solo quando il dito si alza
 slab.addEventListener('pointercancel',release);
 slab.addEventListener('contextmenu',e=>e.preventDefault());
-slab.addEventListener('keydown',e=>{if(e.target===slab&&state==='idle'&&$('gate').classList.contains('off')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();audioStart();nudge();gx=.5;gy=.5;wake()}});
+slab.addEventListener('keydown',e=>{if(e.target===slab&&state==='idle'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();audioStart();nudge();gx=.5;gy=.5;wake()}});
 
 function wake(){
-  hold=null;glow=1;startWipe(1,gx,gy,950);loadImages();
+  hold=null;glow=1;startWipe(1,.5,.5,900);loadImages();
   holdToneStop(true);voice.happy();buzz([30,50,30,50,90]);
   V.log=V.target=LOG_HOME;V.alpha=0;
-  setBytes('');kbLayer='abc';shift=true;cry.inputMode='none';$('kb').hidden=$('kbw').hidden=false;setState('compose');say(T[lang].stWake);layoutKb();fit();
+  setBytes('');decode();kbLayer='abc';shift=true;cry.inputMode='none';$('kb').hidden=$('kbw').hidden=false;setState('compose');say(T[lang].stWake);layoutKb();fit();
   try{cry.focus({preventScroll:true})}catch(e){}
 }
 function toIdle(){
   clearTimers();torchClose();lockOff();
-  cry.value='';pending=null;journey=null;
+  cry.value='';decode();pending=null;journey=null;
   for(const id of['poemLine','poemBig','after'])$(id).classList.remove('show');$('cert').hidden=true;
   setState('idle');hush(900);if(ac)hum.gain.setTargetAtTime(.03,ac.currentTime,.8);
 }
@@ -564,23 +591,41 @@ function toIdle(){
 function leave(){startWipe(-1,.5,oy,560,()=>{toIdle();startWipe(1,.5,.5,620)})}
 // Il riquadro del testo cresce con il grido; se il grido è lungo, le lettere si fanno un poco più piccole
 // Il testo sta tutto sopra l'occhio: se è lungo si rimpicciolisce quanto basta
+/* Mentre scrivi: ogni lettera nuova nasce nella lingua di onde, cambia segno molte volte e poi si capisce */
+const DEC={v:'',b:[],run:false},DEC_MS=760;
+function decode(){
+  const v=cry.value,o=DEC.v,now=performance.now();let i=0,j=0;
+  while(i<v.length&&i<o.length&&v[i]===o[i])i++;while(j<v.length-i&&j<o.length-i&&v[v.length-1-j]===o[o.length-1-j])j++;
+  const n=v.length-i-j;DEC.b.splice(i,o.length-i-j,...Array.from({length:n},(_,k)=>still.matches?-1e9:now+Math.min(k*26,500)));DEC.v=v;
+  if(!DEC.run){DEC.run=true;decTick()}
+}
+function decTick(){
+  const now=performance.now(),el=$('dec'),v=DEC.v;let run='',live=0;el.textContent='';
+  for(let i=0;i<v.length;i++){
+    const e=now-DEC.b[i];if(e>=DEC_MS||v[i]===' '||v[i]==='\n'){run+=v[i];continue}
+    live++;if(run){el.append(run);run=''}
+    const x=document.createElement('span');x.className='x';x.textContent=v[i];if(e>=0)x.dataset.g=sign();x.style.setProperty('--c',hsl(hueOf(enc.encode(v[i])[0]),100,72));el.append(x);
+  }
+  if(run)el.append(run);
+  if(live)setTimeout(decTick,50);else DEC.run=false;
+}
 function fit(){
   const room=$('kb').getBoundingClientRect().top-cry.getBoundingClientRect().top;let f=0;
-  for(const px of['',19,17,16,15,14,13]){cry.style.fontSize=px?px+'px':'';cry.style.height='auto';f=cry.scrollHeight;if(!(room>40)||f<=room)break}
+  for(const px of['',19,17,16,15,14,13]){cry.style.fontSize=$('dec').style.fontSize=px?px+'px':'';cry.style.height='auto';f=cry.scrollHeight;if(!(room>40)||f<=room)break}
   cry.style.height=f+'px';placeCompose();
 }
 cry.addEventListener('input',e=>{
-  setBytes(cry.value);fit();
+  setBytes(cry.value);decode();fit();
   shift=/(^|[.?!]\s)$/.test(cry.value.slice(0,cry.selectionStart??cry.value.length));    // maiuscola da sola all'inizio e dopo un punto
   suggest();swell();kbData();
   // Ogni tasto: una nota scelta dal byte, un battito di luce, un tocco nella mano
   if(bytes.length){voice.key(bytes[bytes.length-1]);buzz(6)}
 });
-/* ---------- La nostra tastiera: un occhio ----------
-   Non ci sono file di tasti. C'è un occhio, come quello di un essere che non conosciamo. L'iride ha due anelli di
-   cellule: dentro le vocali, fuori le consonanti in ordine alfabetico, in senso orario. La pupilla è l'unico comando:
-   un tocco è lo spazio; tenuta premuta si dilata, inghiotte lo schermo e lancia. È lo stesso gesto che sveglia il monolite.
-   Nella pupilla cresce il grido nell'alfabeto di onde. L'occhio ascolta: le lettere più probabili si dilatano e si accendono.
+/* ---------- La nostra tastiera: un buco nero ----------
+   Non ci sono file di tasti. Al centro c'è il buio; intorno gira la luce che sta per caderci dentro. Le lettere sono in due orbite:
+   dentro le vocali, fuori le consonanti in ordine alfabetico, in senso orario. Il centro è l'unico comando: un tocco è lo spazio;
+   tenuto premuto si allarga, inghiotte lo schermo e lancia. Dentro cade il grido, nell'alfabeto di onde. Le lettere più
+   probabili si accendono.
    Il campo di testo resta quello vero (così funziona una tastiera fisica), ma con inputmode="none"
    il telefono non apre la sua. */
 const RINGS_K={abc:["aeiou'",'bcdfghjklmnpqrstvwxyz'],num:['"()@&€','1234567890àèéìòù!,;:-']},LAUNCH=850;
@@ -618,7 +663,7 @@ function suggest(){
   const m=/[\p{L}']+$/u.exec(cry.value.slice(0,cry.selectionStart??cry.value.length)),pre=m?m[0]:'',p=plain(pre.toLowerCase()),found=[];
   if(DICT&&p.length>=1&&kbLayer==='abc')for(const l of[lang,lang==='it'?'en':'it']){for(const w of DICT[l]){if(found.length>=3)break;if(w.length>p.length&&plain(w).startsWith(p)&&!found.some(f=>plain(f)===plain(w)))found.push(w)}}
   const up=pre&&pre[0]!==pre[0].toLowerCase(),words=found.map(w=>up?w[0].toUpperCase()+w.slice(1):w);
-  kx.save();kx.setTransform(1,0,0,1,0,0);kx.font='17px "Space Grotesk",system-ui,sans-serif';
+  kx.save();kx.setTransform(1,0,0,1,0,0);kx.font='15px "Kode Mono",monospace';
   const ws=words.map(w=>Math.max(46,kx.measureText(w).width+30));kx.restore();
   const x0=8,gap=8,tot=ws.reduce((a,b)=>a+b,0)+gap*(ws.length-1),k=Math.min(1,(kbW-x0-8)/Math.max(1,tot));let x=x0+(kbW-x0-8-tot*k)/2;
   const old=Object.fromEntries(SUG.map(g=>[g.w,g]));
@@ -661,35 +706,41 @@ for(const t of['pointerup','pointercancel','pointerleave'])kbc.addEventListener(
   const q=EYE.hold;if(!q)return;EYE.hold=null;holdToneStop(false);
   if(t==='pointerup'&&performance.now()-q.t<340&&state==='compose')typed(' ');
 });
-/* L'iride, disegnata dalla scheda grafica: un corpo liquido nero con quattro gocce ai lati. Dentro, le cellule si
-   spartiscono lo spazio come in un tessuto vivo: chi è più probabile ne prende di più. Le fibre vanno verso la pupilla. */
+/* Il disco di luce, disegnato dalla scheda grafica. Gira più in fretta vicino al centro, come fanno le orbite vere. Il lato che
+   viene verso di noi è più chiaro (effetto Doppler). Sul bordo del buio c'è l'anello di luce che la gravità piega in cerchio. */
 const kbw=$('kbw'),NB=27;let kg=null,kgU={},kbA=new Float32Array(NB*4),kbB=new Float32Array(NB*4),kbS=new Float32Array(16);
 const KFS=`precision highp float;
 uniform vec4 uA[${NB}];uniform vec4 uB[${NB}];uniform vec4 uS[4];uniform vec4 uE;uniform vec3 uR;uniform float uT,uK;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
 vec3 hue(float h){return clamp(abs(fract(h+vec3(0.,.6667,.3333))*6.-3.)-1.,0.,1.);}
+mat2 rt(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+float gas(vec2 u,float l,float P,float ph){vec2 v=rt(ph*2.6*pow(P*1.6/max(l,P*.5),1.5))*u;return n2(v*2.6+vec2(l/P*5.2,-l/P*2.1))*.62+n2(v*6.+vec2(l/P*13.,l/P*4.))*.38;}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)/uR.z,q=p-uE.xy;
-  float l=length(q),a=atan(q.y,q.x),R=uE.z,P=uE.w;vec2 u=q/max(l,.001);
-  // Nessun contorno: ogni lettera è una macchia di colore che sfuma nella vicina
+  float l=length(q),R=uE.z,P=uE.w;vec2 u=q/max(l,.001);
+  // Ogni lettera scalda il gas intorno a sé, nel suo colore. Nessun contorno
   vec3 own=vec3(0.),glow=vec3(0.);float W=0.,lit=0.,op=0.;
-  for(int i=0;i<${NB};i++){vec4 k=uA[i];if(k.z<.5)continue;vec2 g=p-k.xy;float d2=dot(g,g)/(k.z*k.z),w=exp(-d2*1.7)+1e-5;vec3 h=hue(uB[i].x);W+=w;own+=h*w;lit+=uB[i].w*w;op+=uB[i].z*w;glow+=h*exp(-d2*1.5)*uB[i].y;}
+  for(int i=0;i<${NB};i++){vec4 k=uA[i];if(k.z<.5)continue;vec2 g=p-k.xy;float d2=dot(g,g)/(k.z*k.z),w=exp(-d2*1.3)+1e-5;vec3 h=hue(uB[i].x);W+=w;own+=h*w;lit+=uB[i].w*w;op+=uB[i].z*w;glow+=h*exp(-d2*1.5)*uB[i].y;}
   own/=W;lit/=W;op/=W;
-  float edge=R*(.93+.012*sin(3.*a+uT*.6)+.010*sin(5.*a-uT*.8)),body=1.-smoothstep(edge*.80,edge*1.06,l);
-  float f1=n2(u*9.+l*.010+uT*.05),f2=n2(u*24.-l*.02-uT*.08),fib=f1*.55+f2*.45;   // fibre larghe e morbide
-  float depth=smoothstep(P*.9,P*1.9,l);
-  vec3 c=own*(.10+.62*fib*fib)*(.55+1.25*lit)*mix(.45,1.,depth)*body;
-  c+=mix(own,vec3(1.),.18)*lit*lit*.30*body;                                      // le lettere probabili si illuminano
-  c+=mix(glow,vec3(1.)*dot(glow,vec3(.34)),.3)*1.1*mix(body,1.,.25);              // il tocco
+  // Il gas a spirale: due strati che si danno il cambio, così il giro non si aggroviglia mai
+  float a1=fract(uT*.045),a2=fract(uT*.045+.5),g=mix(gas(u,l,P,a1*6.),gas(u,l,P,a2*6.),abs(a1*2.-1.));
+  g=smoothstep(.22,.86,g);float x=(l-P)/(R-P),dop=1.+.62*dot(u,normalize(vec2(-1.,.28)));
+  float disk=smoothstep(.0,.16,x)*(1.-smoothstep(.62,1.12,x));
+  vec3 hot=mix(vec3(1.,.93,.78),vec3(1.,.52,.16),smoothstep(0.,.42,x));hot=mix(hot,own,smoothstep(.10,.55,x)*.86);
+  vec3 c=hot*(.05+1.05*g*g)*disk*dop*(.72+.95*lit);
+  c+=own*lit*lit*.42*disk;c+=mix(glow,vec3(1.)*dot(glow,vec3(.34)),.3)*1.15;
   for(int i=0;i<4;i++){float r=length(p-uS[i].xy)/uS[i].z;c+=vec3(.75,.85,1.)*uS[i].w*exp(-r*r*1.6)*.7;}
+  // Una lama di luce di lato: il disco visto di taglio, che la gravità piega intorno al buio
+  float bl=exp(-abs(q.y)/(P*.035+abs(q.x)*.012))*exp(-abs(q.x)/(R*.62))*smoothstep(P*1.02,P*1.5,abs(q.x));c+=vec3(1.,.80,.52)*bl*.75*(1.-.55*sign(q.x));
   c*=op;
-  // la pupilla: buio che sfuma; diventa luce quando lanci
-  float pin=1.-smoothstep(P*.84,P*1.16,l),pd=l-P;c*=1.-pin;
-  c+=mix(own,vec3(1.),.4+.6*uK)*exp(-pd*pd/(P*P*.05))*uK*1.6;
-  float al=clamp(max(body*.94,pin),0.,1.);
+  float e1=(l-P*1.07)/(P*.030),e2=(l-P*1.19)/(P*.075);
+  c*=smoothstep(P*.98,P*1.06,l);
+  c+=(vec3(1.,.95,.86)*exp(-e1*e1)*1.15+vec3(1.,.62,.26)*exp(-e2*e2)*.42)*dop*(.75+.8*uK);
+  c+=mix(own,vec3(1.),.6)*exp(-max(l-P,0.)/(P*.35))*uK*.5*step(P,l);
+  float al=clamp(max(max(c.r,c.g),c.b)+1.-smoothstep(P*1.02,P*1.12,l),0.,1.);
   c+=(h2(gl_FragCoord.xy)-.5)/255.;
-  gl_FragColor=vec4(max(c,0.),clamp(al,0.,1.));
+  gl_FragColor=vec4(max(c,0.),al);
 }`;
 function kbGl(){
   try{kg=kbw.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false})}catch(e){kg=null}
@@ -728,16 +779,16 @@ function drawKb(t,dt,calm){
   }
   // Nella pupilla, il grido scritto finora: una forma sola, un anello per lettera
   if(bytes.length)cryForm(kx,bytes,EYE.x,EYE.y,P*.9,calm?0:t,clamp(P*.5/bytes.length,.5,1.5));
-  kx.shadowColor='rgba(0,0,0,.9)';kx.shadowBlur=6*d;
+  kx.shadowColor='rgba(0,0,0,.95)';kx.shadowBlur=7*d;kx.lineWidth=.8;
   for(const k of KEYS){
-    kx.fillStyle=`rgba(255,255,255,${(k.ring===2?.85:.72+.28*Math.min(1,k.pw*1.4))*k.al})`;
+    kx.fillStyle=`rgba(255,255,255,${(k.ring===2?.9:.84+.16*Math.min(1,k.pw*1.4))*k.al})`;
     if(k.k==='⌫'){const q=k.r*.36;kx.strokeStyle=kx.fillStyle;kx.lineWidth=1.5;kx.lineCap=kx.lineJoin='round';kx.beginPath();kx.moveTo(k.dx+q,k.dy);kx.lineTo(k.dx-q,k.dy);kx.moveTo(k.dx-q*.35,k.dy-q*.65);kx.lineTo(k.dx-q,k.dy);kx.lineTo(k.dx-q*.35,k.dy+q*.65);kx.stroke();continue}
     const lab=k.k==='⌨'?'···':shift&&kbLayer==='abc'&&k.k.length===1?k.k.toUpperCase():k.k;
-    const px=k.ring===2?k.r*(k.k.length>1?.72:1.05):(k.ring?EYE.R*.098:EYE.R*.14)*(1+.3*k.s)*(.9+.2*k.pw)+2;
-    kx.font=`${k.pw>.6&&k.ring<2?500:400} ${px}px "Space Grotesk",system-ui,sans-serif`;kx.fillText(lab,k.dx,k.dy+px*.05);
+    const px=k.ring===2?k.r*(k.k.length>1?.72:1.05):(k.ring?EYE.R*.108:EYE.R*.15)*(1+.3*k.s)*(.9+.2*k.pw)+2;
+    kx.font=`${px}px "Major Mono",monospace`;kx.fillText(lab,k.dx,k.dy+px*.05);kx.strokeStyle=kx.fillStyle;kx.strokeText(lab,k.dx,k.dy+px*.05);
   }
   // Le parole proposte: solo luce, senza cornice
-  for(const g of SUG){const e=calm?1:Math.min(1,(now-g.born)/260);kx.fillStyle=hsl(g.hue,100,84,e*(1-EYE.k));kx.font='17px "Space Grotesk",system-ui,sans-serif';kx.fillText(g.w,g.x,g.y-(1-e)*6)}
+  for(const g of SUG){const e=calm?1:Math.min(1,(now-g.born)/260);kx.fillStyle=hsl(g.hue,100,84,e*(1-EYE.k));kx.font='15px "Kode Mono",monospace';kx.fillText(g.w,g.x,g.y-(1-e)*6)}
   kx.shadowBlur=0;
   $('kbHint').classList.toggle('show',cry.value.trim().length>=2&&!EYE.k);
 }
@@ -750,7 +801,7 @@ cry.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send()
 let txStart=0,pending=null,txEye=null;
 async function transmit(c){
   pending=c;shown=new Set();sequence();setState('transmit');say(T[lang].stTx);lockOn();
-  if(torchOn)await Promise.race([torchOpen().catch(()=>{}),wait(1500)]);
+  if(torchOn&&!still.matches)await Promise.race([torchOpen().catch(()=>{}),wait(1500)]);
   const lead=450;txStart=performance.now()+lead;
   const TOTAL=total(),pat=[];ons().forEach(([a,b],i)=>{if(i)pat.push(a-ONS[i-1][1]);pat.push(b-a)});
   later(()=>buzz(pat),lead);
@@ -760,9 +811,9 @@ async function transmit(c){
 }
 /* ---------- Il viaggio: il grido si allarga alla velocità della luce, lo sguardo si allontana molto più in fretta ---------- */
 let journey=null;
-const J_WAIT=2600,J_FLY=15000;
+const J_WAIT=2600,J_FLY=19000;
 function launch(c){
-  pending=null;c.t=Date.now();cries.push(c);if(cries.length>500)cries=cries.slice(-500);store.set(KEY,cries);
+  BODY=bodies();  pending=null;c.t=Date.now();cries.push(c);if(cries.length>500)cries=cries.slice(-500);store.set(KEY,cries);
   last=c;buzz(120);note(330,1320,2.4,.04,0,'sine');startWipe(1,.5,oy,800);
   fade('perseo',.9,1400);if(ac)hum.gain.setTargetAtTime(0,ac.currentTime,.4);
   V.log=V.target=LOG_START;V.alpha=1;V.spin=1;
@@ -779,9 +830,9 @@ function arrive(){
   // Il titolo, alla fine: la stessa frase in più lingue, una alla volta, ognuna nel suo colore. Poi resta solo il cielo.
   // Prima, le possibilità. Il primo numero è di Sandberg, Drexler e Ord (2018): siamo soli nella galassia con probabilità
   // tra 53% e 99,6%, quindi 100 meno quello. Il secondo non lo ha calcolato nessuno, e per questo non è una cifra precisa.
-  const each=still.matches?1500:2400,hue=[4,5,6,7,0,1,3],hold=4600,t0=2*hold+300;
+  const each=still.matches?1500:2900,hue=[4,5,6,7,0,1,3],hold=4600,t0=2*hold+300;
   T[lang].odds.forEach(([big,line],i)=>later(()=>{poem('poemBig',big,hold-1200,HUES[i?3:1]);poem('poemLine',line,hold-1200);note(i?196:262,1320,2.2,.03,0,'sine')},300+i*hold));
-  PANIC.forEach((p,i)=>later(()=>{poem('poemBig',p,each-(i<PANIC.length-1?500:0),HUES[hue[i]]);if(!i){voice.happy();buzz([20,40,20])}},t0+i*each));
+  PANIC.forEach((p,i)=>later(()=>{poem('poemBig',p,each-(i<PANIC.length-1?500:0),HUES[hue[i]],true);if(!i){voice.happy();buzz([20,40,20])}},t0+i*each));
   later(()=>$('after').classList.add('show'),still.matches?0:t0+2000);
 }
 /* ---------- L'attestato: un'immagine con i colori del grido ----------
@@ -803,12 +854,12 @@ function badge(){
   // Al centro, il grido intero nell'alfabeto di onde: una forma sola, un anello per byte
   cryForm(x,b,cx,cy,132,0,Math.max(1,Math.min(3,80/n)));
   x.textAlign='center';x.textBaseline='middle';
-  x.fillStyle='#f4f2ee';x.font='500 30px ui-monospace,Menlo,Consolas,monospace';x.fillText("S . O . S .  –  D O N ' T   P A N I C",cx,800);
-  x.font='400 40px "Space Grotesk",system-ui,sans-serif';x.fillText(t.b1,cx,872);
-  x.fillStyle='#a9a59d';x.font='400 27px "Space Grotesk",system-ui,sans-serif';
+  x.fillStyle='#f4f2ee';x.font='44px "Major Mono",monospace';x.fillText("DON'T PANIC",cx,800);
+  x.font='34px "Kode Mono",monospace';x.fillText(t.b1,cx,872);
+  x.fillStyle='#a9a59d';x.font='25px "Kode Mono",monospace';
   x.fillText(new Date(c.t).toLocaleString(loc(),{dateStyle:'long',timeStyle:'short'}),cx,928);
   x.fillText(t.b2([...c.text].length,n*8),cx,970);
-  x.fillStyle='#ffcf8f';x.font='400 24px "Space Grotesk",system-ui,sans-serif';x.fillText(t.b3,cx,1034);
+  x.fillStyle='#ffcf8f';x.font='22px "Kode Mono",monospace';x.fillText(t.b3,cx,1034);
   slab.dataset.badge=String(n);
   certCanvas=cv;$('certImg').src=cv.toDataURL('image/png');$('certImg').alt=t.b1+'. '+t.b3;$('cert').hidden=false;$('certSave').focus();
 }
@@ -827,22 +878,16 @@ $('badge').addEventListener('click',()=>{voice.curious();badge()});
 
 /* ---------- Comandi ---------- */
 $('lang').addEventListener('click',()=>{lang=lang==='it'?'en':'it';store.set('sos-lang',lang);hintLang=lang;words(true)});
-if(torchEligible)$('torch').hidden=$('gateDark').hidden=$('gateCam').hidden=false;
-/* La soglia. Il primo tocco accende la torcia per un istante: così si vede subito che funziona. */
-const ses={get:()=>{try{return +sessionStorage.getItem('sos-torcia')||0}catch(e){return 0}},set:v=>{try{sessionStorage.setItem('sos-torcia',v)}catch(e){}}};
-async function enter(torch,calm){
-  calmPick=!!calm;audioStart();const g=$('gate');if(g.classList.contains('off'))return;
-  g.classList.add('off');setTimeout(()=>{g.hidden=true},still.matches?0:700);slab.focus({preventScroll:true});B.touched=performance.now();
-  try{if(matchMedia('(pointer: coarse)').matches&&document.fullscreenEnabled&&!torch)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}
-  if(!torch)return;
-  ses.set(Date.now());                                   // alcuni siti ricaricano la pagina dopo il permesso: allora si riparte da qui
-  try{await torchOpen();ses.set(0);torchOn=true;torchSet(true);await wait(380);torchClose()}catch(e){torchOn=false;say(T[lang].noTorch)}
-  words();
+/* La torcia è già scelta: il telefono chiede da solo il permesso appena si apre la pagina. Se la persona dice sì, si accende un
+   istante, così si vede che funziona. Se dice no, resta la luce dello schermo. */
+async function askTorch(){
+  if(!torchEligible)return;$('torch').hidden=false;$('gateCam').hidden=false;
+  try{await torchOpen();torchOn=true;torchSet(true);await wait(380);torchClose()}catch(e){torchOn=false;say(T[lang].noTorch)}
+  $('gateCam').hidden=true;words();
 }
-$('gateGo').addEventListener('click',()=>enter(torchEligible));
-$('gateDark').addEventListener('click',()=>enter(false));
-$('gateCalm').addEventListener('click',()=>enter(false,true));
-if(torchEligible&&Date.now()-ses.get()<60000){ses.set(0);enter(true)}
+setTimeout(askTorch,1400);
+function fullscreen(){try{if(state==='compose'&&matchMedia('(pointer: coarse)').matches&&document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+$('gateCalm').addEventListener('click',()=>{calmPick=!calmPick;audioStart();words()});
 $('torch').addEventListener('click',async()=>{
   if(torchOn){torchOn=false;words();return}
   try{await torchOpen();torchClose();torchOn=true;words()}
@@ -856,8 +901,8 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('about').hidden)
 const V={log:LOG_HOME,target:LOG_HOME,yaw:.6,pitch:.32,alpha:0,spin:1};
 const glc=$('gl'),hudc=$('hud'),hx=hudc.getContext('2d');
 let gl=null,prog=null,loc3={},bufStars=null,nStars=0,bufRing=null;
-const VS=`attribute vec3 aPos;attribute vec2 aMc;uniform mat3 uRot;uniform float uInv,uAsp,uPx,uAlpha,uSize,uCy;uniform vec3 uTint;varying vec3 vCol;varying float vA;
-void main(){vec3 p=uRot*aPos*uInv;float r=length(p);float w=2.6-p.z;
+const VS=`attribute vec3 aPos;attribute vec2 aMc;uniform mat3 uRot;uniform float uInv,uAsp,uPx,uAlpha,uSize,uCy;uniform vec3 uTint,uOff;varying vec3 vCol;varying float vA;
+void main(){vec3 p=uRot*(aPos-uOff)*uInv;float r=length(p);float w=2.6-p.z;
 gl_Position=vec4(p.x*1.9,p.y*1.9*uAsp+uCy*w,0.,w);
 float lum=clamp(1.25-aMc.x*.085,.25,1.6);
 gl_PointSize=max(1.,uPx*uSize*lum*2.6/w);
@@ -866,35 +911,143 @@ if(w<.25||r>4.5){gl_PointSize=0.;vA=0.;}
 float t=clamp(aMc.y,0.,1.);
 vCol=mix(vec3(.3,.5,1.),vec3(.72,.9,1.),smoothstep(.08,.3,t));vCol=mix(vCol,vec3(1.,.86,.34),smoothstep(.34,.52,t));vCol=mix(vCol,vec3(1.,.5,.2),smoothstep(.56,.74,t));vCol=mix(vCol,vec3(1.,.26,.3),smoothstep(.76,.95,t));
 vCol*=uTint;}`;
-/* La membrana: otto onde piane in otto direzioni, una per bit. Si vedono solo le linee dove la somma è zero, quelle che restano ferme */
-const WFS=`precision highp float;uniform vec3 uR;uniform float uW[8];uniform vec4 uG;uniform float uT,uA,uH;
+/* ---------- La bolla ----------
+   All'inizio c'è una bolla d'acqua. Il suo bordo è una lettera della nostra lingua: scrive S, O, S. La luce sul bordo viene dal
+   video di riferimento: ogni colore si spegne a una distanza diversa. Da un lato bianco, oro e arancio; dall'altro nero, viola e blu.
+   Dentro gira una galassia. Se la tieni premuta cresce, inonda lo schermo e diventa il buco nero. */
+const BFS=`precision highp float;uniform vec3 uR;uniform float uW[8];uniform vec4 uG,uV;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
-void main(){vec2 p=vec2(gl_FragCoord.x-.5*uR.x,.5*uR.y-gl_FragCoord.y)/uR.x,g=p-uG.xy;float L=length(g),f=0.;vec2 dv=vec2(0.);
-p+=.05*vec2(n2(p*3.+uT*.07),n2(p*3.+9.-uT*.06));
-for(int k=0;k<8;k++){float a=float(k)*.3927+.2,q=21.+2.1*float(k);vec2 dr=vec2(cos(a),sin(a))*q;float ph=dot(p,dr)+uT*(.12+.05*float(k))*(mod(float(k),2.)<.5?1.:-1.);f+=uW[k]*cos(ph);dv-=uW[k]*sin(ph)*dr;}
-float am=(uG.z*2.6+uG.w*1.6)*exp(-L*(3.2-2.*uG.z)),ph=L*46.-uT*7.;f+=am*cos(ph);dv-=am*sin(ph)*46.*g/max(L,.01);
-float e=abs(f)/(length(dv)+1.5)*uR.x/uR.z,line=exp(-e*e*.9)+.22*exp(-e*.22);
-float m=smoothstep(.34,.72,n2(p*2.1+vec2(uT*.05,-uT*.04)))+uG.z*exp(-L*2.2)*1.6;
-float th=.35*n2(p*2.7-uT*.05)+L*.5+f*.05+uH;vec3 c=.5+.5*cos(6.2832*(th+vec3(0.,.33,.62)));
-gl_FragColor=vec4(c*line*m*uA,1.);}`;
-let wp=null,wU={},bufTri=null;
-function waveInit(sh){
-  const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,WFS));gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);
-  if(!gl.getProgramParameter(P,gl.LINK_STATUS)){slab.dataset.waveErr=gl.getProgramInfoLog(P)||'?';return}
-  wp=P;for(const n of['uR','uW','uG','uT','uA','uH'])wU[n]=gl.getUniformLocation(P,n);
-  bufTri=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufTri);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+void main(){vec2 p=vec2(gl_FragCoord.x-.5*uR.x,.5*uR.y-gl_FragCoord.y)/uR.x,g=p-uG.xy;float L=length(g),a=atan(g.y,g.x),r=1.,T=uV.x,F=uG.w;vec2 n=g/max(L,.001);
+for(int k=0;k<8;k++){float q=float(k);r+=uW[k]*(.055-.004*q)*cos((q+2.)*a+q*1.9+T*(mod(q,2.)<.5?-.55:.7));}
+float rr=uG.z*r,f=L-rr+uV.y*.012*sin(L*70.-T*9.);
+vec2 l=vec2(cos(T*.23-2.2),sin(T*.23-2.2));float m=dot(n,l),sd=f>0.?1.:-1.,v=sd*(m+.12*sin(3.*a+T*.5)),e=abs(f);
+vec3 w=vec3(.060,.034,.016)*(1.+2.4*F),q3=exp(-e/w);
+vec3 mid=mix(vec3(0.),vec3(.60,.60,.58)+.05*vec3(l.x*n.x,0.,-l.x*n.x),F*F);
+vec3 hot=max(v,0.)*1.25*q3,cold=max(-v,0.)*(vec3(.55,.10,1.)*(exp(-e/(w.y*.55))-exp(-e/(w.z*.45)))*1.5+vec3(.05,.22,1.)*(exp(-e/(w.x*1.25))-exp(-e/w.z))*.95);
+vec3 c=mid*(1.-max(-v,0.)*q3)+hot+cold;
+if(f<0.){float q=clamp(L/rr,0.,1.),z=sqrt(max(1.-q*q,0.));vec3 N=vec3(n*q,z);
+vec3 film=.5+.5*cos(6.2832*(vec3(0.,.33,.67)+z*1.7+.5*n2(p*5.+T*.12)+T*.05));c+=film*pow(q,5.)*.30*(1.-.6*F);
+c+=vec3(1.)*(pow(max(dot(N,normalize(vec3(-.52,-.60,.60))),0.),70.)*.85+pow(max(dot(N,normalize(vec3(.50,.62,.60))),0.),26.)*.14);}
+vec3 d3=vec3(f-.0016,f,f+.0016)/(.0019+.003*F);c+=exp(-d3*d3)*(.35+.65*abs(m));
+c+=(h2(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(max(c,0.)*uV.z,1.);}`;
+/* ---------- La polvere ----------
+   Migliaia di grani in correnti che si piegano su sé stesse, come fumo. Vengono attirati dalla bolla e scivolano intorno al suo bordo. */
+const DVS=`attribute vec4 a;uniform vec4 uD,uE;varying vec4 vC;
+void main(){float t=uD.x;vec2 u=a.xy*2.-1.,p=vec2(u.x*.75,u.y*uD.y*.72);p*=.55+.6*a.z;float f=1.7,k=.34;
+for(int i=0;i<4;i++){float j=float(i);p+=k*vec2(sin(f*p.y*1.7+t*.11+j*1.3),cos(f*p.x*1.5-t*.09+j*2.1));f*=1.75;k*=.56;}
+vec2 d=p-uE.xy;float L=length(d),an=uE.w*(1.6+2.*a.w)/(L+.25),c=cos(an),s=sin(an);d=mat2(c,s,-s,c)*d*(1.-uE.w*(.35+.65*a.w));L=length(d);
+if(L<uE.z)d*=mix(1.,uE.z/max(L,.02),.86);p=uE.xy+d;
+gl_Position=vec4(p.x*2.,-p.y*2./uD.y,0.,1.);float b=pow(a.z*a.w,3.);gl_PointSize=uD.w*(1.+2.2*b);
+float w=.5+.5*sin(p.x*4.+p.y*3.+t*.1);vec3 col=mix(vec3(.30,.26,.95),vec3(.62,.80,1.),w);col=mix(col,vec3(1.,.50,.22),smoothstep(.55,1.,sin(p.y*5.-p.x*3.+1.7)));
+vC=vec4(col+b*.8,uD.z*(.16+.84*b)*exp(-dot(p,p)*.9));}`;
+const DFS=`precision mediump float;varying vec4 vC;void main(){gl_FragColor=vec4(vC.rgb*vC.a*smoothstep(.5,.1,length(gl_PointCoord-.5)),1.);}`;
+/* ---------- La materia ----------
+   Ogni foto è fatta di circa cinquantamila grani. Fermi al loro posto danno la foto nitida, punto per punto. Al taglio si staccano,
+   seguono la corrente e scoprono la foto nuova che era già sotto. Con lo stesso programma nascono pianeti e nebulose del viaggio. */
+const MVS=`attribute vec2 a;uniform vec4 uP,uQ,uM,uC;uniform highp vec4 uL;varying vec2 vU;varying float vS;
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
+void main(){float t=uM.z,r1=h2(a*91.7+.3),r2=h2(a*53.1+7.7);vec2 q=vec2(a.x*2.-1.,1.-a.y*2.);
+float m=.06+.60*n2(a*vec2(3.,6.)+uM.w)+.30*r1,s=smoothstep(m,m+.30,uM.x*1.28);
+vec2 fl=vec2(sin(q.y*4.1+t*1.3+r2*2.)+sin(q.x*2.3-t*.9+uM.w),cos(q.x*3.7-t*1.1+r1*2.)+sin(q.y*2.9+t))*.5;
+vec2 o=uP.xy+(q+s*s*(fl*(.10+.26*r1)+q*uC.z*(.2+.6*r2)))*uP.zw;
+bool co=uL.w<.9;if(co)o+=(vec2(r1,r2)-.5)*uP.zw*(2.4/76.);                     // nei corpi celesti i grani non stanno in fila
+float e=clamp(uM.y*1.8-.8*r2,0.,1.);e=e*e*(3.-2.*e);
+vec2 d=o-uC.xy;float an=(1.-e)*(1.5+2.*r1),c=cos(an),n=sin(an);o=uC.xy+vec2(c*d.x-n*d.y,n*d.x+c*d.y)*e;
+vS=max(s,1.-e);gl_Position=vec4(o,0.,1.);gl_PointSize=mix(uC.w+1.,uC.w*(.35+1.1*r2*r2),smoothstep(0.,.25,vS));if(co){gl_PointSize=max(1.5,uC.w*(1.3+1.3*r1));vS=max(vS,.2);}
+vU=uQ.xy+a*uQ.zw;}`;
+const MFS=`precision highp float;varying vec2 vU;varying float vS;uniform sampler2D uX;uniform vec4 uL;
+void main(){vec2 pc=gl_PointCoord-.5;float k=smoothstep(0.,.2,vS),a=mix(1.,smoothstep(.5,.22,length(pc)),k)*(1.-smoothstep(.62,1.,vS)*uL.w);
+vec3 c=texture2D(uX,vU+pc*uL.xy*(1.-k)).rgb*uL.z*(1.+.25*vS);
+// Oltre il pieno la luce va verso il bianco, senza cambiare tinta
+float x=max(c.r,max(c.g,c.b));if(x>1.)c=mix(c/x,vec3(1.),min(.4,(x-1.)*.7));gl_FragColor=vec4(c*a,uL.w>.9?a:a*min(1.,1.3*max(c.r,max(c.g,c.b))));}`;
+let PB=null,PD=null,PM=null,bufTri=null,bufDust=null,bufGal=null,NG=0,bufGrid=null,gridN=0,gridKey='',bufSpr=null,texSky=null;
+const NDUST=15000,SPR=76,TEX=[null,null],texOf=[null,null];
+function glProg(sh,vs,fs,names,err){
+  const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,vs));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);
+  if(!gl.getProgramParameter(P,gl.LINK_STATUS)){slab.dataset[err]=gl.getProgramInfoLog(P)||'?';return null}
+  const o={P};for(const n of names)o[n]=gl.getUniformLocation(P,n);return o;
 }
-function drawWave(now,dt,calm,w,h,d,a){
-  if(!wp||a<.01)return;
-  let b=0;if(state==='compose')b=bytes.length?bytes[bytes.length-1]:83;else{if(now>B.next){B.i=(B.i+1)%4;B.next=now+(SAY[B.i]?2600:2200)}b=SAY[B.i]||42}
-  for(let k=0;k<8;k++)B.w[k]+=(((b>>k)&1)*(k>4?.55:1)+.12-B.w[k])*(calm?1:Math.min(1,dt*1.6));
-  gl.useProgram(wp);for(const l of[loc3.aPos,loc3.aMc])if(l>0)gl.disableVertexAttribArray(l);
-  gl.enableVertexAttribArray(0);gl.bindBuffer(gl.ARRAY_BUFFER,bufTri);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-  gl.uniform3f(wU.uR,w,h,d);gl.uniform1fv(wU.uW,B.w);gl.uniform4f(wU.uG,gx-.5,(gy-.5)*h/w,glow*glow,Math.max(0,1-(now-B.tap)/900)*(now>B.tap?1:0));
-  gl.uniform1f(wU.uT,calm?4:now/1000%5000);gl.uniform1f(wU.uA,a);gl.uniform1f(wU.uH,hueS/360);gl.drawArrays(gl.TRIANGLES,0,3);
-  gl.useProgram(prog);gl.enableVertexAttribArray(loc3.aPos);gl.enableVertexAttribArray(loc3.aMc);
+const vbuf=a=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return b};
+const texNew=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t};
+/* La Via Lattea: un modello di 46.000 punti. Nucleo a barra e quattro bracci a spirale, disco di circa 50.000 anni luce di raggio.
+   Il Sole è a 26.700 anni luce dal centro, e il centro è nella direzione vera (Sagittario A*). */
+const dirOf=(ra,dec)=>{const a=ra/12*Math.PI,b=dec*Math.PI/180;return[Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),Math.sin(b)]};
+const GC=dirOf(17.761,-29.01),GN=dirOf(12.857,27.13),GY=[GN[1]*GC[2]-GN[2]*GC[1],GN[2]*GC[0]-GN[0]*GC[2],GN[0]*GC[1]-GN[1]*GC[0]],SUN_GC=26700*LY_PC;
+function galaxy(){
+  let q=7;const rnd=()=>(q=(q*16807)%2147483647)/2147483647,gs=()=>Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(rnd()*6.2832),n=46000,f=new Float32Array(n*5);
+  for(let i=0;i<n;i++){
+    let x,y,z,c,m;
+    if(i<n*.2){const r=900+2100*rnd()*rnd();x=gs()*r*.95;y=gs()*r*.5;z=gs()*420;c=.42+.22*rnd();m=3+rnd()*4}             // nucleo e barra, luce calda
+    else{const R=2600-Math.log(1-rnd()*.955)*4100,arm=(rnd()*4|0)*Math.PI/2,th=arm+Math.log(R/2600)/Math.tan(.225)+gs()*(rnd()<.72?.13:.55);
+      x=Math.cos(th)*R+gs()*180;y=Math.sin(th)*R+gs()*180;z=gs()*110;const v=rnd();c=v<.06?.92:v<.75?.05+.15*rnd():.3+.2*rnd();m=(v<.06?1:3)+rnd()*7}
+    for(let k=0;k<3;k++)f[i*5+k]=GC[k]*(SUN_GC+x)+GY[k]*y+GN[k]*z;f[i*5+3]=m;f[i*5+4]=c;
+  }
+  NG=n;return f;
 }
+function matterInit(sh){
+  PB=glProg(sh,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',BFS,['uR','uW','uG','uV'],'waveErr');
+  PD=glProg(sh,DVS,DFS,['uD','uE'],'dustErr');PM=glProg(sh,MVS,MFS,['uP','uQ','uM','uC','uX','uL'],'matErr');
+  bufTri=vbuf(new Float32Array([-1,-1,3,-1,-1,3]));
+  const r=new Float32Array(NDUST*4);for(let i=0;i<r.length;i++)r[i]=Math.random();bufDust=vbuf(r);bufGal=vbuf(galaxy());
+  const g=new Float32Array(SPR*SPR*2);for(let i=0;i<SPR*SPR;i++){g[i*2]=(i%SPR+.5)/SPR;g[i*2+1]=((i/SPR|0)+.5)/SPR}bufSpr=vbuf(g);
+  TEX[0]=texNew();TEX[1]=texNew();
+  const im=new Image();im.onload=()=>{const t=texNew();gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);texSky=t;slab.dataset.corpi='1'};im.src='immagini/corpi/atlante.webp';
+}
+function use2(P,buf,n){gl.useProgram(P.P);for(const l of[loc3.aPos,loc3.aMc])if(l>0)gl.disableVertexAttribArray(l);gl.enableVertexAttribArray(0);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(0,n,gl.FLOAT,false,0,0)}
+function back2(){gl.useProgram(prog);gl.enableVertexAttribArray(loc3.aPos);gl.enableVertexAttribArray(loc3.aMc);gl.blendFunc(gl.ONE,gl.ONE)}
+const BUB={x:0,y:-.04,r:.3,ph:0};
+function drawBubble(now,dt,calm,w,h,d){
+  if(now>B.next){B.i=(B.i+1)%4;B.next=now+(SAY[B.i]?2600:2200)}const b=SAY[B.i]||42,g=glow*glow*glow;
+  for(let k=0;k<8;k++)B.w[k]+=(((b>>k)&1)-B.w[k])*(calm?1:Math.min(1,dt*1.5));
+  const T=calm?4:now/1000%4000,tap=now>B.tap?Math.max(0,1-(now-B.tap)/900):0,asp=h/w;
+  BUB.r+=((.30+.012*Math.sin(B.breath)+.10*glow+1.5*g)-BUB.r)*(calm?1:Math.min(1,dt*14));BUB.y=-.09*asp+.09*asp*glow;
+  if(PD){use2(PD,bufDust,4);gl.uniform4f(PD.uD,T,asp,(calm?.5:.85)*B.energy*(1-g),d*1.1);gl.uniform4f(PD.uE,BUB.x,BUB.y,BUB.r,glow*.9);gl.drawArrays(gl.POINTS,0,NDUST);back2()}
+  // La galassia dentro la bolla: la stessa del finale, vista da fuori
+  if(bufGal){BUB.ph-=dt*(calm?0:.10+5*glow*glow);galRot(BUB.ph,1.02-.7*glow,.45);gl.uniform1f(loc3.uAsp,w/h);gl.uniform1f(loc3.uPx,d);gl.uniform1f(loc3.uCy,-2*BUB.y/asp);gl.uniformMatrix3fv(loc3.uRot,false,GR);gl.uniform3f(loc3.uOff,GC[0]*SUN_GC,GC[1]*SUN_GC,GC[2]*SUN_GC);
+    drawObj(bufGal,NG,gl.POINTS,BUB.r*2.25/17000,.26*B.energy*(1-.5*g),.8,false);gl.uniform3f(loc3.uOff,0,0,0)}
+  if(PB){use2(PB,bufTri,2);gl.uniform3f(PB.uR,w,h,d);gl.uniform1fv(PB.uW,B.w);gl.uniform4f(PB.uG,BUB.x,BUB.y,BUB.r,glow*glow);gl.uniform4f(PB.uV,T,tap,.35+.65*B.energy,0);gl.drawArrays(gl.TRIANGLES,0,3);back2()}
+}
+const GR=new Float32Array(9);
+function galRot(ph,tilt,roll){                         // guarda il disco dall'alto, inclinato: righe della vista = assi della galassia girati
+  const c=Math.cos(ph),n=Math.sin(ph),ct=Math.cos(tilt),st=Math.sin(tilt),cr=Math.cos(roll),sr=Math.sin(roll);
+  for(let k=0;k<3;k++){const u=c*GC[k]+n*GY[k],v=-n*GC[k]+c*GY[k],y=ct*v+st*GN[k],z=-st*v+ct*GN[k];GR[k*3]=cr*u-sr*y;GR[k*3+1]=sr*u+cr*y;GR[k*3+2]=z}
+}
+// Una foto a tutto schermo. s: quanto è già polvere; k: 0 tutta nel punto o, 1 al suo posto
+function drawPhoto(im,s,k,o,light,zoom,burst,t,seed,w,h){
+  let j=texOf.indexOf(im);if(j<0){j=texOf[0]===SEQ.now?1:0;texOf[j]=im;gl.bindTexture(gl.TEXTURE_2D,TEX[j]);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im)}
+  const cols=150,rows=Math.ceil(cols*h/w),key=cols+'x'+rows;
+  if(key!==gridKey){gridKey=key;gridN=cols*rows;const g=new Float32Array(gridN*2);for(let i=0;i<gridN;i++){g[i*2]=(i%cols+.5)/cols;g[i*2+1]=((i/cols|0)+.5)/rows}bufGrid=vbuf(g)}
+  const K=Math.max(w/IW,h/IH)*zoom,uw=w/(IW*K),uh=h/(IH*K),cell=Math.max(w/cols,h/rows);
+  use2(PM,bufGrid,2);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX[j]);gl.uniform1i(PM.uX,0);
+  gl.uniform4f(PM.uP,0,0,1,1);gl.uniform4f(PM.uQ,.5-uw/2,.5-uh/2,uw,uh);gl.uniform4f(PM.uM,s,k,t,seed);gl.uniform4f(PM.uC,o.x*2-1,1-o.y*2,burst,cell);
+  gl.uniform4f(PM.uL,(cell+1)/(IW*K),(cell+1)/(IH*K),light,1);gl.drawArrays(gl.POINTS,0,gridN);back2();
+}
+// Un corpo celeste: la cella n dell'atlante, fatta di grani, con un po' di polvere che scappa dal bordo
+function drawBody(n,x,y,R,a,s,t,w,h){
+  if(!PM||!texSky||a<.01||R<1.5)return;
+  use2(PM,bufSpr,2);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texSky);gl.uniform1i(PM.uX,0);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  const cell=2*R/SPR;gl.uniform4f(PM.uP,x/w*2-1,1-y/h*2,2*R/w,2*R/h);gl.uniform4f(PM.uQ,(n%5)/5,(n/5|0)/4,.2,.25);gl.uniform4f(PM.uM,s,1,t*.35,n*1.7);gl.uniform4f(PM.uC,0,0,.3,Math.max(1.2,cell));
+  gl.uniform4f(PM.uL,.2/SPR*(cell+1)/cell,.25/SPR*(cell+1)/cell,a*1.1,.25);gl.drawArrays(gl.POINTS,0,SPR*SPR);back2();
+}
+/* Chi si incontra nel viaggio. Distanze vere (in anni luce, arrotondate) e direzioni vere; le grandezze no: sono ingrandite per vederle.
+   I pianeti: posizione di oggi, calcolata con orbite circolari, quindi con qualche grado di errore. */
+const PLAN=[['Mercurio','Mercury',3,.387,252.25,149472.67,.07],['Venere','Venus',4,.723,181.98,58517.82,.085],['Marte','Mars',5,1.524,-4.55,19140.3,.08],['Giove','Jupiter',6,5.203,34.4,3034.75,.17],['Saturno','Saturn',7,9.537,49.95,1222.49,.19],['Urano','Uranus',8,19.19,313.24,428.48,.12],['Nettuno','Neptune',9,30.07,-55.12,218.46,.12]];
+const DEEP=[['Nebulosa Elica','Helix Nebula',10,22.494,-20.84,650,.15],['Nebulosa Manubrio','Dumbbell Nebula',11,19.994,22.72,1300,.14],['buco nero Gaia BH1','black hole Gaia BH1',18,17.478,-.58,1560,.2],['Nebulosa Anello','Ring Nebula',12,18.893,33.03,2500,.12],
+  ['Occhio di Gatto','Cat\'s Eye',13,17.976,66.63,3300,.12],['Nebulosa Laguna','Lagoon Nebula',14,18.06,-24.38,4100,.14],['Nebulosa Granchio','Crab Nebula',15,5.575,22.01,6500,.14],['Cassiopea A','Cassiopeia A',16,23.391,58.8,11000,.14],['Sagittarius A*','Sagittarius A*',18,17.761,-29.01,26700,.15]];
+function bodies(){
+  const T=(Date.now()/864e5+2440587.5-2451545)/36525,rad=Math.PI/180,eps=23.44*rad,au=AU_S*LS_PC,out=[];
+  const ecl=(x,y)=>[x,y*Math.cos(eps),y*Math.sin(eps)],L0=(100.46+35999.37*T)*rad,ex=Math.cos(L0),ey=Math.sin(L0);
+  const add=(it,en,n,p,s,ly)=>out.push({n:{it,en},c:n,x:p[0],y:p[1],z:p[2],d:Math.hypot(...p),s,ly});
+  const ml=(218.32+481267.88*T)*rad;add('Luna','Moon',1,ecl(Math.cos(ml)*384400/C*LS_PC,Math.sin(ml)*384400/C*LS_PC),.17);
+  add('Sole','Sun',2,ecl(-ex*au,-ey*au),.24);
+  for(const[it,en,n,a,l,r,z]of PLAN){const q=(l+r*T)*rad;add(it,en,n,ecl((a*Math.cos(q)-ex)*au,(a*Math.sin(q)-ey)*au),z)}
+  for(const[it,en,n,ra,dec,ly,z]of DEEP)add(it,en,n,dirOf(ra,dec).map(v=>v*ly*LY_PC),z,ly);
+  return out;
+}
+let EARTH=0,BODY=bodies();
+const PAN=[0,0,0];                      // il punto che sta al centro dello schermo: prima noi, alla fine quasi il centro della Via Lattea
 const FS=`precision mediump float;varying vec3 vCol;varying float vA;uniform float uLine;
 void main(){float a=uLine>0.5?1.:smoothstep(.5,.05,length(gl_PointCoord-.5));gl_FragColor=vec4(vCol*a*vA,1.);}`;
 function glInit(){
@@ -904,11 +1057,11 @@ function glInit(){
   prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
   if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){gl=null;slab.dataset.gl='0';return}
   gl.useProgram(prog);
-  for(const n of['uRot','uInv','uAsp','uPx','uAlpha','uSize','uCy','uLine','uTint'])loc3[n]=gl.getUniformLocation(prog,n);
+  for(const n of['uRot','uInv','uAsp','uPx','uAlpha','uSize','uCy','uLine','uTint','uOff'])loc3[n]=gl.getUniformLocation(prog,n);
   loc3.aPos=gl.getAttribLocation(prog,'aPos');loc3.aMc=gl.getAttribLocation(prog,'aMc');
   gl.enableVertexAttribArray(loc3.aPos);gl.enableVertexAttribArray(loc3.aMc);
   gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
-  waveInit(sh);gl.useProgram(prog);
+  matterInit(sh);gl.useProgram(prog);
   // Un cerchio unitario sul piano dell'eclittica, per le distanze di riferimento
   const ring=[],eps=23.44*Math.PI/180;for(let i=0;i<160;i++){const a=i/160*Math.PI*2;ring.push(Math.cos(a),Math.sin(a)*Math.cos(eps),Math.sin(a)*Math.sin(eps),-2,.3)}
   bufRing=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufRing);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ring),gl.STATIC_DRAW);
@@ -933,6 +1086,7 @@ let rot=[1,0,0,0,1,0,0,0,1];
 function setRot(){const cy=Math.cos(V.yaw),sy=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch);rot=[cy,sp*sy,-cp*sy,-sy,sp*cy,-cp*cy,0,cp,sp]}
 // Dove cade sullo schermo un punto dello spazio (in parsec)
 function project(x,y,z,inv,w,h){
+  x-=PAN[0];y-=PAN[1];z-=PAN[2];
   const X=(rot[0]*x+rot[3]*y+rot[6]*z)*inv,Y=(rot[1]*x+rot[4]*y+rot[7]*z)*inv,Z=(rot[2]*x+rot[5]*y+rot[8]*z)*inv,wv=2.6-Z;
   return{x:(X*1.9/wv*.5+.5)*w,y:(1-((Y*1.9*(w/h)/wv+(1-2*oy))*.5+.5))*h,ok:wv>.25};
 }
@@ -982,7 +1136,7 @@ function drawWipe(now,w,h,d){
    In ognuna c'è un cerchio, sempre nello stesso punto e della stessa misura: cambia tutto, il cerchio resta.
    A ogni grido se ne scelgono circa centonovanta e se ne vedono circa centocinquanta, più o meno in quest'ordine. Colore e luce sono già pareggiati nei file:
    per questo il ritmo può essere veloce senza lampeggiare. Elenco e crediti: immagini/elenco.json. */
-const POOL=657,PACKS=24,USE=7,IW=480,IH=1040,LUCE0=.9,LUCE1=1.5;   // luce tra un impulso e l'altro, e durante l'impulso
+const POOL=657,PACKS=24,USE=7,IW=480,IH=1040,LUCE0=1.12,LUCE1=1.5;   // luce tra un impulso e l'altro, e durante l'impulso
 let IMGS=[],SEQ=[],shown=new Set();
 /* L'opera si misura da sola. Prima di trasmettere simula ogni taglio su una griglia di 18×39 celle e conta i lampi con la regola
    WCAG 2.3.1 (un lampo = due salti opposti di almeno il 10% di luce). Tra le immagini vicine nel racconto sceglie quella che ne fa
@@ -1000,13 +1154,15 @@ function*plan(l,out){
   for(const o of l)if(!o.l){x.drawImage(o.im,0,0,W,H);o.l=x.getImageData(0,0,W,H).data.slice()}
   let S={e:new Float32Array(N),d:new Int8Array(N),n:new Uint8Array(N)},T=[],last=null,worst=0;   // ultimo estremo, verso, salti nell'ultimo secondo
   const used=new Set(),B=new Uint8Array(N);
-  const tryOne=(o,ts,old)=>{                       // che cosa succede se in questo tratto c'è l'immagine o?
+  // Luce di un punto della foto con la luce g: la stessa formula del programma che la disegna
+  const lum=(L,p,g)=>{let r=L[p]*g,G=L[p+1]*g,b=L[p+2]*g,x=Math.max(r,G,b);if(x>255){const k=Math.min(.4,(x/255-1)*.7),q=255*k,z=255/x*(1-k);r=r*z+q;G=G*z+q;b=b*z+q}return .2126*LIN8[r|0]+.7152*LIN8[G|0]+.0722*LIN8[b|0]};
+  const tryOne=(o,ts,old,A,D)=>{                       // che cosa succede se in questo tratto c'è l'immagine o?
     const e=S.e.slice(),d=S.d.slice(),n=S.n.slice(),ev=[],first=[];let q=old,cost=0,soft=0;
     for(const t of ts){
-      const open=!old&&!T.length&&t===ts[0],g=LUCE0+(LUCE1-LUCE0)*morseLevel(t),L=o.l,rows=new Float32Array(H),mark=[];
+      const open=!old&&!T.length&&t===ts[0],g=LUCE0+(LUCE1-LUCE0)*morseLevel(t),L=o.l,rows=new Float32Array(H),mark=[],mix=last&&last!==o?clamp((1.28*(.3+.7*(t-A)/D)-.21)/.9,0,1):1;   // mix: quanta foto nuova si vede già sotto quella che si sbriciola
       while(q<T.length&&T[q][0]<=t-1000){for(const i of T[q][1])n[i]--;q++}
       for(let i=0,r=0;i<N;i++,r=i/W|0){
-        const p=i*4,v=.2126*LIN8[Math.min(255,L[p]*g|0)]+.7152*LIN8[Math.min(255,L[p+1]*g|0)]+.0722*LIN8[Math.min(255,L[p+2]*g|0)],a=e[i];
+        const p=i*4,v=mix<1?lum(L,p,g)*mix+lum(last.l,p,g)*(1-mix):lum(L,p,g),a=e[i];
         if((d[i]===1&&v>a)||(d[i]===-1&&v<a))e[i]=v;
         else if(v-a>=.08&&a<.8&&d[i]!==1){d[i]=1;e[i]=v;n[i]++;mark.push(i)}
         else if(a-v>=.08&&v<.8&&d[i]!==-1){d[i]=-1;e[i]=v;n[i]++;mark.push(i)}
@@ -1021,10 +1177,10 @@ function*plan(l,out){
   let old=0;
   for(let j=0;j<CUTS.length;j++){
     const a=CUTS[j],b=j+1<CUTS.length?CUTS[j+1]:total()+REL,ts=[];for(let t=a+8;t<b;t+=33)ts.push(t);
-    const pos=j*(l.length-1)/(CUTS.length-1),near=[];for(let i=Math.max(0,Math.floor(pos-7));i<=pos+8&&i<l.length;i++)if(!used.has(i))near.push(i);
+    const D=Math.min(230,(j+1<CUTS.length?b-a:250)*1.05),pos=j*(l.length-1)/(CUTS.length-1),near=[];for(let i=Math.max(0,Math.floor(pos-9));i<=pos+10&&i<l.length;i++)if(!used.has(i))near.push(i);
     let best=null,who=-1;
-    for(const i of near){const r=tryOne(l[i],ts,old);r.v=r.cost*4+r.soft+Math.abs(i-pos)*.003;if(!best||r.v<best.v){best=r;who=i}}
-    if(last&&(!best||best.cost>SAFE)){const r=tryOne(last,ts,old);if(!best||r.cost<best.cost){best=r;who=-1}}
+    for(const i of near){const r=tryOne(l[i],ts,old,a,D);r.v=r.cost*4+r.soft+Math.abs(i-pos)*.003;if(!best||r.v<best.v){best=r;who=i}}
+    if(last&&(!best||best.cost>SAFE)){const r=tryOne(last,ts,old,a,D);if(!best||r.cost<best.cost){best=r;who=-1}}
     if(who>=0){used.add(who);last=l[who]}
     S=best;old=best.q;T.push(...best.ev);worst=Math.max(worst,best.cost);out.push(last);yield;
   }
@@ -1043,6 +1199,20 @@ function loadImages(){
   let left=USE;const done=()=>{if(!--left)ahead()},ahead=()=>{if(IMGS===run&&slab.dataset.state!=='transmit'&&sequence(9))setTimeout(ahead,24)};
   next();next();next();
 }
+const cutAt=e=>{let i=0;while(i<CUTS.length-1&&CUTS[i+1]<=e)i++;return i};
+function drawTx(now,w,h,t){
+  const e=now-txStart,TOTAL=total();if(e<0)return;
+  const m=morseLevel(e),end=clamp((e-TOTAL-REL*.4)/440,0,1);if(end>=1)return;
+  let hit=0;for(const[a0]of ONS)if(e>=a0)hit=a0;
+  const i=cutAt(e),im=SEQ[i]||null,zoom=1.012+.035*Math.exp(-(e-hit)/110),light=LUCE0+(LUCE1-LUCE0)*m,o=end>0?{x:.5,y:oy}:txEye||{x:.5,y:.5},k=end>0?1-end*end*(3-2*end):clamp(e/720,0,1);
+  if(!im)return;
+  if(!shown.has(im.k)){shown.add(im.k);slab.dataset.img=String(shown.size)}
+  SEQ.now=im.im;drawPhoto(im.im,0,k,o,light,zoom,.5,t,i%17,w,h);
+  // La foto di prima diventa polvere e se ne va
+  let j=i-1;while(j>=0&&SEQ[j]===im)j--;let c=i;while(c>0&&SEQ[c-1]===im)c--;
+  const D=Math.min(230,(i+1<CUTS.length?CUTS[i+1]-CUTS[i]:250)*1.05),p=(e-CUTS[c])/D;
+  if(j>=0&&p<1&&end===0)drawPhoto(SEQ[j].im,.3+.7*p,k,o,light,zoom,.55,t,c%17,w,h);
+}
 let prevT=0,hueS=28,ringOf=null,ringBytes=new Uint8Array(0);
 // Se un fotogramma fallisce, il successivo parte lo stesso: l'opera non si ferma mai.
 function frame(now){requestAnimationFrame(frame);try{draw(now)}catch(e){}}
@@ -1053,7 +1223,7 @@ function draw(now){
   /* --- stato del gesto --- */
   if(hold){
     const e=now-hold.t;glow=Math.min(1,e/HOLD_MS);
-    while(hold.tick<TICKS.length&&e>=TICKS[hold.tick]){hold.tick++;if(!calm)ripples.push({t:now,x:gx,y:gy})}
+    while(hold.tick<TICKS.length&&e>=TICKS[hold.tick]){hold.tick++}
     if(glow>=1)wake();
   }else glow=Math.max(0,glow-(state==='idle'?.035:.02));
 
@@ -1069,22 +1239,33 @@ function draw(now){
     V.log+=(V.target-V.log)*(calm?1:Math.min(1,dt*3.2));
     if(humOsc.length&&ac&&state==='idle')humOsc.forEach(([o,f])=>o.frequency.setTargetAtTime(f,ac.currentTime,.5));
   }
+  if(state==='readout'&&!still.matches)V.target=Math.min(LOG_MAX+.3,V.target+dt*.012);   // alla fine lo sguardo continua ad allontanarsi, piano
   if(!calm&&!drag)V.yaw+=dt*.045*V.spin;
   V.spin+=(1-V.spin)*dt*.4;
-  const aT=state==='idle'?(hold?glow*glow:0):state==='compose'?.55:state==='transmit'?.5:1;
+  const aT=state==='idle'||state==='transmit'?0:state==='compose'?.3:1;
   V.alpha+=(aT-V.alpha)*(calm?1:Math.min(1,dt*4));
   oy+=((state==='compose'?composeY:.37)-oy)*(calm?1:Math.min(1,dt*4));
   setRot();
+  {const q=state==='journey'||state==='readout'?.8*SUN_GC*smooth(3.1,4.05,V.log):0;for(let k=0;k<3;k++)PAN[k]=GC[k]*q}
   const R=10**V.log,inv=1/R,cryS=last?(wall-last.t)/1000:0;
   slab.dataset.field=V.log.toFixed(2);
 
   /* --- WebGL: stelle e cerchi di riferimento --- */
   if(gl){
     gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
-    if(state==='idle'||state==='compose')drawWave(now,dt,calm,w,h,d,B.energy*(state==='idle'?.5+.5*glow+(calm?0:.08*Math.sin(B.breath)):0));
+    if(state==='idle')drawBubble(now,dt,calm,w,h,d);
     gl.uniformMatrix3fv(loc3.uRot,false,rot);gl.uniform1f(loc3.uAsp,w/h);gl.uniform1f(loc3.uPx,d);gl.uniform1f(loc3.uCy,1-2*oy);
-    if(bufStars)drawObj(bufStars,nStars,gl.POINTS,inv,V.alpha*clamp(1.12-.2*Math.max(0,V.log),.34,1),1,false);
-    if(state==='journey'||state==='readout')RINGS.forEach((s,i)=>{const k=s*LS_PC*inv;if(k>.03&&k<3.6)drawObj(bufRing,160,gl.LINE_LOOP,k,.75*V.alpha*smooth(.03,.12,k)*smooth(3.6,1.6,k),1,true,RING_RGB[i])});
+    gl.uniform3f(loc3.uOff,PAN[0],PAN[1],PAN[2]);const far=smooth(3.55,2.5,V.log);
+    if(bufStars&&far>.01)drawObj(bufStars,nStars,gl.POINTS,inv,V.alpha*far*clamp(1.12-.2*Math.max(0,V.log),.34,1),1,false);
+    if((state==='journey'||state==='readout')&&bufGal)drawObj(bufGal,NG,gl.POINTS,inv,V.alpha*.85*smooth(2.2,3.7,V.log),1,false);
+    if(state==='journey'||state==='readout')RINGS.forEach((s,i)=>{const k=s*LS_PC*inv;if(k>.03&&k<3.6)drawObj(bufRing,160,gl.LINE_LOOP,k,.45*V.alpha*smooth(.03,.12,k)*smooth(3.6,1.6,k),1,true,RING_RGB[i])});
+    // Terra, pianeti, nebulose, buchi neri
+    if(state==='journey'||state==='readout'){
+      const o=project(0,0,0,inv,w,h),e=clamp(.42*LS_PC*inv,0,.3)*w;EARTH=e;drawBody(0,o.x,o.y,e,V.alpha,.05,t,w,h);
+      for(const b of BODY){const k=b.d*inv,a=smooth(.10,.28,k)*smooth(2.2,1.5,k)*V.alpha;b.a=0;if(a<.02)continue;const p=project(b.x,b.y,b.z,inv,w,h);if(!p.ok)continue;b.a=a;b.p=p;b.R=b.s*Math.min(1.2,k)*w*(b.ly?1.15:.8);drawBody(b.c,p.x,p.y,b.R,a,calm?.05:.16+.05*Math.sin(t*.7+b.c),t,w,h)}
+    }
+    // La trasmissione: la foto nuova sotto, quella vecchia sopra che si sbriciola
+    if(txStart&&!calm&&PM)drawTx(now,w,h,t);
   }
 
   /* --- sovrimpressione: il colore del luogo, i nomi, il segno, la trasmissione --- */
@@ -1095,13 +1276,13 @@ function draw(now){
   else if(state==='compose'&&bytes.length)hueNow=hueOf(bytes[bytes.length-1]);
   else if(state==='transmit'&&txStart)hueNow=HUES[Math.max(0,ONS.filter(([a0])=>now-txStart>=a0).length-1)%9];
   hueS=lerpHue(hueS,hueNow,calm?1:Math.min(1,dt*3));slab.style.setProperty('--h',hueS.toFixed(0));
-  {const fa=state==='idle'?.55*glow:state==='compose'?.2:state==='transmit'?0:.24*V.alpha;
+  {const fa=state==='journey'?.12*V.alpha*smooth(2.6,1,V.log):0;
     if(fa>.004){const fx=(state==='idle'?gx:.5)*w,fy=(state==='idle'?gy:oy)*h,g=hx.createRadialGradient(fx,fy,0,fx,fy,Math.hypot(w,h)*.62);
       g.addColorStop(0,hsl(hueS,100,58,fa));g.addColorStop(.45,hsl(hueS+35,100,45,fa*.45));g.addColorStop(1,hsl(hueS+70,100,40,0));hx.fillStyle=g;hx.fillRect(0,0,w,h)}}
-  const f=10*d;hx.font=`${f}px ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace`;hx.textBaseline='middle';
+  const f=10*d;hx.font=`${f}px "Kode Mono",monospace`;hx.textBaseline='middle';
   const lab=(txt,x,y,a,align,tone)=>{
-    const tw=hx.measureText(txt).width,x0=align==='right'?x-tw:x;hx.fillStyle=`rgba(0,0,0,${.6*Math.min(1,a*1.5)})`;hx.fillRect(x0-3*d,y-f*.72,tw+6*d,f*1.44);
-    hx.fillStyle=`rgba(${tone||'244,242,238'},${a})`;hx.textAlign=align||'left';hx.fillText(txt,x,y);
+    hx.shadowColor=`rgba(0,0,0,${Math.min(1,a*1.6)})`;hx.shadowBlur=5*d;
+    hx.fillStyle=`rgba(${tone||'244,242,238'},${a})`;hx.textAlign=align||'left';hx.fillText(txt,x,y);hx.fillText(txt,x,y);hx.shadowBlur=0;
   };
   if(V.alpha>.05&&(state==='journey'||state==='readout')){
     const tt=T[lang],placed=[],xl=w*.05,xr=w*.95;
@@ -1120,15 +1301,21 @@ function draw(now){
       }
     }
     const kmTxt=`${tt.cry.toUpperCase()} ${fmt(cryS*C)} KM`;slab.dataset.km=String(Math.floor(cryS*C));
-    if(here){const txt=tt.you.toUpperCase(),tw=Math.max(hx.measureText(txt).width,hx.measureText(kmTxt).width);placed.push([o.x-12*d,o.y-12*d,o.x+11*d+tw,o.y+f*2.2]);lab(txt,o.x+9*d,o.y,V.alpha*.85,'left','255,207,143');lab(kmTxt,o.x+9*d,o.y+f*1.5,V.alpha*.7,'left','255,207,143')}
-    else if(last){const k=cryS*LS_PC*inv,p={x:o.x+k*1.9/2.6*.5*w,y:o.y};if(p.x<xr-60*d){placed.push([p.x+4*d,p.y-f*.8,p.x+12*d+hx.measureText(kmTxt).width,p.y+f*.8]);lab(kmTxt,p.x+8*d,p.y,V.alpha*.85,'left','255,207,143')}}
+    if(here){const txt=tt.you.toUpperCase(),tw=Math.max(hx.measureText(txt).width,hx.measureText(kmTxt).width);const gal=V.log>3.6,sx=gal&&project(GC[0]*SUN_GC,GC[1]*SUN_GC,GC[2]*SUN_GC,inv,w,h).x>=o.x&&o.x-tw-14*d>4*d,ly=o.y-(gal?f*2.4:0),q=sx?o.x-9*d:Math.min(o.x+Math.max(9*d,EARTH*.8+7*d),w-tw-10*d),al=sx?'right':'left';placed.push(sx?[q-tw,ly-12*d,o.x+12*d,o.y+f*2.2]:[o.x-12*d,ly-12*d,q+tw+2*d,o.y+f*2.2]);lab(txt,q,ly,V.alpha*.85,al,'255,207,143');lab(kmTxt,q,ly+f*1.5,V.alpha*.7,al,'255,207,143')}
+    else if(last){const k=cryS*LS_PC*inv,p={x:o.x+k*1.9/2.6*.5*w,y:o.y};if(p.x<xr-60*d){const tw=hx.measureText(kmTxt).width,sotto=p.x+12*d+tw>w,qx=sotto?o.x-tw/2:p.x+8*d,qy=sotto?o.y+k*1.9/2.6*.5*w+f*1.6:p.y;placed.push([qx-4*d,qy-f*.8,qx+4*d+tw,qy+f*.8]);lab(kmTxt,qx,qy,V.alpha*.85,'left','255,207,143')}}
     // Le distanze di riferimento
     RINGS.forEach((s,i)=>{
+      if(i<2)return;                                         // Luna e Sole hanno già il loro nome
       const k=s*LS_PC*inv,a=smooth(.06,.16,k)*smooth(1.5,1.05,k)*V.alpha;if(a<.03)return;
       const eps=23.44*Math.PI/180,rr=s*LS_PC,ang=-V.yaw+.9,p=project(Math.cos(ang)*rr,Math.sin(ang)*Math.cos(eps)*rr,Math.sin(ang)*Math.sin(eps)*rr,inv,w,h);
       const txt=tt.rings[i].toUpperCase(),tw=hx.measureText(txt).width,bx=Math.min(p.x+6*d,xr-tw),box=[bx-2*d,p.y-f*.7,bx+tw+2*d,p.y+f*.7];
       if(!hit(box)){placed.push(box);lab(txt,bx,p.y,a,'left',RING_RGB[i].join(','))}
     });
+    // Pianeti, nebulose, buchi neri
+    for(const b of BODY){
+      if(!b.a||b.a<.12)continue;const name=b.n[lang].toUpperCase()+(b.ly?' ~'+fmt(b.ly)+' '+tt.ly:''),tw=hx.measureText(name).width,bx=clamp(b.p.x-tw/2,xl,xr-tw),y=b.p.y+b.R*.86+f,box=[bx-2*d,y-f*.7,bx+tw+2*d,y+f*.7];
+      if(b.p.x<0||b.p.x>w||hit(box))continue;placed.push(box);lab(name,bx,y,b.a*.9,'left');
+    }
     // Le stelle con un nome: prima Proxima, poi le più luminose
     for(const s of NPOS.slice().sort((a,b)=>(b.name==='Proxima Centauri')-(a.name==='Proxima Centauri')||a.mag-b.mag)){
       const k=s.d*inv,a=smooth(.1,.22,k)*smooth(1.3,.95,k)*V.alpha;if(a<.03||placed.length>6)continue;
@@ -1150,8 +1337,7 @@ function draw(now){
   if(state==='idle'&&!hold&&!B.asleep&&idleFor>45000){B.asleep=true;voice.sigh()}
   B.energy+=((B.asleep?.4:1)-B.energy)*dt*1.5;
   B.breath+=dt*(Math.PI*2/8)*(B.asleep?.55:1)*(.8+.4*noise(t*.13));
-  slab.style.setProperty('--b',calm?'.4':(B.energy*(.14+.5*(.5+.5*Math.sin(B.breath)))).toFixed(3));
-  $('hint').classList.toggle('show',state==='idle'&&!hold&&idleFor>3500);
+  slab.classList.toggle('held',state==='idle'&&glow>.12);$('hint').classList.toggle('show',state==='idle'&&!hold&&idleFor>3500);
   // Onde mentre tieni premuto
   ripples=ripples.filter(r=>now-r.t<900);
   for(const r of ripples){const k=Math.max(0,(now-r.t)/900);hx.strokeStyle=hsl(r.hue??hueS,100,76,(r.small?.7:.5)*(1-k));hx.lineWidth=(r.small?1.5:1)*d;hx.beginPath();hx.arc(r.x*w,r.y*h,w*(r.small?.05+.12*k:.06+.5*k),0,7);hx.stroke()}
@@ -1163,25 +1349,8 @@ function draw(now){
      nel punto da cui parte il viaggio. */
   if(txStart){
     const e=now-txStart,TOTAL=total(),m=e<0?0:calm?.5*Math.min(1,e/500):morseLevel(e);
-    const D=Math.hypot(w,h);
-    hx.fillStyle=`rgba(0,0,0,${clamp((e+260)/260,0,1)})`;hx.fillRect(0,0,w,h);
-    if(calm){const g=hx.createLinearGradient(0,0,0,h);HUES.forEach((hu,i)=>g.addColorStop(i/8,hsl(hu,100,60,m)));hx.fillStyle=g;hx.fillRect(0,0,w,h)}
-    else if(e>=0){
-      const end=clamp((e-TOTAL-REL)/360,0,1),open=clamp(e/700,0,1),hit=ONS.filter(([a0])=>e>=a0),hue=HUES[Math.max(0,hit.length-1)%9],since=e-hit[hit.length-1][0];
-      let i=0;while(i<CUTS.length-1&&CUTS[i+1]<=e)i++;
-      const im=SEQ[i]||null,K=Math.max(w/IW,h/IH)*(1.01+.035*Math.exp(-since/110)),light=(LUCE0+(LUCE1-LUCE0)*m);
-      if(end<1){
-        const k=end>0?(1-end)*(1-end):open*open*(3-2*open),o=end>0||!txEye?{x:.5*w,y:(end>0?oy:.5)*h}:{x:txEye.x*w,y:txEye.y*h};
-        hx.save();if(end>0||open<1){shape(hx,o.x,o.y,Math.max(1,D*1.1*k),t*2.4,1.2,0,0);hx.clip()}
-        if(im){
-          if(!shown.has(im.k)){shown.add(im.k);slab.dataset.img=String(shown.size)}
-          hx.imageSmoothingQuality='high';hx.globalAlpha=Math.min(1,light);hx.drawImage(im.im,(w-IW*K)/2,(h-IH*K)/2,IW*K,IH*K);hx.globalAlpha=1;
-          // Oltre il pieno: moltiplica la luce della foto. Resta nitida, non diventa nebbia bianca
-          if(light>1){const q=Math.round(255*(1-1/light));hx.globalCompositeOperation='color-dodge';hx.fillStyle=`rgb(${q},${q},${q})`;hx.fillRect(0,0,w,h);hx.globalCompositeOperation='source-over'}
-        }else{hx.fillStyle=hsl(hue,100,60,.35+.65*m);hx.fillRect(0,0,w,h)}   // nessuna immagine arrivata: solo colore
-        hx.restore();
-      }
-    }
+    if(calm){hx.fillStyle=`rgba(0,0,0,${clamp((e+260)/260,0,1)})`;hx.fillRect(0,0,w,h);const g=hx.createLinearGradient(0,0,0,h);HUES.forEach((hu,i)=>g.addColorStop(i/8,hsl(hu,100,60,m)));hx.fillStyle=g;hx.fillRect(0,0,w,h)}
+    else if(!gl||!PM){const im=SEQ[cutAt(e)];if(im&&e>=0&&e<TOTAL+REL){const K=Math.max(w/IW,h/IH);hx.globalAlpha=Math.min(1,LUCE0+(LUCE1-LUCE0)*m);hx.drawImage(im.im,(w-IW*K)/2,(h-IH*K)/2,IW*K,IH*K);hx.globalAlpha=1;shown.add(im.k);slab.dataset.img=String(shown.size)}}
     slab.style.setProperty('--m',m.toFixed(3));slab.dataset.mt=now.toFixed(1);
   }
 
