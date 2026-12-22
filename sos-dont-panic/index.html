@@ -183,6 +183,7 @@ it:{
   cap:"Lo sguardo corre più veloce della luce. Il tuo grido no.",
   note:"Prototipo · nulla viene ancora trasmesso nello spazio",
   cry:"grido",you:"tu sei qui",ly:"a.l.",
+  mln:"milioni",web:"Ogni punto è una galassia. Il tuo grido è ancora qui.",
   rings:["Luna","Sole","orbita di Nettuno","1 giorno luce","1 anno luce","100 anni luce"],
   gWarn:"Luce molto forte e immagini veloci. Se sei fotosensibile o soffri di epilessia, scegli la versione calma.",gCalm:"Versione calma",gCalmOn:"Versione calma: sì",gCam:"Il telefono chiede la fotocamera: serve solo per la torcia. L'opera non riprende nulla.",
   eye:"Tocca il buco nero: spazio. Tienilo premuto: lancia.",
@@ -196,7 +197,7 @@ it:{
     "Il telefono è il monolite. All'inizio c'è un mare di bolle, come schiuma: ogni bolla è un universo immaginato, quella al centro è il nostro. Tienine premuta una: si apre un buco nero. Intorno girano le lettere: dentro le vocali, fuori le consonanti in ordine alfabetico. Tocca il centro per lo spazio, tienilo premuto per lanciare il grido.",
     "Questo è un prototipo. Il telefono trasmette S.O.S. con luce, suono e vibrazione. Nessun messaggio viene ancora inviato nello spazio con un'antenna. Anche l'attestato finale lo dice.",
     "Ogni lettera ha un colore. È il colore della sua luce intorno al buco nero e del suo arco nel cerchio del grido, che si allarga alla velocità della luce.",
-    "I punti sono 109.400 stelle vere del catalogo HYG, ognuna alla sua posizione e alla sua distanza. I loro colori sono quelli veri, resi più vivi. Pianeti e nebulose sono foto della NASA fatte di particelle: la distanza è vera, la grandezza no, altrimenti non si vedrebbero. I pianeti sono circa dove si trovano oggi. Il buco nero è calcolato, non fotografato. La Via Lattea alla fine è un modello: nessuno l'ha mai vista da fuori.",
+    "I punti sono 109.400 stelle vere del catalogo HYG, ognuna alla sua posizione e alla sua distanza. I loro colori sono quelli veri, resi più vivi. Pianeti, sonde, nebulose e galassie sono punti di luce: la distanza è vera, la grandezza no, altrimenti non si vedrebbero. Pianeti e sonde sono circa dove si trovano oggi. La Via Lattea è un modello: nessuno l'ha mai vista da fuori. La ragnatela alla fine è vera: 44.782 galassie misurate dai telescopi (2MASS e Sloan). È solo una fetta, e le zone nere ai lati non sono vuote: lì non abbiamo misure. I colori dicono quanto è affollata la zona.",
     "Quello che scrivi resta solo su questo telefono. Non viene inviato a nessuno.",
     "La scrittura aliena è nostra, ed è un vero carattere: si chiama SOS Onda. Ogni lettera è un piccolo sistema solare. Il bordo ha un'onda per ogni bit acceso, e sull'orbita c'è un pianeta per ogni bit acceso. Una parola è un segno solo: le orbite stanno una dentro l'altra.",
     "Attenzione: durante la trasmissione lo schermo è molto luminoso e le immagini cambiano fino a 12 volte al secondo. Il segnale lampeggia due volte al secondo. Se sei sensibile alle luci, tocca «Versione calma» all'inizio, o attiva «Riduci movimento» sul telefono: niente lampi e niente immagini veloci.",
@@ -214,6 +215,7 @@ en:{
   cap:"The view moves faster than light. Your cry does not.",
   note:"Prototype · nothing is sent into space yet",
   cry:"cry",you:"you are here",ly:"ly",
+  mln:"million",web:"Every dot is a galaxy. Your cry is still here.",
   rings:["Moon","Sun","orbit of Neptune","1 light day","1 light year","100 light years"],
   gWarn:"Very strong light and fast pictures. If you are sensitive to light or have epilepsy, choose the calm version.",gCalm:"Calm version",gCalmOn:"Calm version: on",gCam:"Your phone asks for the camera: it is only for the torch. The work does not film anything.",
   eye:"Tap the black hole: space. Hold it: launch.",
@@ -227,7 +229,7 @@ en:{
     "The phone is the monolith. It starts with a sea of bubbles, like foam: each bubble is an imagined universe, and the one in the centre is ours. Press and hold one: a black hole opens. The letters turn around it: the vowels are inside, the consonants are outside in alphabetical order. Tap the centre for a space, press and hold it to launch your cry.",
     "This is a prototype. The phone sends S.O.S. with light, sound and vibration. No message is sent into space with an antenna yet. The certificate at the end says this too.",
     "Each letter has a colour. It is the colour of its light around the black hole and of its arc in the circle of the cry, which grows at the speed of light.",
-    "The dots are 109,400 real stars from the HYG catalogue, each one at its real position and distance. Their colours are the real ones, made stronger. Planets and nebulae are NASA photos made of particles: the distance is real, the size is not, or you could not see them. The planets are about where they are today. The black hole is calculated, not photographed. The Milky Way at the end is a model: no one has ever seen it from outside.",
+    "The dots are 109,400 real stars from the HYG catalogue, each one at its real position and distance. Their colours are the real ones, made stronger. Planets, probes, nebulae and galaxies are dots of light: the distance is real, the size is not, or you could not see them. Planets and probes are about where they are today. The Milky Way is a model: no one has ever seen it from outside. The web at the end is real: 44,782 galaxies measured by telescopes (2MASS and Sloan). It is only one slice, and the black areas at the sides are not empty: we have no data there. The colours show how crowded each area is.",
     "Your words stay only on this phone. They are not sent to anyone.",
     "The alien writing is ours, and it is a real font: its name is SOS Onda. Each letter is a small solar system. Its edge has one wave for each bit that is on, and its orbit has one planet for each bit that is on. A word is one single sign: the orbits sit one inside the other.",
     "Warning: during the transmission the screen is very bright and the pictures change up to 12 times per second. The signal flashes two times per second. If light is a problem for you, tap “Calm version” at the start, or turn on “Reduce motion” on your phone: no flashes and no fast pictures.",
@@ -297,9 +299,12 @@ const NAMED=[
 ["Rigel", 5.242, -8.2, 863.0, 0.18],
 ["Deneb", 20.691, 45.28, 1412.0, 1.25]
 ];
+// Il colore vero delle stelle con un nome che non sono bianche o azzurre
+const STAR_RGB={};for(const n of['Proxima Centauri',"Barnard's Star",'Wolf 359','Lalande 21185','Ross 154','Ross 248','Lacaille 9352','Ross 128','EZ Aqr','Struve 2398 A','Struve 2398 B','Groombridge 34',"Luyten's Star","Kapteyn's Star",'Lacaille 8760','Betelgeuse','Antares','Gacrux'])STAR_RGB[n]='255,92,62';
+for(const n of['Epsilon Eridani','61 Cygni','Epsilon Indi','Pollux','Arcturus','Aldebaran'])STAR_RGB[n]='255,160,74';for(const n of['Alpha Centauri','Tau Ceti','Capella','Procyon'])STAR_RGB[n]='255,226,140';
 // Distanze di riferimento: [secondi luce]
 const RINGS=[384400/C,AU_S,30.07*AU_S,86400,LY_S,100*LY_S];
-const LOG_MIN=Math.log10(1.5*LS_PC),LOG_START=Math.log10(3*LS_PC),LOG_HOME=Math.log10(4.3),LOG_MAX=Math.log10(12500);   // si arriva a vedere tutta la Via Lattea
+const LOG_MIN=Math.log10(1.5*LS_PC),LOG_START=Math.log10(3*LS_PC),LOG_HOME=Math.log10(4.3),LOG_MAX=Math.log10(165e6);   // si arriva fino alla ragnatela cosmica
 
 /* I colori. Nove, un giro intero della ruota: mare, terra, animali, prime opere, arte e lavoro, ferite, Luna, Terra da lontano, pianeti.
    Sono i nove impulsi di S.O.S. */
@@ -564,7 +569,7 @@ slab.addEventListener('pointerdown',e=>{
 slab.addEventListener('pointermove',e=>{
   if(hold)point(e);
   // Alla fine il cielo si può girare con un dito
-  if(state==='readout'&&drag){V.yaw+=(e.clientX-drag[0])*.006;V.pitch=clamp(V.pitch+(e.clientY-drag[1])*.005,-1.2,1.2);V.spin=0;drag=[e.clientX,e.clientY]}
+  if(state==='readout'&&drag){V.yaw+=(e.clientX-drag[0])*.006;V.pitch=clamp(V.pitch+(e.clientY-drag[1])*.005,-1.45,1.45);V.spin=0;drag=[e.clientX,e.clientY]}
 });
 function release(e){
   drag=null;
@@ -815,7 +820,7 @@ async function transmit(c){
 }
 /* ---------- Il viaggio: il grido si allarga alla velocità della luce, lo sguardo si allontana molto più in fretta ---------- */
 let journey=null;
-const J_WAIT=2600,J_FLY=19000;
+const J_WAIT=2600,J_FLY=27000;
 function launch(c){
   BODY=bodies();  pending=null;c.t=Date.now();cries.push(c);if(cries.length>500)cries=cries.slice(-500);store.set(KEY,cries);
   last=c;buzz(120);note(330,1320,2.4,.04,0,'sine');startWipe(1,.5,oy,800);
@@ -826,7 +831,7 @@ function launch(c){
   if(still.matches){V.log=V.target=LOG_MAX;later(()=>poem('poemLine',far,3200),300);later(()=>poem('poemLine',back,3200),3900);later(arrive,7400);return}
   journey={t:performance.now(),mark:0};
   // Le frasi del viaggio, una alla volta
-  later(()=>poem('poemLine',t.cap,5200),1200);later(()=>poem('poemLine',far,4400),7600);later(()=>poem('poemLine',back,4000),12900);
+  later(()=>poem('poemLine',t.cap,5200),1200);later(()=>poem('poemLine',far,4400),8600);later(()=>poem('poemLine',back,4000),14600);later(()=>poem('poemLine',t.web,4600),24600);
 }
 function arrive(){
   journey=null;setState('readout');say(T[lang].stLand);
@@ -914,7 +919,7 @@ vA=uAlpha*smoothstep(4.5,2.2,r)*clamp(lum,.3,1.);
 if(w<.25||r>4.5){gl_PointSize=0.;vA=0.;}
 float t=clamp(aMc.y,0.,1.);
 vCol=mix(vec3(.3,.5,1.),vec3(.72,.9,1.),smoothstep(.08,.3,t));vCol=mix(vCol,vec3(1.,.86,.34),smoothstep(.34,.52,t));vCol=mix(vCol,vec3(1.,.5,.2),smoothstep(.56,.74,t));vCol=mix(vCol,vec3(1.,.26,.3),smoothstep(.76,.95,t));
-vCol*=uTint;}`;
+vCol=mix(vCol,vec3(1.,.36,.72),smoothstep(.95,1.,t))*uTint;}`;
 /* ---------- La bolla ----------
    All'inizio c'è una bolla d'acqua. Il suo bordo è una lettera della nostra lingua: scrive S, O, S. La luce sul bordo viene dal
    video di riferimento: ogni colore si spegne a una distanza diversa. Da un lato bianco, oro e arancio; dall'altro nero, viola e blu.
@@ -946,24 +951,27 @@ float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
 vec3 pal(float h){return .5+.5*cos(6.2832*(h+vec3(0.,.33,.67)));}
 mat2 ro(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
-// Un campo di densità diventa grani: più è denso, più grani si accendono
-float gr(vec2 q,float d,float K){vec2 u=q*K,i=floor(u);float r=h2(i+uU.y*17.);vec2 o=fract(u)-.5-.25*vec2(r-.5,h2(i+3.3)-.5);return step(r,d)*smoothstep(.5,.12,length(o))*(.45+.9*h2(i+9.1));}
+// Un campo di densità diventa punti di luce colorati: più è denso, più punti si accendono
+vec3 gr(vec2 q,float d,float K,float h){vec2 u=q*K,i=floor(u);float b=h2(i+9.1),l=length(fract(u)-.5-.36*(vec2(h2(i+3.3),h2(i+5.7))-.5)),R=.14+.17*b*b,k=smoothstep(R,R*.3,l);
+return step(h2(i+uU.y*17.),d)*(k*mix(pal(h+.35*b),vec3(1.),.05+.35*k*b)*(1.+.9*b)+pal(h+.35*b)*smoothstep(.31,0.,l)*.4);}
+// Un corpo solo: un cuore chiaro e il suo alone
+vec3 pt(vec2 q,float r,vec3 c){float l=length(q);return mix(c,vec3(1.),.42*smoothstep(r*.7,0.,l))*smoothstep(r,r*.6,l)*1.3+c*exp(-l/r*.9)*.5;}
 vec3 uni(vec2 u,float y,float se,float hu,float T,float K){
 vec3 A=pal(hu),B=pal(hu+.28),c=vec3(0.);float R=length(u);
-c+=gr(u*ro(se),.035,K*.55)*mix(vec3(1.),B,.4)*.8;
+c+=gr(u*ro(se)+3.,.05,K,hu+.5)*.45;
 if(y<.5){vec2 q=u*ro(se*6.);q.y/=.35+.5*fract(se*7.3);q*=ro(T*.12+se);float r=length(q),n=2.+floor(3.*fract(se*3.7)),a=atan(q.y,q.x),m=pow(.5+.5*cos(n*(a-log(r+.03)*(1.9+fract(se*5.1)))),2.5),d=exp(-r*3.)*(.10+1.5*m);
-c+=gr(q,d,K)*mix(A,B,smoothstep(.1,.8,r))*2.1+A*d*.22+vec3(1.,.93,.8)*exp(-r*r*70.)*1.3;}
+c+=gr(q,d*1.25,K,hu+.3*r)*1.25+A*d*.10+pt(q,.10,mix(vec3(1.,.86,.6),A,.25));}
 else if(y<1.5){vec2 q=u*ro(se*6.);float r=length(q);vec2 k=vec2(q.x,q.y/.24);float D=length(k),dop=1.-.65*q.x/max(D,.1),g=.55+.6*n2(vec2(D*22.,2.2*sin(atan(k.y,k.x)-T*.5)+2.2));
 float up=exp(-pow((r-.31)/.035,2.)),di=smoothstep(.30,.38,D)*exp(-(D-.34)*3.2);vec3 H=mix(vec3(1.,.95,.85),A,.55);
 c*=smoothstep(.2,.45,r);c+=H*up*(.8+.5*g)*dop;c*=smoothstep(.20,.235,r);if(q.y>-.03||r>.25)c+=H*di*g*dop*1.25;}
 else if(y<2.5){vec2 q=u*1.7+se*9.;float f=n2(q+1.6*n2(q*1.6+T*.05)),g=n2(q*2.3+2.2*f-T*.03),d=pow(f*g*1.9,1.6)*(1.1-R);
-c+=mix(A,B,smoothstep(.25,.7,g))*d*1.5+gr(u,d*.8,K)*mix(vec3(1.),A,.5)*1.1;}
-else if(y<3.5){vec2 q=u*ro(se*6.);q.y/=.42;float r=length(q);c+=mix(vec3(1.),A,.35)*(exp(-dot(u,u)*170.)*1.8)+A*exp(-R*7.)*.6;
-for(int i=0;i<4;i++){float j=float(i),o=.26+.17*j,w=T*(.9-.17*j)+se*20.+j*2.1;vec2 b=vec2(cos(w),sin(w))*o;vec2 e=(q-b)*vec2(1.,.42);c+=B*exp(-pow((r-o)/.012,2.))*.30+pal(hu+.17*j+.4)*smoothstep(.052+.012*j,.03,length(e))*1.3;}}
-else if(y<4.5){vec2 q=u*2.4+se*11.;q+=.5*vec2(n2(q*1.3+T*.04),n2(q*1.3+7.));float a=1.-abs(2.*n2(q)-1.),b=1.-abs(2.*n2(q*1.9+4.)-1.),d=pow(a,7.)*.9+pow(b,9.)*.5;
-c+=mix(A,B,b)*d*.55+gr(u,d,K)*mix(A,vec3(1.),.35)*1.8;}
+c+=mix(A,B,smoothstep(.25,.7,g))*d*1.5+gr(u,d*.7,K,hu+.1)*.9;}
+else if(y<3.5){vec2 q=u*ro(se*6.);c+=pt(u,.13,mix(vec3(1.,.8,.4),A,.35));
+for(int i=0;i<5;i++){float j=float(i),o=.25+.135*j,w=T*(.8-.13*j)+se*20.+j*2.1;vec2 b=vec2(cos(w),sin(w)*.62)*o;vec3 C=pal(hu+.21*j+.3);c+=pt(q-b,.045+.035*h2(vec2(j,se)),C);
+if(i>1)c+=pt(q-b-.105*vec2(cos(w*3.),sin(w*3.)),.018,vec3(.85,.9,1.))*.8;}}
+else if(y<4.5){for(int i=0;i<10;i++){float j=float(i),b=h2(vec2(j+2.,se*7.));vec2 e=(vec2(h2(vec2(j,se*31.)),h2(vec2(se*17.,j+4.)))-.5)*1.45;c+=pt(u-e,.032+.05*b*b,pal(hu+.09*j+.2*b))*(.8+.2*sin(T*(.5+b)+j*2.));}}
 else if(y<5.5){float a=atan(u.y,u.x),o=.46+.05*sin(T*.3+se*9.),k=n2(vec2(a*3.+se*7.,R*5.)),d=exp(-pow((R-o-.12*(k-.5))/.09,2.))+.35*exp(-R*4.)*pow(n2(vec2(a*7.,se)),2.);
-c+=mix(A,B,k)*d*.7+gr(u,d*.9,K)*mix(B,vec3(1.),.4)*1.6+vec3(1.)*exp(-R*R*500.);}
+c+=mix(A,B,k)*d*.7*.4+gr(u,d*1.1,K,hu+.2*k)*1.2+pt(u,.05,vec3(1.,.9,.7));}
 else if(y<6.5){float a=atan(u.y,u.x);for(int i=0;i<5;i++){float j=float(i),o=.16+.14*j,m=2.+floor(8.*fract(se*(3.1+j*2.7))),k=2.+floor(8.*fract(se*(5.3+j*1.9)));
 float rr=o*(1.+.09*cos(m*a+T*.35*(mod(j,2.)*2.-1.)+j)+.07*cos(k*a-T*.25));c+=pal(hu+.13*j)*(exp(-abs(R-rr)*70.)*.95+exp(-abs(R-rr)*14.)*.12);}}
 else{vec2 q=u*ro(T*.03)*.80,i=vec2(mod(y,5.),floor(y/5.));float m=smoothstep(.92,.55,R);vec3 x=texture2D(uX,(i+.5+q*.5)*vec2(.2,.25)).rgb;c=c*.5+x*m*1.25;}
@@ -972,7 +980,7 @@ void main(){float r=uC.z,F=uC.w,T=uV.x,L=length(vG),k=.085*r;vec2 g=vG/max(L,1e-
 float S=exp(-(r-L)/k);vec2 n=g*S;for(int i=0;i<${NW};i++){float e=exp(-min(uN[i].z-dot(vG,uN[i].xy),r*4.)/k);S+=e;n+=uN[i].xy*e;}
 float s=-k*log(S),px=1.3/uR.x,al=smoothstep(0.,px*1.6,s);if(al<=0.)discard;n/=max(length(n),1e-3);
 float q=clamp(1.-s/(r*.92),0.,1.);vec2 u=vG/r;float z=sqrt(max(1.-dot(u,u),0.));
-vec3 c=uU.x<-.5?vec3(0.):uni(u*(1.+.35*q*q),uU.x,uU.y,uU.z,T,min(105.,r*uR.x/(1.5*uR.z)))*(1.-.85*q*q*q);
+vec3 c=uU.x<-.5?vec3(0.):uni(u*(1.+.35*q*q),uU.x,uU.y,uU.z,T,uU.w)*(1.-.85*q*q*q);
 vec2 l=vec2(cos(T*.23-2.2),sin(T*.23-2.2));float v=dot(n,l),W=r/.30+.10;vec3 w=vec3(.052,.030,.014)*W,q3=exp(-s/w);
 vec3 film=.5+.5*cos(6.2832*(vec3(0.,.33,.67)+q*1.5+uU.y*3.+.35*n2(u*2.5+T*.12)+T*.04));
 c+=film*pow(q,5.)*.24+max(v,0.)*vec3(1.,.86,.66)*q3*.75+max(-v,0.)*(vec3(.42,.10,1.)*exp(-s/w.y)*.75+vec3(.05,.24,1.)*exp(-s/w.x)*.45);
@@ -993,7 +1001,7 @@ vC=vec4(col+b*.8,uD.z*(.16+.84*b)*exp(-dot(p,p)*.9));}`;
 const DFS=`precision mediump float;varying vec4 vC;void main(){gl_FragColor=vec4(vC.rgb*vC.a*smoothstep(.5,.1,length(gl_PointCoord-.5)),1.);}`;
 /* ---------- La materia ----------
    Ogni foto è fatta di circa cinquantamila grani. Fermi al loro posto danno la foto nitida, punto per punto. Al taglio si staccano,
-   seguono la corrente e scoprono la foto nuova che era già sotto. Con lo stesso programma nascono pianeti e nebulose del viaggio. */
+   seguono la corrente e scoprono la foto nuova che era già sotto. */
 const MVS=`attribute vec2 a;uniform vec4 uP,uQ,uM,uC;uniform highp vec4 uL;varying vec2 vU;varying float vS;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
@@ -1001,18 +1009,26 @@ void main(){float t=uM.z,r1=h2(a*91.7+.3),r2=h2(a*53.1+7.7);vec2 q=vec2(a.x*2.-1
 float m=.06+.60*n2(a*vec2(3.,6.)+uM.w)+.30*r1,s=smoothstep(m,m+.30,uM.x*1.28);
 vec2 fl=vec2(sin(q.y*4.1+t*1.3+r2*2.)+sin(q.x*2.3-t*.9+uM.w),cos(q.x*3.7-t*1.1+r1*2.)+sin(q.y*2.9+t))*.5;
 vec2 o=uP.xy+(q+s*s*(fl*(.10+.26*r1)+q*uC.z*(.2+.6*r2)))*uP.zw;
-bool co=uL.w<.9;if(co)o+=(vec2(r1,r2)-.5)*uP.zw*(2.4/76.);                     // nei corpi celesti i grani non stanno in fila
 float e=clamp(uM.y*1.8-.8*r2,0.,1.);e=e*e*(3.-2.*e);
 vec2 d=o-uC.xy;float an=(1.-e)*(1.5+2.*r1),c=cos(an),n=sin(an);o=uC.xy+vec2(c*d.x-n*d.y,n*d.x+c*d.y)*e;
-vS=max(s,1.-e);gl_Position=vec4(o,0.,1.);gl_PointSize=mix(uC.w+1.,uC.w*(.35+1.1*r2*r2),smoothstep(0.,.25,vS));if(co){gl_PointSize=max(1.5,uC.w*(1.3+1.3*r1));vS=max(vS,.2);}
+vS=max(s,1.-e);gl_Position=vec4(o,0.,1.);gl_PointSize=mix(uC.w+1.,uC.w*(.35+1.1*r2*r2),smoothstep(0.,.25,vS));
 vU=uQ.xy+a*uQ.zw;}`;
 const MFS=`precision highp float;varying vec2 vU;varying float vS;uniform sampler2D uX;uniform vec4 uL;
 void main(){vec2 pc=gl_PointCoord-.5;float k=smoothstep(0.,.2,vS),a=mix(1.,smoothstep(.5,.22,length(pc)),k)*(1.-smoothstep(.62,1.,vS)*uL.w);
 vec3 c=texture2D(uX,vU+pc*uL.xy*(1.-k)).rgb*uL.z*(1.+.25*vS);
 // Oltre il pieno la luce va verso il bianco, senza cambiare tinta
-float x=max(c.r,max(c.g,c.b));if(x>1.)c=mix(c/x,vec3(1.),min(.4,(x-1.)*.7));gl_FragColor=vec4(c*a,uL.w>.9?a:a*min(1.,1.3*max(c.r,max(c.g,c.b))));}`;
-let PF=null,bufQuad=null,PB=null,PD=null,PM=null,bufTri=null,bufDust=null,bufGal=null,NG=0,bufGrid=null,gridN=0,gridKey='',bufSpr=null,texSky=null;
-const NDUST=15000,SPR=76,TEX=[null,null],texOf=[null,null];
+float x=max(c.r,max(c.g,c.b));if(x>1.)c=mix(c/x,vec3(1.),min(.4,(x-1.)*.7));gl_FragColor=vec4(c*a,a);}`;
+/* ---------- I corpi del viaggio ----------
+   Un pallino di luce per ognuno. Tipi: 0 stella o pianeta, 1 sonda (piccola, respira piano), 2 nebulosa (solo alone), 3 buco nero (un anello con il vuoto dentro). */
+const LVS=`attribute vec2 a;uniform vec4 uP;varying vec2 v;void main(){v=a;gl_Position=vec4(uP.xy+a*uP.zw,0.,1.);}`;
+const LFS=`precision highp float;varying vec2 v;uniform vec4 uC,uK;
+void main(){float l=length(v),r=1./uK.y,k=uK.x,e=smoothstep(1.,.55,l),p=uK.z;vec3 c=uC.rgb,o;
+if(k<1.5)o=mix(c,vec3(1.),.75*smoothstep(r,r*.1,l))*smoothstep(r+p,r-p,l)*1.15+c*exp(-l/r*.8)*.55*e;
+else if(k<2.5)o=c*(exp(-l*l*11.)*.75+exp(-l*l*55.)*.5)*e+vec3(1.)*smoothstep(.07,.02,l)*.8;
+else{float d=(l-r)/(r*.24);o=(mix(c,vec3(1.),.6)*exp(-d*d)*1.2+c*exp(-max(l-r,0.)/r*1.2)*.5*e)*smoothstep(r*.62,r*.9,l);}
+gl_FragColor=vec4(o*uC.a,k>2.5?uC.a*smoothstep(r,r*.8,l):0.);}`;
+let PFW=400,PF=null,bufQuad=null,PB=null,PD=null,PM=null,bufTri=null,bufDust=null,bufGal=null,NG=0,bufGrid=null,gridN=0,gridKey='',PL=null,bufGem=null,NM=0,texSky=null;
+const NDUST=15000,TEX=[null,null],texOf=[null,null];
 function glProg(sh,vs,fs,names,err){
   const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,vs));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);
   if(!gl.getProgramParameter(P,gl.LINK_STATUS)){slab.dataset[err]=gl.getProgramInfoLog(P)||'?';return null}
@@ -1037,11 +1053,11 @@ function galaxy(){
 }
 function matterInit(sh){
   PB=glProg(sh,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',BFS,['uR','uW','uG','uV'],'waveErr');
-  PD=glProg(sh,DVS,DFS,['uD','uE'],'dustErr');PM=glProg(sh,MVS,MFS,['uP','uQ','uM','uC','uX','uL'],'matErr');
+  PD=glProg(sh,DVS,DFS,['uD','uE'],'dustErr');PM=glProg(sh,MVS,MFS,['uP','uQ','uM','uC','uX','uL'],'matErr');PL=glProg(sh,LVS,LFS,['uP','uC','uK'],'corpiErr');
   PF=glProg(sh,FVS,FFS,['uR','uC','uU','uV','uN','uX'],'foamErr');bufQuad=vbuf(new Float32Array([-1,-1,1,-1,-1,1,1,1]));
   bufTri=vbuf(new Float32Array([-1,-1,3,-1,-1,3]));
   const r=new Float32Array(NDUST*4);for(let i=0;i<r.length;i++)r[i]=Math.random();bufDust=vbuf(r);bufGal=vbuf(galaxy());
-  const g=new Float32Array(SPR*SPR*2);for(let i=0;i<SPR*SPR;i++){g[i*2]=(i%SPR+.5)/SPR;g[i*2+1]=((i/SPR|0)+.5)/SPR}bufSpr=vbuf(g);
+  {const g=galaxy(),m=[];for(let i=11;i<NG;i+=46){m.push(...g.subarray(i*5,i*5+3),(i*7%97)/97*6-3,(i*31%89)/89)}NM=m.length/5;bufGem=vbuf(new Float32Array(m))}   // le stelle grandi della galassia, una ogni 46
   TEX[0]=texNew();TEX[1]=texNew();
   const im=new Image();im.onload=()=>{const t=texNew();gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);texSky=t;slab.dataset.corpi='1'};im.src='immagini/corpi/atlante.webp';
 }
@@ -1049,7 +1065,7 @@ function use2(P,buf,n){gl.useProgram(P.P);for(const l of[loc3.aPos,loc3.aMc])if(
 function back2(){gl.useProgram(prog);gl.enableVertexAttribArray(loc3.aPos);gl.enableVertexAttribArray(loc3.aMc);gl.blendFunc(gl.ONE,gl.ONE)}
 /* La schiuma: bolle vere che si spingono. L'acqua le tiene su, i bordi dello schermo le tagliano. La prima (FOAM.b[0]) è il nostro universo:
    il suo bordo scrive S, O, S e dentro gira la Via Lattea. Ogni tanto una bolla scoppia e al suo posto ne nasce un'altra. */
-const BUB={x:0,y:-.04,r:.25,ph:0},FOAM={b:[],asp:0,via:0,sel:0,next:0,mis:0},UNI=[0,1,17,4,0,2,6,3,0,5,16,1,4,0,2,3,14,6,0,5,4,10,1,2];
+const BUB={x:0,y:-.04,r:.25,ph:0},FOAM={b:[],asp:0,via:0,sel:0,next:0,mis:0},UNI=[0,1,3,4,0,2,6,3,0,5,16,1,4,0,2,3,14,6,0,5,4,3,1,2];
 let fq=19;const frnd=()=>(fq=(fq*16807)%2147483647)/2147483647;
 function newUni(b){b.u=UNI[Math.random()*UNI.length|0];b.se=.05+.9*Math.random();b.hu=Math.random()}
 function foamInit(asp){
@@ -1097,7 +1113,7 @@ function drawFoamCell(b,F,T,E){
     if(D<-b.r)return;if(D<b.r)near.push([dx/L,dy/L,D])}
   if(near.length>NW){near.sort((x,y)=>x[2]-y[2]);near.length=NW}
   for(let i=0;i<NW;i++){const v=near[i];WALL[i*3]=v?v[0]:0;WALL[i*3+1]=v?v[1]:0;WALL[i*3+2]=v?v[2]:9}
-  gl.uniform3fv(PF.uN,WALL);gl.uniform4f(PF.uC,b.x,b.y,b.r,F);gl.uniform4f(PF.uU,b.u>9&&!texSky?0:b.u,b.se||.5,b.hu||0,0);gl.uniform4f(PF.uV,T,0,E,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  gl.uniform3fv(PF.uN,WALL);gl.uniform4f(PF.uC,b.x,b.y,b.r,F);gl.uniform4f(PF.uU,b.u>9&&!texSky?0:b.u,b.se||.5,b.hu||0,clamp(b.R*PFW/4.6,5,24));gl.uniform4f(PF.uV,T,0,E,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
 }
 function drawBubble(now,dt,calm,w,h,d){
   if(now>B.next){B.i=(B.i+1)%4;B.next=now+(SAY[B.i]?2600:2200)}const say=SAY[B.i]||42,g=glow*glow*glow,asp=h/w,F=FOAM;
@@ -1115,7 +1131,7 @@ function drawBubble(now,dt,calm,w,h,d){
   if(!calm||glow>.02)for(let k=glow>.02?3:1;k--;)foamStep(dt,T,g);
   const H=F.b[0];BUB.x=H.x;BUB.y=H.y;BUB.r=H.r;slab.dataset.bolle=String(F.b.length);slab.dataset.universi=String(new Set(F.b.map(b=>b.u)).size);slab.dataset.avviso=[F.b[1].x,F.b[1].y,F.b[1].r].map(v=>v.toFixed(3)).join();
   if(PD){use2(PD,bufDust,4);gl.uniform4f(PD.uD,T,asp,(calm?.3:.5)*B.energy*(1-g),d*1.1);gl.uniform4f(PD.uE,BUB.x,BUB.y,BUB.r,glow*.9);gl.drawArrays(gl.POINTS,0,NDUST);back2()}
-  const over=()=>gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA),foam=()=>{use2(PF,bufQuad,2);over();gl.uniform3f(PF.uR,w,h,d);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texSky||TEX[0]);gl.uniform1i(PF.uX,0)};
+  PFW=w/d;const over=()=>gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA),foam=()=>{use2(PF,bufQuad,2);over();gl.uniform3f(PF.uR,w,h,d);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texSky||TEX[0]);gl.uniform1i(PF.uX,0)};
   const low=b=>1-.8*smooth(.37,.44,b.y/asp);
   if(PF){foam();
     // In fondo la schiuma è più scura: lì ci sono le parole piccole
@@ -1124,7 +1140,7 @@ function drawBubble(now,dt,calm,w,h,d){
   if(PB){use2(PB,bufTri,2);over();gl.uniform3f(PB.uR,w,h,d);gl.uniform1fv(PB.uW,B.w);gl.uniform4f(PB.uG,BUB.x,BUB.y,BUB.r,mine*mine);gl.uniform4f(PB.uV,T,tap,E,0);gl.drawArrays(gl.TRIANGLES,0,3);back2()}
   // La galassia dentro la nostra bolla: la stessa del finale, vista da fuori
   if(bufGal){BUB.ph-=dt*(calm?0:.10+5*mine*mine);galRot(BUB.ph,1.02-.7*mine,.45);gl.uniform1f(loc3.uAsp,w/h);gl.uniform1f(loc3.uPx,d);gl.uniform1f(loc3.uCy,-2*BUB.y/asp);gl.uniformMatrix3fv(loc3.uRot,false,GR);const gs=BUB.r*2.25/17000,gx0=BUB.x*2*2.6/1.9/gs;gl.uniform3f(loc3.uOff,GC[0]*SUN_GC-GR[0]*gx0,GC[1]*SUN_GC-GR[3]*gx0,GC[2]*SUN_GC-GR[6]*gx0);
-    drawObj(bufGal,NG,gl.POINTS,gs,.26*B.energy*(1-.5*mg),.8,false);gl.uniform3f(loc3.uOff,0,0,0)}
+    drawObj(bufGal,NG,gl.POINTS,gs,.15*B.energy*(1-.5*mg),.8,false);drawObj(bufGem,NM,gl.POINTS,gs,.8*B.energy*(1-.5*mg),1.7,false);gl.uniform3f(loc3.uOff,0,0,0)}
   if(PF&&F.sel>0){foam();drawFoamCell(F.b[F.sel],glow*glow,T,E);back2()}
 }
 const GR=new Float32Array(9);
@@ -1143,25 +1159,33 @@ function drawPhoto(im,s,k,o,light,zoom,burst,t,seed,w,h){
   gl.uniform4f(PM.uL,(cell+1)/(IW*K),(cell+1)/(IH*K),light,1);gl.drawArrays(gl.POINTS,0,gridN);back2();
 }
 // Un corpo celeste: la cella n dell'atlante, fatta di grani, con un po' di polvere che scappa dal bordo
-function drawBody(n,x,y,R,a,s,t,w,h){
-  if(!PM||!texSky||a<.01||R<1.5)return;
-  use2(PM,bufSpr,2);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texSky);gl.uniform1i(PM.uX,0);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  const cell=2*R/SPR;gl.uniform4f(PM.uP,x/w*2-1,1-y/h*2,2*R/w,2*R/h);gl.uniform4f(PM.uQ,(n%5)/5,(n/5|0)/4,.2,.25);gl.uniform4f(PM.uM,s,1,t*.35,n*1.7);gl.uniform4f(PM.uC,0,0,.3,Math.max(1.2,cell));
-  gl.uniform4f(PM.uL,.2/SPR*(cell+1)/cell,.25/SPR*(cell+1)/cell,a*1.1,.25);gl.drawArrays(gl.POINTS,0,SPR*SPR);back2();
+function drawBody(k,c,x,y,r,a,w,h){                   // r: raggio del cuore, in pixel; l'alone è sei volte tanto
+  if(!PL||a<.01)return;const q=6;
+  use2(PL,bufQuad,2);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform4f(PL.uP,x/w*2-1,1-y/h*2,2*r*q/w,2*r*q/h);gl.uniform4f(PL.uC,c[0]/255,c[1]/255,c[2]/255,a);gl.uniform4f(PL.uK,k,q,.7/(r*q),0);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);back2();
 }
 /* Chi si incontra nel viaggio. Distanze vere (in anni luce, arrotondate) e direzioni vere; le grandezze no: sono ingrandite per vederle.
+   Colore: quello vero, reso più vivo. Ultimo numero: raggio del pallino.
    I pianeti: posizione di oggi, calcolata con orbite circolari, quindi con qualche grado di errore. */
-const PLAN=[['Mercurio','Mercury',3,.387,252.25,149472.67,.07],['Venere','Venus',4,.723,181.98,58517.82,.085],['Marte','Mars',5,1.524,-4.55,19140.3,.08],['Giove','Jupiter',6,5.203,34.4,3034.75,.17],['Saturno','Saturn',7,9.537,49.95,1222.49,.19],['Urano','Uranus',8,19.19,313.24,428.48,.12],['Nettuno','Neptune',9,30.07,-55.12,218.46,.12]];
-const DEEP=[['Nebulosa Elica','Helix Nebula',10,22.494,-20.84,650,.15],['Nebulosa Manubrio','Dumbbell Nebula',11,19.994,22.72,1300,.14],['buco nero Gaia BH1','black hole Gaia BH1',18,17.478,-.58,1560,.2],['Nebulosa Anello','Ring Nebula',12,18.893,33.03,2500,.12],
-  ['Occhio di Gatto','Cat\'s Eye',13,17.976,66.63,3300,.12],['Nebulosa Laguna','Lagoon Nebula',14,18.06,-24.38,4100,.14],['Nebulosa Granchio','Crab Nebula',15,5.575,22.01,6500,.14],['Cassiopea A','Cassiopeia A',16,23.391,58.8,11000,.14],['Sagittarius A*','Sagittarius A*',18,17.761,-29.01,26700,.15]];
+const PLAN=[['Mercurio','Mercury',[214,186,158],.387,252.25,149472.67,3],['Venere','Venus',[255,226,150],.723,181.98,58517.82,4],['Marte','Mars',[255,92,48],1.524,-4.55,19140.3,3.6],['Giove','Jupiter',[255,178,112],5.203,34.4,3034.75,6.5],['Saturno','Saturn',[255,216,120],9.537,49.95,1222.49,5.8],['Urano','Uranus',[110,240,240],19.19,313.24,428.48,4.6],['Nettuno','Neptune',[70,110,255],30.07,-55.12,218.46,4.6]];
+const DEEP=[['Nebulosa Elica','Helix Nebula',[70,220,200],22.494,-20.84,650],['Nebulosa Manubrio','Dumbbell Nebula',[90,255,150],19.994,22.72,1300],['buco nero Gaia BH1','black hole Gaia BH1',0,17.478,-.58,1560],['Nebulosa Anello','Ring Nebula',[120,170,255],18.893,33.03,2500],
+  ['Occhio di Gatto','Cat\'s Eye',[80,255,220],17.976,66.63,3300],['Nebulosa Laguna','Lagoon Nebula',[255,80,150],18.06,-24.38,4100],['Nebulosa Granchio','Crab Nebula',[255,140,70],5.575,22.01,6500],['Cassiopea A','Cassiopeia A',[190,90,255],23.391,58.8,11000],['Sagittarius A*','Sagittarius A*',0,17.761,-29.01,26700]];
+// Galassie e ammassi: direzione e distanza vere, arrotondate
+const GAL=[['Grande Nube di Magellano','Large Magellanic Cloud',[120,190,255],5.393,-69.76,163e3,5],['Andromeda','Andromeda',[255,200,150],.712,41.27,2.5e6,7],['Triangolo','Triangulum',[130,170,255],1.564,30.66,2.7e6,5],['Centaurus A','Centaurus A',[255,150,90],13.424,-43.02,12e6,5],['galassia M81','galaxy M81',[255,220,150],9.926,69.07,12e6,5],
+  ['ammasso della Vergine','Virgo Cluster',[255,170,120],12.51,12.4,54e6,7],['ammasso di Perseo','Perseus Cluster',[255,120,170],3.33,41.5,240e6,6],['ammasso della Chioma','Coma Cluster',[255,130,120],12.99,27.98,320e6,7],['Grande Muraglia di Sloan','Sloan Great Wall',[150,220,255],13.2,1.5,1e9,0]];
+// Le sonde vere, lontane come oggi. Voyager: distanza dal Sole a inizio 2026 e velocità (unità astronomiche all'anno), direzione approssimata. Webb: 1,5 milioni di km, dal lato opposto al Sole
+const SONDE=[['Voyager 1','Voyager 1',17.26,12.4,170,3.6],['Voyager 2','Voyager 2',20.1,-59,142.5,3.2]];
 function bodies(){
   const T=(Date.now()/864e5+2440587.5-2451545)/36525,rad=Math.PI/180,eps=23.44*rad,au=AU_S*LS_PC,out=[];
   const ecl=(x,y)=>[x,y*Math.cos(eps),y*Math.sin(eps)],L0=(100.46+35999.37*T)*rad,ex=Math.cos(L0),ey=Math.sin(L0);
-  const add=(it,en,n,p,s,ly)=>out.push({n:{it,en},c:n,x:p[0],y:p[1],z:p[2],d:Math.hypot(...p),s,ly});
-  const ml=(218.32+481267.88*T)*rad;add('Luna','Moon',1,ecl(Math.cos(ml)*384400/C*LS_PC,Math.sin(ml)*384400/C*LS_PC),.17);
-  add('Sole','Sun',2,ecl(-ex*au,-ey*au),.24);
+  const add=(it,en,c,p,s,ly,k)=>out.push({n:{it,en},c:c||[255,176,84],k:k||0,x:p[0],y:p[1],z:p[2],d:Math.hypot(...p),s,ly});
+  const ml=(218.32+481267.88*T)*rad;add('Luna','Moon',[226,230,244],ecl(Math.cos(ml)*384400/C*LS_PC,Math.sin(ml)*384400/C*LS_PC),3.2);
+  add('Sole','Sun',[255,204,64],ecl(-ex*au,-ey*au),9);
+  add('telescopio Webb','Webb telescope',[255,214,110],ecl(ex*1.5e6/C*LS_PC,ey*1.5e6/C*LS_PC),2.2,0,1);
+  {const yr=(Date.now()-Date.UTC(2026,0,9))/YEAR_MS;for(const[it,en,ra,dec,a,v]of SONDE)add(it,en,[150,255,210],dirOf(ra,dec).map(q=>q*(a+v*yr)*au),2.4,0,1)}
   for(const[it,en,n,a,l,r,z]of PLAN){const q=(l+r*T)*rad;add(it,en,n,ecl((a*Math.cos(q)-ex)*au,(a*Math.sin(q)-ey)*au),z)}
-  for(const[it,en,n,ra,dec,ly,z]of DEEP)add(it,en,n,dirOf(ra,dec).map(v=>v*ly*LY_PC),z,ly);
+  for(const[it,en,c,ra,dec,ly]of DEEP)add(it,en,c,dirOf(ra,dec).map(v=>v*ly*LY_PC),c?6:5,ly,c?2:3);
+  for(const[it,en,c,ra,dec,ly,z]of GAL)add(it,en,c,dirOf(ra,dec).map(v=>v*ly*LY_PC),z,ly,2);
   return out;
 }
 let EARTH=0,BODY=bodies();
@@ -1184,6 +1208,20 @@ function glInit(){
   // Un cerchio unitario sul piano dell'eclittica, per le distanze di riferimento
   const ring=[],eps=23.44*Math.PI/180;for(let i=0;i<160;i++){const a=i/160*Math.PI*2;ring.push(Math.cos(a),Math.sin(a)*Math.cos(eps),Math.sin(a)*Math.sin(eps),-2,.3)}
   bufRing=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufRing);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ring),gl.STATIC_DRAW);
+}
+// Le galassie vere: 44.782, dal file dati/galassie.js preparato da dati/ragnatela.py. Ogni punto è una galassia, ogni filo unisce due vicine
+let bufWeb=null,NW2=0,bufFil=null,NF=0;
+function loadWeb(){
+  const S=750e6;
+  const decode=()=>{try{
+    const bin=atob(self.SOS_GALASSIE),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const dv=new DataView(u.buffer),n=u.length/9|0,f=new Float32Array(n*5),l=[];
+    for(let i=0;i<n;i++){const o=i*9,c=dv.getUint8(o+6)/255;for(let k=0;k<3;k++)f[i*5+k]=(dv.getUint16(o+k*2,true)/65535*2-1)*S;f[i*5+3]=9-7*c*c;f[i*5+4]=c>.86?1:.02+.95*Math.pow(c,1.35)}
+    for(let i=0;i<n;i++){const g=dv.getUint16(i*9+7,true);if(g<n)for(const j of[i,g])for(let k=0;k<5;k++)l.push(f[j*5+k])}
+    slab.dataset.galassie=String(n);self.SOS_GALASSIE=null;
+    if(gl){NW2=n;NF=l.length/5;bufWeb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufWeb);gl.bufferData(gl.ARRAY_BUFFER,f,gl.STATIC_DRAW);bufFil=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufFil);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(l),gl.STATIC_DRAW)}
+  }catch(e){slab.dataset.galassie='errore'}};
+  const c=document.createElement('script');c.src='dati/galassie.js';c.onload=decode;c.onerror=()=>{slab.dataset.galassie='errore'};document.head.appendChild(c);
 }
 // Le stelle vere: 109.400, dal file dati/stelle.js preparato da dati/estrai_cielo.py
 function loadStars(){
@@ -1358,8 +1396,10 @@ function draw(now){
     V.log+=(V.target-V.log)*(calm?1:Math.min(1,dt*3.2));
     if(humOsc.length&&ac&&state==='idle')humOsc.forEach(([o,f])=>o.frequency.setTargetAtTime(f,ac.currentTime,.5));
   }
-  if(state==='readout'&&!still.matches)V.target=Math.min(LOG_MAX+.3,V.target+dt*.012);   // alla fine lo sguardo continua ad allontanarsi, piano
-  if(!calm&&!drag)V.yaw+=dt*.045*V.spin;
+  if(state==='readout'&&!still.matches)V.target=Math.min(LOG_MAX+.2,V.target+dt*.008);   // alla fine lo sguardo continua ad allontanarsi, piano
+  // Verso la fine lo sguardo si alza e guarda la fetta di universo dall'alto, con la clessidra in piedi
+  if(state==='journey'){const q=smooth(4.7,6.8,V.log),Y=Math.PI/2+.12,y=Y+Math.round((V.yaw-Y)/(2*Math.PI))*2*Math.PI;V.pitch=.32+.98*q;V.yaw=calm&&q===1?y:V.yaw+(y-V.yaw)*Math.min(1,dt*1.1*q)}
+  if(!calm&&!drag)V.yaw+=dt*.045*V.spin*(V.log>5?.22*Math.cos(t*.12):1);
   V.spin+=(1-V.spin)*dt*.4;
   const aT=state==='idle'||state==='transmit'?0:state==='compose'?.3:1;
   V.alpha+=(aT-V.alpha)*(calm?1:Math.min(1,dt*4));
@@ -1375,13 +1415,18 @@ function draw(now){
     if(state==='idle')drawBubble(now,dt,calm,w,h,d);
     gl.uniformMatrix3fv(loc3.uRot,false,rot);gl.uniform1f(loc3.uAsp,w/h);gl.uniform1f(loc3.uPx,d);gl.uniform1f(loc3.uCy,1-2*oy);
     gl.uniform3f(loc3.uOff,PAN[0],PAN[1],PAN[2]);const far=smooth(3.55,2.5,V.log);
-    if(bufStars&&far>.01)drawObj(bufStars,nStars,gl.POINTS,inv,V.alpha*far*clamp(1.12-.2*Math.max(0,V.log),.34,1),1,false);
-    if((state==='journey'||state==='readout')&&bufGal)drawObj(bufGal,NG,gl.POINTS,inv,V.alpha*.85*smooth(2.2,3.7,V.log),1,false);
+    if(bufStars&&far>.01)drawObj(bufStars,nStars,gl.POINTS,inv,V.alpha*far*clamp(1.12-.2*Math.max(0,V.log),.34,1)*(1-.55*smooth(1.9,2.8,V.log)),state==='idle'?1:1.75-.75*smooth(1.3,2.5,V.log),false);
+    const gz=V.alpha*smooth(2.2,3.7,V.log)*smooth(5.7,4.7,V.log);if((state==='journey'||state==='readout')&&bufGal)drawObj(bufGal,NG,gl.POINTS,inv,.55*gz,1,false);
+    if((state==='journey'||state==='readout')&&bufGem)drawObj(bufGem,NM,gl.POINTS,inv,.9*gz,2.3,false);
+    // La ragnatela cosmica: prima i fili, poi le galassie
+    if((state==='journey'||state==='readout')&&bufWeb){const a=V.alpha*smooth(6,7.1,V.log),f=smooth(8.45,7.7,V.log);if(a>.01){drawObj(bufFil,NF,gl.LINES,inv,a*smooth(6.9,7.7,V.log)*(.34+.2*f),1,true);drawObj(bufWeb,NW2,gl.POINTS,inv,a*(.62+.38*f),1.9+1.6*f,false)}}
     if(state==='journey'||state==='readout')RINGS.forEach((s,i)=>{const k=s*LS_PC*inv;if(k>.03&&k<3.6)drawObj(bufRing,160,gl.LINE_LOOP,k,.45*V.alpha*smooth(.03,.12,k)*smooth(3.6,1.6,k),1,true,RING_RGB[i])});
     // Terra, pianeti, nebulose, buchi neri
     if(state==='journey'||state==='readout'){
-      const o=project(0,0,0,inv,w,h),e=clamp(.42*LS_PC*inv,0,.3)*w;EARTH=e;drawBody(0,o.x,o.y,e,V.alpha,.05,t,w,h);
-      for(const b of BODY){const k=b.d*inv,a=smooth(.10,.28,k)*smooth(2.2,1.5,k)*V.alpha;b.a=0;if(a<.02)continue;const p=project(b.x,b.y,b.z,inv,w,h);if(!p.ok)continue;b.a=a;b.p=p;b.R=b.s*Math.min(1.2,k)*w*(b.ly?1.15:.8);drawBody(b.c,p.x,p.y,b.R,a,calm?.05:.16+.05*Math.sin(t*.7+b.c),t,w,h)}
+      const o=project(0,0,0,inv,w,h),e=(1.6+4.4*smooth(AU_S*LS_PC*2.5,LS_PC*3,R))*d;EARTH=e*1.6;if(R<50*AU_S*LS_PC)drawBody(0,[84,160,255],o.x,o.y,e,V.alpha,w,h);
+      // Da lontano tutta la Via Lattea è un pallino
+      {const m=smooth(4.7,5.6,V.log)*V.alpha;if(m>.01)drawBody(2,[190,205,255],o.x,o.y,(7-3.5*smooth(6.5,8,V.log))*d,m,w,h)}
+      for(const b of BODY){const k=b.d*inv,a=smooth(.10,.28,k)*smooth(2.2,1.5,k)*V.alpha;b.a=0;if(a<.02)continue;const p=project(b.x,b.y,b.z,inv,w,h);if(!p.ok)continue;b.a=a;b.p=p;const r=b.s*d*(.7+.3*Math.min(1.4,k));b.R=r*2;if(b.s)drawBody(b.k,b.c,p.x,p.y,r,a*(b.k===1&&!calm?.8+.2*Math.sin(t*1.6+b.s*9):1),w,h)}
     }
     // La trasmissione: la foto nuova sotto, quella vecchia sopra che si sbriciola
     if(txStart&&!calm&&PM)drawTx(now,w,h,t);
@@ -1432,8 +1477,8 @@ function draw(now){
     });
     // Pianeti, nebulose, buchi neri
     for(const b of BODY){
-      if(!b.a||b.a<.12)continue;const name=b.n[lang].toUpperCase()+(b.ly?' ~'+fmt(b.ly)+' '+tt.ly:''),tw=hx.measureText(name).width,bx=clamp(b.p.x-tw/2,xl,xr-tw),y=b.p.y+b.R*.86+f,box=[bx-2*d,y-f*.7,bx+tw+2*d,y+f*.7];
-      if(b.p.x<0||b.p.x>w||hit(box))continue;placed.push(box);lab(name,bx,y,b.a*.9,'left');
+      if(!b.a||b.a<.12)continue;const name=b.n[lang].toUpperCase()+(b.ly?' ~'+(b.ly>=1e6?num(b.ly/1e6,b.ly<1e7?1:0)+' '+tt.mln:fmt(b.ly))+' '+tt.ly:''),tw=hx.measureText(name).width,bx=clamp(b.p.x-tw/2,xl,xr-tw),ys=[b.p.y+b.R*.86+f,b.p.y-b.R*.86-f,b.p.y-b.R-f*2.6];if(b.p.x<0||b.p.x>w)continue;
+      for(const y of ys){const box=[bx-2*d,y-f*.7,bx+tw+2*d,y+f*.7];if(hit(box))continue;placed.push(box);lab(name,bx,y,b.a*.9,'left');break}
     }
     // Le stelle con un nome: prima Proxima, poi le più luminose
     for(const s of NPOS.slice().sort((a,b)=>(b.name==='Proxima Centauri')-(a.name==='Proxima Centauri')||a.mag-b.mag)){
@@ -1445,7 +1490,7 @@ function draw(now){
         const tw=hx.measureText(txt).width,bx=side>0?p.x+7*d:p.x-7*d-tw,box=[bx-2*d,p.y-f*.7,bx+tw+2*d,p.y+f*.7];
         if(hit(box))continue;
         placed.push(box);
-        hx.strokeStyle=`rgba(244,242,238,${a*.8})`;hx.lineWidth=1;hx.beginPath();hx.arc(p.x,p.y,3.5*d,0,7);hx.stroke();
+        const sc=STAR_RGB[s.name]||'170,205,255',sg=hx.createRadialGradient(p.x,p.y,0,p.x,p.y,7*d);sg.addColorStop(0,`rgba(255,255,255,${a})`);sg.addColorStop(.26,`rgba(${sc},${a})`);sg.addColorStop(.42,`rgba(${sc},${a*.35})`);sg.addColorStop(1,`rgba(${sc},0)`);hx.fillStyle=sg;hx.beginPath();hx.arc(p.x,p.y,7*d,0,7);hx.fill();
         lab(txt,bx,p.y,a*(s.name==='Proxima Centauri'?1:.8));break done;
       }
     }
@@ -1476,7 +1521,7 @@ function draw(now){
   drawWipe(now,w,h,d);
 }
 
-glInit();kbGl();loadStars();words();size();B.touched=performance.now();requestAnimationFrame(frame);
+glInit();kbGl();loadStars();setTimeout(loadWeb,1200);words();size();B.touched=performance.now();requestAnimationFrame(frame);
 }
 </script>
 <script async src="dati/stelle.js"></script>

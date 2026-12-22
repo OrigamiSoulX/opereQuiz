@@ -86,7 +86,7 @@ function lampi(luce) {
   await p.waitForFunction(() => document.getElementById('slab').dataset.stars !== '0', null, { timeout: 15000 });
   controlla(await p.evaluate(() => document.getElementById('slab').dataset.stars) === '109400', 'caricate 109.400 stelle vere dal catalogo');
   await p.waitForFunction(() => document.getElementById('slab').dataset.corpi === '1', null, { timeout: 8000 }).catch(() => {});
-  controlla(await p.evaluate(() => { const d = document.getElementById('slab').dataset; return d.corpi === '1' && !d.waveErr && !d.dustErr && !d.matErr && !d.kbErr && !d.foamErr; }), 'schiuma, bolla, polvere, pianeti e buco nero: tutti i programmi grafici partono');
+  controlla(await p.evaluate(() => { const d = document.getElementById('slab').dataset; return d.corpi === '1' && !d.waveErr && !d.dustErr && !d.matErr && !d.kbErr && !d.foamErr && !d.corpiErr; }), 'schiuma, bolla, polvere, pianeti e buco nero: tutti i programmi grafici partono');
   await p.waitForTimeout(1200);
   await p.screenshot({ path: path.join(out, '1-riposo.png') });
   await tieniPremuto(p, 200);
@@ -163,9 +163,10 @@ function lampi(luce) {
   await p.waitForTimeout(4800);
   controlla((await scritta(p, '#poemLine')).includes(String(anno2)), `terza frase: anno minimo per una risposta, ${anno2}`);
   await p.screenshot({ path: path.join(out, '8-stelle-vicine.png') });
-  await aspetta(p, 'readout', 20000);
+  await aspetta(p, 'readout', 28000);
   const c1 = await campo(p);
-  controlla(c0 < -7 && c1 > 4, `lo sguardo si allontana da pochi secondi luce a tutta la Via Lattea (${(10 ** c0 * 3.26156 * 31557600).toFixed(1)} secondi luce → ${Math.round(10 ** c1 * 3.26156)} anni luce)`);
+  controlla(c0 < -7 && c1 > 8, `lo sguardo si allontana da pochi secondi luce alla ragnatela cosmica (${(10 ** c0 * 3.26156 * 31557600).toFixed(1)} secondi luce → ${Math.round(10 ** c1 * 3.26156 / 1e6)} milioni di anni luce)`);
+  controlla(await p.evaluate(() => document.getElementById('slab').dataset.galassie) === '44782', 'la ragnatela è fatta di 44.782 galassie vere (2MASS e Sloan)');
   await p.waitForTimeout(2000);
   controlla((await scritta(p, '#poemBig')) === '0,4% – 47%' && (await scritta(p, '#poemLine')).includes('nella galassia'), 'le possibilità, prima frase: che nella galassia ci sia qualcun altro, tra 0,4% e 47%');
   await p.screenshot({ path: path.join(out, '9-possibilita.png') });

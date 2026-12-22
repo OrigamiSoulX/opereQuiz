@@ -15,7 +15,7 @@ in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 2. Tieni premuta una bolla qualsiasi: cresce, spinge tutte le altre fuori dallo schermo e si entra nella scrittura.
 3. La tastiera è un buco nero: gas a colori che gira, dentro le vocali, fuori le consonanti in ordine alfabetico. Sopra non c'è scritto nulla: compare solo quello che scrivi. Ogni lettera nasce nella lingua aliena e si decifra in circa 0,8 secondi. Nel buio al centro cresce il segno del grido. Un tocco sul buco nero è lo spazio; **tenuto premuto, lancia**. Il grido è lungo al massimo 140 caratteri.
 4. Il telefono trasmette "S.O.S." in Morse tre volte, per 25 secondi, e con la torcia se c'è il permesso. Dal buco nero escono circa centocinquanta fotografie, dal microbo alla galassia. Ogni foto è fatta di grani: è nitida quando sta ferma, poi si sbriciola e sotto c'è già la prossima. Alla fine tutto si richiude nel punto da cui parte il viaggio.
-5. Il grido è un cerchio di colori che si allarga alla velocità della luce. Lo sguardo invece vola: Terra e Luna, il Sole e i pianeti, le stelle vicine, nebulose, un buco nero, fino alla Via Lattea intera. Ci sono solo la grafica e i nomi dei luoghi. Le frasi compaiono al centro, si decifrano e svaniscono.
+5. Il grido è un cerchio di colori che si allarga alla velocità della luce. Lo sguardo invece vola: Terra e Luna, il Sole e i pianeti, le sonde Voyager, le stelle vicine, nebulose, un buco nero, la Via Lattea intera, Andromeda, fino alla ragnatela cosmica. Ogni corpo è un pallino di luce colorato con il suo nome. Ci sono solo la grafica e i nomi dei luoghi. Le frasi compaiono al centro, si decifrano e svaniscono.
 6. Alla fine: le possibilità che qualcuno senta (tra 0,4% e 47% che nella galassia ci sia qualcun altro; quasi 0 che senta proprio questo grido). La risposta è il titolo: **DON'T PANIC**, in sei lingue, una alla volta. Poi resta il cielo, che si gira con un dito, e due parole: "Un altro grido" e "Attestato".
 
 ## I colori
@@ -106,14 +106,20 @@ le immagini raccolte dall'artista su Pinterest: la bolla luminosa calda da un la
 | La melodia dell'attesa | il ritmo è S.O.S. in Morse; le note vengono dai byte delle lettere; il suono si apre con le immagini già caricate | caricamento e testo |
 | I pianeti | posizione approssimata di oggi intorno al Sole, distanza vera | elementi orbitali medi |
 | Nebulose e buchi neri | direzione e distanza vere (approssimate, segnate con ~) | valori astronomici pubblicati |
-| Le loro immagini | fotografie NASA, a grani (`immagini/corpi/atlante.webp`, da `dati/corpi.py`) | `immagini/elenco.json` |
+| Sonde Voyager 1 e 2, telescopio Webb | distanza di oggi (stimata da quella di inizio 2026 e dalla velocità), direzione approssimata | NASA/JPL, EarthSky |
+| La ragnatela cosmica | 44.782 galassie vere (`dati/galassie.js`, da `dati/ragnatela.py`). Il colore dice quanto è affollata la zona; i fili uniscono galassie vicine | 2MASS Redshift Survey (Huchra e altri 2012), Sloan Digital Sky Survey DR18 |
 
 **La schiuma è immaginazione.** Che esistano altri universi è un'ipotesi: nessuno li ha mai osservati. Di vero c'è la forma:
 le pareti tra le bolle seguono la regola geometrica della schiuma (diagramma di potenza), e alcune bolle contengono fotografie NASA di nebulose e galassie del nostro universo.
 
 **Cosa non è in scala o non è una foto.** I pianeti e le nebulose sono disegnati molto più grandi del vero, se no non
 si vedrebbero. La Via Lattea intera è un modello di 46.000 punti: nessuno l'ha mai fotografata da fuori. I buchi neri
-sono calcolati (`dati/corpi.py`), non fotografati.
+sono disegnati.
+
+**La ragnatela cosmica è vera, ma è una fetta.** Si vede uno strato di universo spesso circa 200 milioni di anni luce: tutto insieme
+coprirebbe i fili. Le zone nere ai lati non sono vuote: lì mancano le misure (anche perché la Via Lattea copre la vista).
+La distanza di ogni galassia è stimata dalla velocità con cui si allontana. Negli ammassi l'allungamento dovuto alle
+velocità interne è stato corretto. I fili sono una linea nostra tra galassie vicine, non un oggetto fotografato.
 
 Scelte fatte a mano, dichiarate: Proxima Centauri è a 4,2465 anni luce (il catalogo dice 4,227); una
 stella senza nome (HIP 82724) non viene nominata; tre nomi sono resi più riconoscibili (Alpha Centauri,
@@ -184,6 +190,7 @@ avverte anche che materiali di terzi possono avere diritti propri. **Prima del b
 cxcpub@cfa.harvard.edu per conferma sull'uso delle sonificazioni in un'opera.**
 
 Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
+Le galassie vengono dal 2MASS Redshift Survey (Huchra e altri 2012, dall'archivio HEASARC della NASA) e dalla Sloan Digital Sky Survey, DR18 (www.sdss.org).
 
 ## Sicurezza e accessibilità
 
@@ -218,10 +225,10 @@ cd prova && node prova.js <cartella di uscita>        # tutto
 node prova.js <cartella di uscita> 1                    # solo una parte, da 1 a 5
 ```
 
-69 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, font alieno, avviso, gesto, buco nero, decifrazione, melodia, lancio tenendo premuto, parole proposte,
+70 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, font alieno, avviso, gesto, buco nero, decifrazione, melodia, lancio tenendo premuto, parole proposte,
 140 caratteri, almeno 120 immagini diverse in un grido, trasmissione a colori, S.O.S. tre volte, mai 3 lampi al secondo, cambi misurati prima di trasmettere,
 salita di almeno 70 ms, vibrazione in Morse, km del grido, frasi al centro che svaniscono, sguardo da
-3 secondi luce a tutta la Via Lattea, anni, titolo in più lingue, attestato, inglese, schermo piccolo,
+3 secondi luce alla ragnatela cosmica, anni, titolo in più lingue, attestato, inglese, schermo piccolo,
 torcia (finta), versione calma, "riduci movimento", tastiera fisica, nessuna risorsa esterna. Vibrazione, torcia, suono e fluidità veri
 si possono verificare solo su telefoni reali.
 
