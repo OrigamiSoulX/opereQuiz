@@ -2,7 +2,7 @@
 
 Prototipo dell'opera: **il telefono è il monolite**. Dentro c'è una luce viva. Chi la tiene premuta la
 sveglia, scrive un grido d'aiuto all'universo e lo guarda partire tra le stelle vere.
-È una pagina web (`index.html`, il carattere `space-grotesk.woff2`, i dati `dati/stelle.bin`), senza
+È una pagina web (`index.html`, il carattere `space-grotesk.woff2`, i dati `dati/stelle.js`), senza
 server e senza risorse esterne.
 
 > Prototipo. Il telefono trasmette "S.O.S." con luce, suono e vibrazione. Nessun messaggio viene
@@ -10,10 +10,10 @@ server e senza risorse esterne.
 
 ## L'esperienza
 
-1. Schermo nero. Una piccola luce bianca respira, si guarda intorno, ogni tanto fa un verso. Se la tocchi appena, sobbalza e si sporge a guardare. Se nessuno la tocca, si addormenta.
+1. Schermo nero. Una goccia di luce respira: il suo contorno cambia piano, come una cellula o un'eclissi, e il bordo bianco si apre in tre colori. Si guarda intorno, ogni tanto fa un verso. Se la tocchi appena, sobbalza e si sporge a guardare. Se nessuno la tocca, si addormenta.
 2. Tieni premuto per 1,2 secondi: la luce corre sotto il dito, cresce, il telefono fa le fusa. Un arco si chiude intorno al dito. Poi si sveglia, e intorno compaiono le stelle.
 3. Scrivi il tuo grido d'aiuto (massimo 140 caratteri). Ogni carattere diventa i suoi bit, ogni bit un punto su una sfera. Ogni tasto ha una nota.
-4. Il telefono trasmette "S.O.S." in Morse: tutto lo schermo diventa una fiamma di luce bianca che fa punto e linea e trema appena. Insieme partono suono, vibrazione e, se accesa, la torcia vera.
+4. Il telefono trasmette "S.O.S." in Morse: la goccia si riempie di luce e tutto lo schermo diventa una fiamma bianca che fa punto e linea e trema appena. Insieme partono suono, vibrazione e, se accesa, la torcia vera.
 5. La sfera di bit si allarga alla velocità della luce: supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta della luce: Sole, orbita di Nettuno, un giorno luce, un anno luce di vuoto, Proxima Centauri, cento, mille anni luce. Il grido resta un punto al centro.
 6. Contatore dei km percorsi (299.792 km/s), anno in cui il grido sarà lontano quanto Proxima Centauri (4,2465 anni luce), anno prima del quale una risposta non può arrivare. Poi: **DON'T PANIC**.
 
@@ -27,17 +27,19 @@ Dopo si può esplorare: un dito per ruotare il cielo, due dita per avvicinarsi o
 - **Colori**: nero `#000000` (il vuoto), bianco `#f4f2ee` (la luce che parte), ambra `#ffcf8f` (la Terra e la voce che dice Don't Panic).
 - **Tre livelli di luce**: buio di base; la luce viva come accento; le stelle come scintillio.
 - **Un suono**: versi brevi e acuti, senza parole. **Un gesto**: tenere premuto.
+- **Interfaccia**: essenziale. Niente cornici né bottoni: poche parole piccole, un solo pulsante pieno (Trasmetti). La scritta "Tieni premuto" compare solo se nessuno tocca per qualche secondo.
 
 Riferimenti, una cosa presa da ognuno: il monolite di *2001* (la proporzione 1:4:9 e il silenzio);
 *Powers of Ten* di Charles e Ray Eames (l'allontanamento per potenze di dieci: la somiglianza è voluta
 e va dichiarata nei testi del bando); Ryoji Ikeda (il dato bianco su nero); il robot Cozmo (i piccoli
-gesti che lo fanno sembrare vivo, qui senza faccia); il messaggio di Arecibo (il testo come griglia di bit).
+gesti che lo fanno sembrare vivo, qui senza faccia); il messaggio di Arecibo (il testo come griglia di bit);
+le immagini raccolte dall'artista su Pinterest (la goccia morbida con il bordo iridescente; la nuvola di punti su una griglia di misura).
 
 ## Data art: tutto quello che si vede è un dato
 
 | Cosa si vede | Che dato è | Da dove viene |
 | --- | --- | --- |
-| I punti | 109.400 stelle, ognuna alla sua posizione e distanza in tre dimensioni; grandezza = luminosità vera, tinta = colore della stella | catalogo HYG v4.1 (`dati/stelle.bin`, preparato da `dati/estrai_cielo.py`) |
+| I punti | 109.400 stelle, ognuna alla sua posizione e distanza in tre dimensioni; grandezza = luminosità vera, tinta = colore della stella | catalogo HYG v4.1 (`dati/stelle.js`, preparato da `dati/estrai_cielo.py`) |
 | I nomi | le stelle entro 4 parsec e le più luminose del cielo, con la distanza e l'anno in cui il grido sarà così lontano | catalogo HYG v4.1 (`dati/nomi.json`) |
 | I cerchi | distanza della Luna (384.400 km), del Sole (1 unità astronomica), orbita di Nettuno (30,07 UA), 1 giorno luce, 1 anno luce, 100 anni luce | valori astronomici noti |
 | La sfera di punti | il testo del grido in bit (UTF-8): un punto per bit, acceso se vale 1 | quello che la persona scrive |

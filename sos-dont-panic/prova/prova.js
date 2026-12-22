@@ -7,7 +7,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const out = process.argv[2] || 'uscita';
 fs.mkdirSync(out, { recursive: true });
 const radice = path.join(__dirname, '..');
-const tipi = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.bin': 'application/octet-stream' };
+const tipi = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.js': 'text/javascript; charset=utf-8' };
 const server = http.createServer((req, res) => {
   const f = path.join(radice, req.url === '/' ? 'index.html' : path.normalize(req.url.split('?')[0]).replace(/^(\.\.[\/\\])+/, ''));
   fs.readFile(f, (err, dati) => {
@@ -95,7 +95,7 @@ function lampi(luce) {
   await p.evaluate(() => { window.__vib = []; });
   await p.click('#send');
   await registraLuce(p);
-  await p.waitForFunction(() => document.getElementById('txLabel').textContent.includes('5/9') && parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) > .97, null, { timeout: 8000 });
+  await p.waitForFunction(() => document.querySelectorAll('#glyphs i:not(.gap)')[4].classList.contains('on') && parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) > .97, null, { timeout: 8000 });
   await p.screenshot({ path: path.join(out, '4-fiamma.png') });
   await p.waitForFunction(() => parseFloat(getComputedStyle(document.getElementById('slab')).getPropertyValue('--m')) < .03, null, { timeout: 8000 });
   await p.screenshot({ path: path.join(out, '4b-buio.png') });

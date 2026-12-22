@@ -3,7 +3,7 @@
     python3 estrai_cielo.py hygdata_v41.csv
 
 Scrive:
-  stelle.bin   tutte le stelle con distanza nota (109.400), 8 byte ciascuna:
+  stelle.js    tutte le stelle con distanza nota (109.400), 8 byte ciascuna:
                ascensione retta (uint16), declinazione (uint16), log10 della distanza in parsec (uint16),
                magnitudine assoluta (uint8), indice di colore B-V (uint8)
   nomi.json    le stelle con un nome da mostrare: le 31 entro 4 parsec e le più luminose del cielo
@@ -12,7 +12,7 @@ Scrive:
 Niente è inventato: i numeri sono quelli del catalogo. Scelte fatte a mano, come in estrai_stelle.py:
 Proxima Centauri a 4,2465 anni luce; HIP 82724 esclusa; tre nomi resi più riconoscibili.
 """
-import csv, json, math, struct, sys
+import base64, csv, json, math, struct, sys
 
 AL = 3.26156
 NOMI = {"Rigil Kentaurus": "Alpha Centauri", "Toliman": "Alpha Centauri B", "Ran": "Epsilon Eridani"}
@@ -38,6 +38,7 @@ with open(sys.argv[1], newline="") as f:
             al = 4.2465 if nome == "Proxima Centauri" else round(d * AL, 2 if d < 30 else 0)
             nomi.append([nome, round(ra, 3), round(dec, 2), al, mag])
 nomi.sort(key=lambda s: s[3])
-open("stelle.bin", "wb").write(out)
+open("stelle.js", "w").write("// 109.400 stelle del catalogo HYG v4.1, 8 byte ciascuna, in base64. Vedi estrai_cielo.py.\nself.SOS_STELLE=\""
+                            + base64.b64encode(bytes(out)).decode() + "\";dispatchEvent(new Event('sos-stelle'));\n")
 open("nomi.json", "w").write("[\n" + ",\n".join(json.dumps(s, ensure_ascii=False) for s in nomi) + "\n]\n")
 print(len(out) // 8, "stelle,", len(nomi), "nomi")

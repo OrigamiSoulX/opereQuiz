@@ -46,20 +46,24 @@ button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px soli
 #slab::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(255 255 255/.5),inset 0 0 28px rgb(255 255 255/.14);opacity:var(--b)}
 
 #bar{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));transition:opacity .6s}
-#bar strong{font-weight:500;font-size:18px;letter-spacing:.06em}
-#bar span{flex:1;color:var(--dim);font:11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+#bar strong{font:500 12px/1 var(--mono);letter-spacing:.3em;color:var(--dim)}
+#bar span{flex:1}
+/* I comandi sono parole piccole, senza cornice: il congegno non ha bottoni */
+.txt{background:none;border:0;color:var(--dim);padding:0 8px;font:11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.txt:hover,.txt:focus-visible{color:var(--ink)}
 .ghost{background:rgb(0 0 0/.45);border:1px solid rgb(255 255 255/.32);color:var(--ink);padding:0 15px;font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.go{background:var(--ink);border:0;color:#000;padding:0 20px;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.go{background:var(--ink);border:0;color:#000;padding:0 22px;font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
 .go:disabled{opacity:.4;cursor:default}
 #hint,#tools,#composer,#tx,#cap,#readout{position:absolute;z-index:2;left:8%;right:8%;display:none}
-#hint{top:70%;text-align:center;pointer-events:none;gap:6px}
-#hint b{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-#hint span{font-size:13px;color:var(--dim)}
-#tools{bottom:calc(46px + env(safe-area-inset-bottom));justify-content:center;gap:8px;flex-wrap:wrap}
-#note{position:absolute;z-index:2;left:4%;right:4%;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--dim);pointer-events:none;transition:opacity .6s}
+#hint{top:70%;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s}
+#hint.show{opacity:1}
+#hint b{font:400 11px/1.4 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+#tools{bottom:calc(30px + env(safe-area-inset-bottom));justify-content:space-between}
+#note{position:absolute;z-index:2;left:4%;right:4%;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font:10px/1.3 var(--mono);letter-spacing:.06em;color:rgb(169 165 157/.75);pointer-events:none;transition:opacity .6s}
 #composer{top:max(12%,70px);gap:10px}
-#composer label{font:11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
-textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(0 0 0/.72);border:1px solid rgb(255 255 255/.5);border-radius:14px;padding:12px;resize:none;user-select:text;-webkit-user-select:text}
+textarea{width:100%;font:18px/1.45 var(--body);color:#fff;background:rgb(0 0 0/.6);border:0;border-bottom:1px solid rgb(255 255 255/.55);border-radius:0;padding:10px 0;resize:none;user-select:text;-webkit-user-select:text}
+textarea::placeholder{color:rgb(244 242 238/.5)}
+textarea:focus-visible{outline:none;border-bottom-color:#fff}
 #meta{font:11px/1.3 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
 #msg{font-size:12.5px;color:var(--warm)}
 .row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
@@ -69,7 +73,6 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(0 0 0/.
 #glyphs i{font-style:normal;color:rgb(255 255 255/.35)}
 #glyphs i.on{color:#fff}
 #glyphs i.gap{width:.35em}
-#tx span{font:11px/1.3 var(--mono);color:#fff;letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums}
 #cap{bottom:calc(64px + env(safe-area-inset-bottom));text-align:center;font-size:14px;line-height:1.45;color:var(--ink);text-wrap:balance}
 #readout{top:64%;bottom:calc(30px + env(safe-area-inset-bottom));flex-direction:column;gap:7px;justify-content:flex-start}
 .rv{opacity:0;transition:opacity 1.4s}
@@ -80,7 +83,7 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(0 0 0/.
 #tele{font:11px/1.3 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
 #eta{font-size:13.5px;line-height:1.42;color:var(--ink)}
 #dp{display:grid;gap:1px}
-#dp b{white-space:nowrap;font-size:clamp(22px,7.6vw,36px);line-height:1;font-weight:700;letter-spacing:.04em;color:var(--warm)}
+#dp b{white-space:nowrap;font-size:clamp(22px,7.6vw,36px);line-height:1;font-weight:500;letter-spacing:.12em;color:var(--warm)}
 #dp span{font-size:13px;color:var(--dim)}
 #slab[data-state=idle] #hint{display:grid}
 #slab[data-state=idle] #tools{display:flex}
@@ -99,7 +102,7 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(0 0 0/.
 @media (max-height:620px){
   #readout{top:60.5%;gap:4px;bottom:calc(26px + env(safe-area-inset-bottom))}
   #eta{font-size:12.5px;line-height:1.34}
-  #readout .ghost{min-height:38px}
+  #readout .txt{min-height:36px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -110,25 +113,24 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(0 0 0/.
   <canvas id="gl" aria-hidden="true"></canvas>
   <canvas id="hud" aria-hidden="true"></canvas>
 
-  <header id="bar"><strong>S.O.S.</strong><span>Don't Panic</span><button id="lang" class="ghost" type="button">EN</button></header>
+  <header id="bar"><strong>S.O.S.</strong><span></span><button id="lang" class="txt" type="button">EN</button></header>
 
-  <p id="hint"><b id="hintMain"></b><span id="hintSub"></span></p>
+  <p id="hint"><b id="hintMain"></b></p>
   <div id="tools">
-    <button id="snd" class="ghost" type="button"></button>
-    <button id="info" class="ghost" type="button">?</button>
+    <button id="snd" class="txt" type="button"></button>
+    <button id="info" class="txt" type="button">?</button>
   </div>
 
   <form id="composer">
-    <label for="cry" id="cryLabel"></label>
+    <label for="cry" id="cryLabel" class="sr"></label>
     <textarea id="cry" maxlength="140" rows="3" autocomplete="off"></textarea>
     <div class="row"><span id="meta"></span><span id="count">0/140</span></div>
-    <div class="row"><button type="button" class="ghost" id="torch" hidden></button><span class="row" style="margin-left:auto"><button type="button" class="ghost" id="cancel"></button><button type="submit" class="go" id="send" disabled></button></span></div>
+    <div class="row"><button type="button" class="txt" id="torch" hidden></button><span class="row" style="margin-left:auto"><button type="button" class="txt" id="cancel"></button><button type="submit" class="go" id="send" disabled></button></span></div>
     <p id="msg" role="status"></p>
   </form>
 
   <div id="tx" aria-hidden="true">
     <p id="glyphs"><i>·</i><i>·</i><i>·</i><i class="gap"></i><i>–</i><i>–</i><i>–</i><i class="gap"></i><i>·</i><i>·</i><i>·</i></p>
-    <span id="txLabel"></span>
   </div>
 
   <p id="cap"></p>
@@ -137,7 +139,7 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(0 0 0/.
     <p id="km" class="rv"><span id="kmLab"></span><b id="kmN"></b><span id="tele"></span></p>
     <p id="eta" class="rv"></p>
     <p id="dp" class="rv"><b>DON'T PANIC</b><span id="gloss"></span></p>
-    <div class="row rv" style="justify-content:flex-start"><button type="button" class="ghost" id="view"></button><button type="button" class="ghost" id="again"></button></div>
+    <div class="row rv" style="justify-content:space-between;margin:0 -8px"><button type="button" class="txt" id="view"></button><button type="button" class="txt" id="again"></button></div>
   </div>
 
   <p id="note"></p>
@@ -180,7 +182,8 @@ it:{
     "Questo è un prototipo. Il telefono trasmette S.O.S. con luce, suono e vibrazione. Nessun messaggio viene ancora inviato nello spazio con un'antenna.",
     "Quello che vedi sono dati veri. I punti sono 109.400 stelle del catalogo HYG, ognuna alla sua posizione e alla sua distanza. La sfera di punti è il tuo testo scritto in bit: si allarga alla velocità della luce. Lo sguardo invece si allontana molto più in fretta, per mostrarti quanto è grande il vuoto.",
     "Quello che scrivi resta solo su questo telefono. Non viene inviato a nessuno.",
-    "La luce lampeggia meno di tre volte al secondo. Se sul telefono è attivo «Riduci movimento», non lampeggia e lo sguardo non vola."
+    "La luce lampeggia meno di tre volte al secondo. Se sul telefono è attivo «Riduci movimento», non lampeggia e lo sguardo non vola.",
+    "Meglio al buio, con il volume alto."
   ]},
 en:{
   hint:"Press and hold the monolith",sub:"Best in the dark, with the volume up",
@@ -206,7 +209,8 @@ en:{
     "This is a prototype. The phone sends S.O.S. with light, sound and vibration. No message is sent into space with an antenna yet.",
     "What you see is real data. The dots are 109,400 stars from the HYG catalogue, each one at its real position and distance. The sphere of dots is your text, written in bits: it grows at the speed of light. The view moves away much faster, to show you how big the empty space is.",
     "Your words stay only on this phone. They are not sent to anyone.",
-    "The light flashes less than three times per second. If “Reduce motion” is on, it does not flash and the view does not fly."
+    "The light flashes less than three times per second. If “Reduce motion” is on, it does not flash and the view does not fly.",
+    "Best in the dark, with the volume up."
   ]}
 };
 
@@ -386,8 +390,8 @@ const num=(v,n)=>v.toLocaleString(loc(),{minimumFractionDigits:n,maximumFraction
 const fmt=n=>Math.floor(n).toLocaleString(loc());
 function words(){
   const t=T[lang];
-  $('hintMain').textContent=t.hint;$('hintSub').textContent=t.sub;
-  $('cryLabel').textContent=t.label;cry.placeholder=t.ph;
+  $('hintMain').textContent=t.hint;
+  $('cryLabel').textContent=t.label;cry.placeholder=t.label;
   $('cancel').textContent=t.cancel;$('send').textContent=t.send;$('again').textContent=t.again;
   $('note').textContent=t.note;$('gloss').textContent=t.gloss;$('cap').textContent=t.cap;
   $('snd').textContent=sound?t.sndOn:t.sndOff;$('torch').textContent=torchOn?t.torchOn:t.torchOff;
@@ -566,19 +570,21 @@ function glInit(){
   bufRing=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufRing);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ring),gl.STATIC_DRAW);
   bufShell=gl.createBuffer();
 }
-// Le stelle vere: 109.400, lette dal file binario preparato da dati/estrai_cielo.py
+// Le stelle vere: 109.400, dal file dati/stelle.js preparato da dati/estrai_cielo.py
 function loadStars(){
   slab.dataset.stars='0';
-  fetch('dati/stelle.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>{
-    const dv=new DataView(ab),n=ab.byteLength/8|0,f=new Float32Array(n*5);
+  const decode=()=>{try{
+    const bin=atob(self.SOS_STELLE),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const dv=new DataView(u.buffer),n=u.length/8|0,f=new Float32Array(n*5);
     for(let i=0;i<n;i++){
       const o=i*8,ra=dv.getUint16(o,true)/65536*Math.PI*2,dec=(dv.getUint16(o+2,true)/65535*180-90)*Math.PI/180,d=10**(dv.getUint16(o+4,true)/65535*5-.5);
       f[i*5]=d*Math.cos(dec)*Math.cos(ra);f[i*5+1]=d*Math.cos(dec)*Math.sin(ra);f[i*5+2]=d*Math.sin(dec);
       f[i*5+3]=dv.getUint8(o+6)/8-10;f[i*5+4]=dv.getUint8(o+7)/250;
     }
-    nStars=n;slab.dataset.stars=String(n);
+    nStars=n;slab.dataset.stars=String(n);self.SOS_STELLE=null;
     if(gl){bufStars=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufStars);gl.bufferData(gl.ARRAY_BUFFER,f,gl.STATIC_DRAW)}
-  }).catch(()=>{slab.dataset.stars='errore'});
+  }catch(e){slab.dataset.stars='errore'}};
+  if(self.SOS_STELLE)decode();else addEventListener('sos-stelle',decode,{once:true});
 }
 function shellBuffer(){
   bitsDirty=false;nShell=bits.length;if(!gl||!nShell)return;
@@ -612,6 +618,36 @@ function unit(pc){
   if(s<LY_S*.5)return num(s/86400,s<864000?1:0)+' '+t[4];const ly=s/LY_S;return num(ly,ly<10?1:0)+' '+t[5];
 }
 const glyphs=[...document.querySelectorAll('#glyphs i:not(.gap)')];
+// L'essere di luce è una goccia: il contorno cambia piano, come una cellula o un'eclissi.
+// Il bordo è luce bianca che si apre in tre colori, più spessa dal lato da cui "guarda".
+const OFF=document.createElement('canvas'),ox=OFF.getContext('2d');OFF.width=OFF.height=260;
+function shape(c,cx,cy,R,t,wob,str,ang){
+  c.beginPath();
+  for(let i=0;i<=72;i++){
+    const a=i/72*Math.PI*2;
+    let r=1+wob*(.11*Math.sin(2*a+t*.7)+.07*Math.sin(3*a-t*.9+1.3)+.045*Math.sin(5*a+t*1.3+4.1));
+    r*=1+str*Math.cos(2*(a-ang));                         // si allunga nella direzione in cui si muove
+    const x=cx+Math.cos(a)*R*r,y=cy+Math.sin(a)*R*r;i?c.lineTo(x,y):c.moveTo(x,y);
+  }
+  c.closePath();
+}
+function being(bx,by,R,e,m,t,calm,str,w,d){
+  const S=OFF.width,k=S/(R*5.2),c=S/2,Rk=R*k,wob=calm?.5:1,tt=calm?2:t;
+  const look=calm?-.9:-.9+.8*Math.sin(t*.23)+(B.lean?Math.atan2(B.lean.y-B.y,B.lean.x-B.x)+.9:0),ang=Math.atan2(B.vy,B.vx||1e-6);
+  const open=.2+.8*m;                                      // durante il Morse la goccia si riempie di luce
+  hx.save();hx.globalCompositeOperation='lighter';hx.globalAlpha=Math.min(1,e);
+  for(const[col,sh]of[['255,70,40',1],['70,255,110',0],['60,110,255',-1]]){
+    ox.globalCompositeOperation='source-over';ox.clearRect(0,0,S,S);
+    ox.shadowColor=`rgb(${col})`;ox.shadowBlur=S*.07;ox.fillStyle=`rgb(${col})`;
+    shape(ox,c,c,Rk,tt,wob,str,ang);ox.fill();
+    ox.globalCompositeOperation='destination-out';ox.shadowColor='#000';ox.shadowBlur=S*.035;ox.fillStyle='#000';
+    const off=Rk*(.11+.05*sh)*(1-m),ca=look+sh*.5;
+    shape(ox,c+Math.cos(ca)*off,c+Math.sin(ca)*off,Rk*(1-.02-.9*m*0)*(1-open*.0)*(m>.02?1-m:1),tt,wob,str,ang);ox.fill();
+    ox.shadowBlur=0;
+    hx.drawImage(OFF,bx-S/(2*k),by-S/(2*k),S/k,S/k);
+  }
+  hx.restore();
+}
 let prevT=0;
 // Se un fotogramma fallisce, il successivo parte lo stesso: l'opera non si ferma mai.
 function frame(now){requestAnimationFrame(frame);try{draw(now)}catch(e){}}
@@ -685,7 +721,7 @@ function draw(now){
     });
     // Le stelle con un nome: prima Proxima, poi le più luminose
     for(const s of NPOS.slice().sort((a,b)=>(b.name==='Proxima Centauri')-(a.name==='Proxima Centauri')||a.mag-b.mag)){
-      const k=s.d*inv,a=smooth(.1,.22,k)*smooth(1.3,.95,k)*V.alpha;if(a<.03||placed.length>9)continue;
+      const k=s.d*inv,a=smooth(.1,.22,k)*smooth(1.3,.95,k)*V.alpha;if(a<.03||placed.length>6)continue;
       const p=project(s.x,s.y,s.z,inv,w,h);if(!p.ok)continue;
       const dist=num(s.ly,s.ly<30?2:0)+' '+tt.ly;
       const forms=[s.name+' '+dist+(last&&s.ly<30?' · '+new Date(last.t+s.ly*YEAR_MS).getFullYear():''),s.name+' '+dist,s.name];
@@ -701,7 +737,7 @@ function draw(now){
     if(state==='journey'||state==='readout'){
       const y0=h*.57,y1=h*.14,yOf=l=>y0-(l-LOG_MIN)/(LOG_MAX-LOG_MIN)*(y0-y1),a=V.alpha*.9;
       hx.strokeStyle=`rgba(244,242,238,${a*.35})`;hx.lineWidth=1;hx.beginPath();hx.moveTo(xl+.5,y0);hx.lineTo(xl+.5,y1);hx.stroke();
-      [1,60,3600,86400,LY_S,10*LY_S,100*LY_S,1000*LY_S].forEach((s,i)=>{const y=Math.round(yOf(Math.min(LOG_MAX,Math.log10(s*LS_PC))))+.5;hx.beginPath();hx.moveTo(xl,y);hx.lineTo(xl+5*d,y);hx.stroke();lab(tt.ruler[i],xl+8*d,y,a*.55)});
+      [1,60,3600,86400,LY_S,10*LY_S,100*LY_S,1000*LY_S].forEach((s,i)=>{const y=Math.round(yOf(Math.min(LOG_MAX,Math.log10(s*LS_PC))))+.5;hx.beginPath();hx.moveTo(xl,y);hx.lineTo(xl+5*d,y);hx.stroke();if(i===0||i===4||i===7)lab(tt.ruler[i],xl+8*d,y,a*.55)});
       const yv=yOf(V.log);hx.fillStyle=`rgba(244,242,238,${a})`;hx.beginPath();hx.moveTo(xl-1*d,yv);hx.lineTo(xl-7*d,yv-4*d);hx.lineTo(xl-7*d,yv+4*d);hx.fill();
       if(last){const yc=yOf(clamp(Math.log10(Math.max(cryS,.01)*LS_PC),LOG_MIN,LOG_MAX));hx.fillStyle=`rgba(255,207,143,${a})`;hx.fillRect(xl-3*d,Math.round(yc)-d,14*d,2*d);lab(tt.cry.toUpperCase(),xl+14*d,yc,a,'left',true)}
       lab(`${tt.field.toUpperCase()} ${unit(R).toUpperCase()}`,xl,h*.115,a);
@@ -735,12 +771,10 @@ function draw(now){
   const bx=B.x*w,by=B.y*h,sp=Math.hypot(B.vx,B.vy),str=calm?0:Math.min(.5,sp*.9);
   const r0=w*.05*Math.max(.1,B.s)*(1+(calm?0:.07*Math.sin(B.breath)));
   const blob=(x,y,r,a)=>{const g=hx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.25,`rgba(255,255,255,${a*.55})`);g.addColorStop(1,'rgba(255,255,255,0)');hx.fillStyle=g;hx.beginPath();hx.arc(x,y,r,0,7);hx.fill()};
-  if(state!=='journey'||cryS*LS_PC*inv<.5){
-    hx.save();hx.translate(bx,by);hx.rotate(Math.atan2(B.vy,B.vx||1e-6));hx.scale(1+str,1-str*.55);
-    const e=B.energy*(state==='journey'||state==='readout'?.8:1);
-    blob(0,0,r0*5.5,.28*e);blob(0,0,r0*1.8,.95*e);
-    hx.restore();
-  }
+  const seen=state!=='journey'||cryS*LS_PC*inv<.5,e=B.energy*(state==='journey'||state==='readout'?.75:1);
+  const mNow=txStart?Math.max(0,calm?.5:morseLevel(now-txStart)):0;
+  if(seen)being(bx,by,r0*2.1*(1+1.6*mNow),e,mNow,t,calm,str,w,d);
+  $('hint').classList.toggle('show',state==='idle'&&!hold&&idleFor>3500);
   // Onde e arco mentre tieni premuto: l'arco è il tempo di pressione
   ripples=ripples.filter(r=>now-r.t<900);
   for(const r of ripples){const k=Math.max(0,(now-r.t)/900);hx.strokeStyle=`rgba(255,255,255,${.4*(1-k)})`;hx.lineWidth=d;hx.beginPath();hx.arc(r.x*w,r.y*h,w*(.06+.5*k),0,7);hx.stroke()}
@@ -764,7 +798,6 @@ function draw(now){
     }
     slab.style.setProperty('--m',m.toFixed(3));slab.dataset.mt=now.toFixed(1);
     glyphs.forEach((el,i)=>el.classList.toggle('on',e>=ONS[i][0]&&e<ONS[i][1]+REL));
-    const n=ONS.filter(([a0])=>e>=a0).length,txt=`${T[lang].tx} · ${T[lang].pulse} ${n}/9`;if($('txLabel').textContent!==txt)$('txLabel').textContent=txt;
   }
 
   if(state==='readout'||state==='journey')readout(false);
@@ -773,6 +806,7 @@ function draw(now){
 glInit();loadStars();words();size();B.touched=performance.now();requestAnimationFrame(frame);
 }
 </script>
+<script async src="dati/stelle.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
