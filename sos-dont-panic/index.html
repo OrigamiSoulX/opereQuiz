@@ -4,28 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>S.O.S. – Don't Panic</title>
-<meta name="claude:search" content="Prototipo interattivo dell'opera di data art S.O.S. – Don't Panic. Lo schermo del telefono è un monolite nero: lo tieni premuto, scrivi un grido d'aiuto all'universo di 140 caratteri e il telefono trasmette S.O.S. in Morse con luce, suono e vibrazione. Il testo diventa una riga di bit che sale in una mappa di distanze vere, dalla Luna alle stelle più vicine, con un contatore dei chilometri percorsi alla velocità della luce. Pagina nera, minimale, con numeri piccoli da strumento di misura, in italiano e inglese.">
+<meta name="claude:search" content="Prototipo interattivo dell'opera di data art S.O.S. – Don't Panic. Lo schermo del telefono è un monolite nero abitato da una piccola luce bianca viva: la tieni premuta, scrivi un grido d'aiuto all'universo di 140 caratteri e il telefono trasmette S.O.S. in Morse con una fiamma di luce bianca, suono e vibrazione. Poi lo sguardo si allontana in tre dimensioni tra più di centomila stelle vere, dalla distanza della Luna fino a mille anni luce, mentre il grido resta un punto. Pagina nera, in italiano e inglese.">
 <meta name="description" content="Il telefono è il monolite. Tienilo premuto e lancia il tuo grido d'aiuto all'universo. / The phone is the monolith. Press and hold it, and send your cry for help to the universe.">
-<meta name="theme-color" content="#020203">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 @font-face{font-family:"Space Grotesk";src:url("space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
 :root{
-  /* Data art: una lastra nera 4:9 che è anche uno strumento di misura.
-     In alto le stelle vere più vicine, in basso il righello del tempo-luce; il grido è una riga di bit che sale.
-     Il colore è un dato: caldo vicino alla Terra, freddo in lontananza. */
+  /* Scheda di stile. Un materiale: il nero. Una luce: bianca, viva. Un carattere per le frasi, uno per i numeri.
+     Tre livelli di luce: buio di base; l'essere di luce come accento; le stelle come scintillio.
+     Tre colori: nero (il vuoto), bianco (la luce che parte), ambra (la Terra, la voce che dice Don't Panic). */
   color-scheme:dark;
-  --ground:#0c0b0a;   /* la stanza intorno alla lastra, su schermi larghi */
-  --slab:#020203;     /* la lastra */
-  --ink:#efe7da;      /* testo */
-  --dim:#b9b0a2;      /* testo secondario */
-  --warm:#ffd6a0;     /* luce alla partenza */
-  --cold:#d6e6ff;     /* luce in lontananza */
+  --ground:#060606;   /* la stanza intorno alla lastra, su schermi larghi */
+  --slab:#000000;     /* il vuoto */
+  --ink:#f4f2ee;      /* luce e testo */
+  --dim:#a9a59d;      /* testo secondario */
+  --warm:#ffcf8f;     /* ambra: la Terra, Don't Panic */
   --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --body:var(--display);
-  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace; /* numeri e dati */
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -35,105 +34,96 @@ button{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 button:focus-visible,textarea:focus-visible,#slab:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* La lastra */
 #stage{position:fixed;inset:0;display:grid;place-items:center}
-#slab{position:relative;height:86%;aspect-ratio:4/9;background:var(--slab);border-radius:6px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 30px 80px rgb(0 0 0/.6);--m:0}
+#slab{position:relative;height:86%;aspect-ratio:4/9;background:var(--slab);border-radius:6px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 30px 80px rgb(0 0 0/.7);--m:0;--b:.3}
 @media (max-width:600px),(max-aspect-ratio:3/5){#slab{height:100%;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}}
-#cv{position:absolute;inset:0;width:100%;height:100%}
-/* Bordo caldo che respira: un respiro ogni 10 secondi */
-#slab::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(255 214 160/.55),inset 0 0 26px rgb(255 214 160/.16);opacity:.35;animation:breathe 10s ease-in-out infinite}
-@keyframes breathe{0%,100%{opacity:.12}50%{opacity:.6}}
-/* Bordo che segue il Morse durante la trasmissione */
-#slab::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 44px 4px rgb(255 214 160/.5);opacity:var(--m)}
+#gl,#hud{position:absolute;inset:0;width:100%;height:100%}
+/* Il bordo respira con l'essere di luce: l'opacità la decide il suo respiro */
+/* Sotto i testi finali il cielo si scurisce, per poterli leggere */
+#slab::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:0;background:linear-gradient(to top,rgb(0 0 0/.94) 72%,transparent);pointer-events:none}
+#slab[data-state=readout]::before{height:47%}
+#slab[data-state=journey]::before{height:22%}
+#slab::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(255 255 255/.5),inset 0 0 28px rgb(255 255 255/.14);opacity:var(--b)}
 
-/* Testi e comandi: si vede solo ciò che serve in quel momento */
 #bar{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));transition:opacity .6s}
 #bar strong{font-weight:500;font-size:18px;letter-spacing:.06em}
 #bar span{flex:1;color:var(--dim);font:11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.ghost{background:none;border:1px solid rgb(255 255 255/.3);color:var(--ink);padding:0 15px;font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.go{background:var(--warm);border:0;color:#1a120a;padding:0 20px;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.ghost{background:rgb(0 0 0/.45);border:1px solid rgb(255 255 255/.32);color:var(--ink);padding:0 15px;font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.go{background:var(--ink);border:0;color:#000;padding:0 20px;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .go:disabled{opacity:.4;cursor:default}
-#hint,#tools,#composer,#tx,#readout{position:absolute;z-index:2;left:8%;right:8%;display:none}
-#hint{top:66%;text-align:center;pointer-events:none;gap:6px;animation:fade 5s ease-in-out infinite}
+#hint,#tools,#composer,#tx,#cap,#readout{position:absolute;z-index:2;left:8%;right:8%;display:none}
+#hint{top:70%;text-align:center;pointer-events:none;gap:6px}
 #hint b{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 #hint span{font-size:13px;color:var(--dim)}
-@keyframes fade{0%,100%{opacity:.4}50%{opacity:.95}}
 #tools{bottom:calc(46px + env(safe-area-inset-bottom));justify-content:center;gap:8px;flex-wrap:wrap}
-#msg{position:absolute;z-index:2;left:8%;right:8%;bottom:calc(100px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--warm)}
 #note{position:absolute;z-index:2;left:4%;right:4%;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--dim);pointer-events:none;transition:opacity .6s}
-#composer{top:max(13%,72px);gap:12px}
-#composer label{font:11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
-#bits{display:block;width:100%;height:32px}
-#meta{font:11px/1.3 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums;margin-top:-6px}
-#hex{font:10px/1.3 var(--mono);color:rgb(185 176 162/.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-8px}
-textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(14 13 12/.9);border:1px solid rgb(255 214 160/.45);border-radius:14px;padding:12px;resize:none;user-select:text;-webkit-user-select:text}
-.row{display:flex;gap:10px;justify-content:space-between;align-items:center}
+#composer{top:max(12%,70px);gap:10px}
+#composer label{font:11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(0 0 0/.72);border:1px solid rgb(255 255 255/.5);border-radius:14px;padding:12px;resize:none;user-select:text;-webkit-user-select:text}
+#meta{font:11px/1.3 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
+#msg{font-size:12.5px;color:var(--warm)}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 #count{font:11px/1 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
-#tx{top:74%;text-align:center;gap:10px;justify-items:center}
+#tx{bottom:calc(64px + env(safe-area-inset-bottom));text-align:center;gap:10px;justify-items:center;mix-blend-mode:difference}
 #glyphs{display:flex;gap:.5em;font-size:clamp(22px,7vw,32px);font-weight:500;line-height:1}
-#glyphs i{font-style:normal;color:rgb(255 214 160/.28);transition:color .09s}
-#glyphs i.on{color:var(--warm)}
+#glyphs i{font-style:normal;color:rgb(255 255 255/.35)}
+#glyphs i.on{color:#fff}
 #glyphs i.gap{width:.35em}
-#tx span{font:11px/1.3 var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums}
-#readout{top:63%;bottom:calc(30px + env(safe-area-inset-bottom));flex-direction:column;gap:8px;justify-content:flex-start}
+#tx span{font:11px/1.3 var(--mono);color:#fff;letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+#cap{bottom:calc(64px + env(safe-area-inset-bottom));text-align:center;font-size:14px;line-height:1.45;color:var(--ink);text-wrap:balance}
+#readout{top:64%;bottom:calc(30px + env(safe-area-inset-bottom));flex-direction:column;gap:7px;justify-content:flex-start}
 .rv{opacity:0;transition:opacity 1.4s}
 .rv.in{opacity:1}
 #km{display:grid;gap:2px}
 #km span{font:11px/1.3 var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+#km b{font:500 clamp(22px,7vw,34px)/1.05 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #tele{font:11px/1.3 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
-#km b{font:500 clamp(22px,7vw,34px)/1.05 var(--mono);color:var(--cold);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #eta{font-size:13.5px;line-height:1.42;color:var(--ink)}
-#dp{display:grid;gap:2px}
-#dp b{white-space:nowrap;font-size:clamp(20px,6.6vw,34px);line-height:1;font-weight:700;letter-spacing:.04em;color:var(--warm)}
+#dp{display:grid;gap:1px}
+#dp b{white-space:nowrap;font-size:clamp(22px,7.6vw,36px);line-height:1;font-weight:700;letter-spacing:.04em;color:var(--warm)}
 #dp span{font-size:13px;color:var(--dim)}
 #slab[data-state=idle] #hint{display:grid}
 #slab[data-state=idle] #tools{display:flex}
 #slab[data-state=compose] #composer{display:grid}
 #slab[data-state=transmit] #tx{display:grid}
+#slab[data-state=journey] #cap{display:block}
 #slab[data-state=readout] #readout{display:flex}
-#slab[data-state=transmit] #note{opacity:0}
-#slab:not([data-state=idle]) #msg{display:none}
+#slab[data-state=transmit] #note,#slab[data-state=journey] #note,#slab[data-state=transmit] #bar,#slab[data-state=journey] #bar{opacity:0;pointer-events:none}
 
-/* Informazioni */
-#about{position:absolute;z-index:3;inset:0;background:rgb(2 2 3/.94);padding:calc(64px + env(safe-area-inset-top)) 9% calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow-y:auto;touch-action:pan-y}
+#about{position:absolute;z-index:3;inset:0;background:rgb(0 0 0/.95);padding:calc(64px + env(safe-area-inset-top)) 9% calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow-y:auto;touch-action:pan-y}
 #about[hidden]{display:none}
 #about h2{font-size:22px;font-weight:500;text-wrap:balance}
 #about p{font-size:15px;line-height:1.5;color:var(--ink);max-width:34em}
 #about button{align-self:flex-start;margin-top:6px}
 
-/* Telefoni bassi: il blocco finale si stringe per stare tutto sullo schermo */
 @media (max-height:620px){
-  #readout{top:61.5%;gap:5px;bottom:calc(26px + env(safe-area-inset-bottom))}
+  #readout{top:60.5%;gap:4px;bottom:calc(26px + env(safe-area-inset-bottom))}
   #eta{font-size:12.5px;line-height:1.34}
-  #readout .ghost{min-height:40px}
+  #readout .ghost{min-height:38px}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main id="stage">
 <div id="slab" data-state="idle" tabindex="0" role="button">
-  <canvas id="cv" aria-hidden="true"></canvas>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="hud" aria-hidden="true"></canvas>
 
   <header id="bar"><strong>S.O.S.</strong><span>Don't Panic</span><button id="lang" class="ghost" type="button">EN</button></header>
 
   <p id="hint"><b id="hintMain"></b><span id="hintSub"></span></p>
-  <p id="msg" role="status"></p>
   <div id="tools">
     <button id="snd" class="ghost" type="button"></button>
-    <button id="torch" class="ghost" type="button" hidden></button>
     <button id="info" class="ghost" type="button">?</button>
   </div>
 
   <form id="composer">
     <label for="cry" id="cryLabel"></label>
     <textarea id="cry" maxlength="140" rows="3" autocomplete="off"></textarea>
-    <canvas id="bits" aria-hidden="true"></canvas>
-    <p id="meta"></p>
-    <p id="hex" aria-hidden="true"></p>
-    <div class="row"><span id="count">0/140</span><span class="row"><button type="button" class="ghost" id="cancel"></button><button type="submit" class="go" id="send" disabled></button></span></div>
+    <div class="row"><span id="meta"></span><span id="count">0/140</span></div>
+    <div class="row"><button type="button" class="ghost" id="torch" hidden></button><span class="row" style="margin-left:auto"><button type="button" class="ghost" id="cancel"></button><button type="submit" class="go" id="send" disabled></button></span></div>
+    <p id="msg" role="status"></p>
   </form>
 
   <div id="tx" aria-hidden="true">
@@ -141,10 +131,13 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(14 13 1
     <span id="txLabel"></span>
   </div>
 
+  <p id="cap"></p>
+
   <div id="readout">
     <p id="km" class="rv"><span id="kmLab"></span><b id="kmN"></b><span id="tele"></span></p>
     <p id="eta" class="rv"></p>
-    <div class="row rv"><p id="dp"><b>DON'T PANIC</b><span id="gloss"></span></p><button type="button" class="ghost" id="again"></button></div>
+    <p id="dp" class="rv"><b>DON'T PANIC</b><span id="gloss"></span></p>
+    <div class="row rv" style="justify-content:flex-start"><button type="button" class="ghost" id="view"></button><button type="button" class="ghost" id="again"></button></div>
   </div>
 
   <p id="note"></p>
@@ -164,178 +157,211 @@ textarea{width:100%;font:17px/1.45 var(--body);color:#fff;background:rgb(14 13 1
 /* ---------- Testi: italiano e inglese semplice ---------- */
 const T={
 it:{
-  hint:"Tieni premuto il monolite",sub:"Meglio al buio, con il suono acceso",
+  hint:"Tieni premuto il monolite",sub:"Meglio al buio, con il volume alto",
   label:"Il tuo grido d'aiuto all'universo",ph:"Scrivi qui. Massimo 140 caratteri.",
-  cancel:"Annulla",send:"Trasmetti",again:"Un altro grido",
+  cancel:"Annulla",send:"Trasmetti",again:"Un altro grido",viewCry:"Trova il grido",viewAll:"Tutto il cielo",
   kmLab:"Il tuo grido ha percorso",
-  eta:(y,y2)=>`Viaggia a 299.792 km al secondo. Nel ${y} sarà lontano quanto Proxima Centauri (4,2465 anni luce). Una risposta da lì non può arrivare prima del ${y2}.`,
+  eta:(y,y2)=>`Nel ${y} sarà lontano quanto Proxima Centauri (4,2465 anni luce). Una risposta da lì non può arrivare prima del ${y2}.`,
   gloss:"Niente panico.",
+  cap:"Lo sguardo corre più veloce della luce. Il tuo grido no.",
   meta:(c,b)=>`${c} caratteri · ${b} byte · ${b*8} bit`,
-  earth:"Terra",moon:"Luna",sun:"Sole",nep:"orbita di Nettuno",ly:"a.l.",lyear:"1 anno luce",
-  ticks:["1 secondo luce","1 minuto luce","1 ora luce","1 giorno luce"],
   note:"Prototipo · nulla viene ancora trasmesso nello spazio",
-  tx:"Trasmissione S.O.S.",pulse:"impulso",au:"UA",ra:"AR",day:"g",
+  tx:"Trasmissione S.O.S.",pulse:"impulso",day:"g",field:"Raggio del campo",cry:"grido",you:"tu sei qui",
+  units:["km","secondi luce","minuti luce","ore luce","giorni luce","anni luce"],ly:"a.l.",
+  rings:["Luna","Sole","orbita di Nettuno","1 giorno luce","1 anno luce","100 anni luce"],
+  ruler:["1 s","1 min","1 h","1 g","1 a.l.","10","100","1000"],
   sndOn:"Suono: sì",sndOff:"Suono: no",torchOn:"Torcia: sì",torchOff:"Torcia: no",
   noTorch:"Qui la torcia non si può usare. Lampeggia lo schermo.",
   info:"Informazioni",close:"Chiudi",
   aria:"Monolite. Tieni premuto per svegliarlo. Con la tastiera: Invio.",
-  stWake:"Il monolite è sveglio. Scrivi il tuo grido.",stTx:"Trasmissione di S.O.S. in corso.",stLand:"Il tuo grido è partito.",
+  stWake:"Il monolite è sveglio. Scrivi il tuo grido.",stTx:"Trasmissione di S.O.S. in corso.",stGo:"Il tuo grido è partito. Lo sguardo si allontana tra le stelle.",stLand:"Fine del viaggio. Don't Panic.",
   about:[
-    "Il telefono è il monolite. Tienilo premuto, scrivi il tuo grido d'aiuto all'universo e guardalo partire.",
+    "Il telefono è il monolite. Dentro c'è una luce viva: tienila premuta, scrivi il tuo grido d'aiuto all'universo e guardalo partire.",
     "Questo è un prototipo. Il telefono trasmette S.O.S. con luce, suono e vibrazione. Nessun messaggio viene ancora inviato nello spazio con un'antenna.",
-    "Quello che vedi sono dati veri. Le stelle sono le più vicine al Sole, dal catalogo HYG, alla loro distanza reale. La riga di punti è il tuo testo scritto in bit. La sua altezza è la distanza che la luce ha davvero percorso da quando l'hai lanciato.",
+    "Quello che vedi sono dati veri. I punti sono 109.400 stelle del catalogo HYG, ognuna alla sua posizione e alla sua distanza. La sfera di punti è il tuo testo scritto in bit: si allarga alla velocità della luce. Lo sguardo invece si allontana molto più in fretta, per mostrarti quanto è grande il vuoto.",
     "Quello che scrivi resta solo su questo telefono. Non viene inviato a nessuno.",
-    "La luce pulsa piano, meno di tre volte al secondo. Se sul telefono è attivo «Riduci movimento», la luce non lampeggia."
+    "La luce lampeggia meno di tre volte al secondo. Se sul telefono è attivo «Riduci movimento», non lampeggia e lo sguardo non vola."
   ]},
 en:{
-  hint:"Press and hold the monolith",sub:"Best in the dark, with sound on",
+  hint:"Press and hold the monolith",sub:"Best in the dark, with the volume up",
   label:"Your cry for help to the universe",ph:"Write here. Maximum 140 characters.",
-  cancel:"Cancel",send:"Transmit",again:"Another cry",
+  cancel:"Cancel",send:"Transmit",again:"Another cry",viewCry:"Find the cry",viewAll:"The whole sky",
   kmLab:"Your cry has travelled",
-  eta:(y,y2)=>`It travels at 299,792 km per second. In ${y} it will be as far away as Proxima Centauri (4.2465 light years). An answer from there cannot arrive before ${y2}.`,
+  eta:(y,y2)=>`In ${y} it will be as far away as Proxima Centauri (4.2465 light years). An answer from there cannot arrive before ${y2}.`,
   gloss:"",
+  cap:"The view moves faster than light. Your cry does not.",
   meta:(c,b)=>`${c} characters · ${b} bytes · ${b*8} bits`,
-  earth:"Earth",moon:"Moon",sun:"Sun",nep:"orbit of Neptune",ly:"ly",lyear:"1 light year",
-  ticks:["1 light second","1 light minute","1 light hour","1 light day"],
   note:"Prototype · nothing is sent into space yet",
-  tx:"Transmitting S.O.S.",pulse:"pulse",au:"AU",ra:"RA",day:"d",
+  tx:"Transmitting S.O.S.",pulse:"pulse",day:"d",field:"Field radius",cry:"cry",you:"you are here",
+  units:["km","light seconds","light minutes","light hours","light days","light years"],ly:"ly",
+  rings:["Moon","Sun","orbit of Neptune","1 light day","1 light year","100 light years"],
+  ruler:["1 s","1 min","1 h","1 d","1 ly","10","100","1000"],
   sndOn:"Sound: on",sndOff:"Sound: off",torchOn:"Torch: on",torchOff:"Torch: off",
   noTorch:"The torch cannot be used here. The screen flashes instead.",
   info:"About",close:"Close",
   aria:"Monolith. Press and hold to wake it. With a keyboard: Enter.",
-  stWake:"The monolith is awake. Write your cry.",stTx:"Transmitting S.O.S.",stLand:"Your cry has left.",
+  stWake:"The monolith is awake. Write your cry.",stTx:"Transmitting S.O.S.",stGo:"Your cry has left. The view moves away among the stars.",stLand:"End of the journey. Don't Panic.",
   about:[
-    "The phone is the monolith. Press and hold it, write your cry for help to the universe, and watch it leave.",
+    "The phone is the monolith. A living light is inside: press and hold it, write your cry for help to the universe, and watch it leave.",
     "This is a prototype. The phone sends S.O.S. with light, sound and vibration. No message is sent into space with an antenna yet.",
-    "What you see is real data. The stars are the nearest stars to the Sun, from the HYG catalogue, at their real distance. The line of dots is your text, written in bits. Its height is the distance that light has really travelled since you sent it.",
+    "What you see is real data. The dots are 109,400 stars from the HYG catalogue, each one at its real position and distance. The sphere of dots is your text, written in bits: it grows at the speed of light. The view moves away much faster, to show you how big the empty space is.",
     "Your words stay only on this phone. They are not sent to anyone.",
-    "The light pulses slowly, less than three times per second. If “Reduce motion” is on, the light does not flash."
+    "The light flashes less than three times per second. If “Reduce motion” is on, it does not flash and the view does not fly."
   ]}
 };
 
 /* ---------- Costanti dell'opera ---------- */
-const C=299792.458;            // km al secondo
-const LY=4.2465;               // anni luce fino a Proxima Centauri
-const YEAR_MS=365.25*864e5;
-const HOLD_MS=1200;            // quanto tenere premuto
-const U=220;                   // unità Morse in ms: al massimo 2,3 lampi al secondo
-const ATT=70,REL=110;          // la luce sale e scende morbida, mai di colpo
+const C=299792.458;                 // km al secondo
+const LY=4.2465;                    // anni luce fino a Proxima Centauri
+const YEAR_MS=365.25*864e5,LY_S=365.25*86400;
+const LS_PC=C/3.0856775814913673e13;  // parsec percorsi dalla luce in un secondo
+const LY_PC=LY_S*LS_PC;             // parsec in un anno luce
+const AU_S=149597870.7/C;           // secondi luce in un'unità astronomica
+const HOLD_MS=1200;                 // quanto tenere premuto
+const U=220,ATT=70,REL=110;         // Morse: al massimo 2,3 lampi al secondo, con salita e discesa morbide
+const FLICKER=.08;                  // tremolio della fiamma: mai più dell'8% della luce, sotto la soglia di un lampo
 const KEY='sos-proto-v1';
-const LY_S=365.25*86400;       // secondi luce in un anno luce
-const AU_S=149597870.7/C;      // secondi luce in un'unità astronomica: 499,0
-const LYMAX=13;                // la mappa arriva a 13 anni luce
-// Le stelle entro 4 parsec dal catalogo HYG v4.1: nome, ascensione retta (ore), declinazione (gradi),
-// distanza (anni luce), magnitudine apparente, tipo spettrale. Vedi dati/estrai_stelle.py.
-const STARS=[
-["Proxima Centauri", 14.496, -62.68, 4.2465, 11.01, "M5Ve"],
-["Alpha Centauri A", 14.661, -60.83, 4.321, -0.01, "G2V"],
-["Alpha Centauri B", 14.66, -60.84, 4.321, 1.35, "K1V"],
-["Barnard's Star", 17.963, 4.69, 5.948, 9.54, "sdM4"],
-["Wolf 359", 10.941, 7.02, 7.797, 13.45, "M6"],
-["Lalande 21185", 11.056, 35.97, 8.307, 7.49, "M2V"],
-["Gl 65A", 1.65, -17.95, 8.567, 12.57, "dM5.5e"],
-["Gl 65B", 1.65, -17.95, 8.567, 12.7, "dM5.5e"],
-["Sirius", 6.752, -16.72, 8.601, -1.44, "A0m..."],
-["Gl 244B", 6.753, -16.72, 8.601, 8.44, "DA2"],
-["Ross 154", 18.83, -23.84, 9.686, 10.37, "M3.5Ve"],
-["Ross 248", 23.698, 44.17, 10.335, 12.29, "dM6  e"],
-["Epsilon Eridani", 3.549, -9.46, 10.49, 3.72, "K2V"],
-["Lacaille 9352", 23.098, -35.85, 10.685, 7.35, "M2/M3V"],
-["Ross 128", 11.796, 0.8, 10.944, 11.12, "M4.5V"],
-["EZ Aqr", 22.643, -15.3, 11.082, 12.66, "M5  e"],
-["Struve 2398 B", 18.713, 59.63, 11.267, 9.7, "K5"],
-["61 Cygni A", 21.115, 38.75, 11.371, 5.2, "K5V"],
-["Gl 280B", 7.655, 5.23, 11.407, 10.7, "DA"],
-["61 Cygni B", 21.115, 38.74, 11.409, 6.05, "K7V"],
-["Procyon", 7.655, 5.22, 11.462, 0.4, "F5IV-V"],
-["Gl 15B", 0.305, 44.02, 11.637, 11.06, "M6 Ve"],
-["Struve 2398 A", 18.713, 59.63, 11.641, 8.94, "K5"],
-["Groombridge 34", 0.306, 44.02, 11.7, 8.09, "M1V"],
-["Epsilon Indi", 22.055, -56.79, 11.815, 4.69, "K5V"],
-["GJ 1111", 8.497, 26.78, 11.826, 14.81, "M6.5"],
-["Tau Ceti", 1.734, -15.94, 11.905, 3.49, "G8V"],
-["Gl 54.1", 1.209, -17.0, 12.035, 12.1, "M5.5Ve"],
-["Luyten's Star", 7.457, 5.23, 12.402, 9.84, "M5"],
-["Kapteyn's Star", 5.194, -45.02, 12.757, 8.86, "M0V"],
-["Lacaille 8760", 21.288, -38.87, 12.871, 6.69, "M1/M2V"]
+// Stelle con un nome, dal catalogo HYG v4.1: nome, ascensione retta (ore), declinazione (gradi), distanza (anni luce), magnitudine
+const NAMED=[
+["Proxima Centauri", 14.496, -62.68, 4.2465, 11.01],
+["Alpha Centauri", 14.661, -60.83, 4.32, -0.01],
+["Barnard's Star", 17.963, 4.69, 5.95, 9.54],
+["Wolf 359", 10.941, 7.02, 7.8, 13.45],
+["Lalande 21185", 11.056, 35.97, 8.31, 7.49],
+["Sirius", 6.752, -16.72, 8.6, -1.44],
+["Ross 154", 18.83, -23.84, 9.69, 10.37],
+["Ross 248", 23.698, 44.17, 10.33, 12.29],
+["Epsilon Eridani", 3.549, -9.46, 10.49, 3.72],
+["Lacaille 9352", 23.098, -35.85, 10.68, 7.35],
+["Ross 128", 11.796, 0.8, 10.94, 11.12],
+["EZ Aqr", 22.643, -15.3, 11.08, 12.66],
+["Struve 2398 B", 18.713, 59.63, 11.27, 9.7],
+["61 Cygni", 21.115, 38.75, 11.37, 5.2],
+["Procyon", 7.655, 5.22, 11.46, 0.4],
+["Struve 2398 A", 18.713, 59.63, 11.64, 8.94],
+["Groombridge 34", 0.306, 44.02, 11.7, 8.09],
+["Epsilon Indi", 22.055, -56.79, 11.81, 4.69],
+["Tau Ceti", 1.734, -15.94, 11.91, 3.49],
+["Luyten's Star", 7.457, 5.23, 12.4, 9.84],
+["Kapteyn's Star", 5.194, -45.02, 12.76, 8.86],
+["Lacaille 8760", 21.288, -38.87, 12.87, 6.69],
+["Altair", 19.846, 8.87, 16.73, 0.76],
+["Vega", 18.616, 38.78, 25.04, 0.03],
+["Fomalhaut", 22.961, -29.62, 25.13, 1.17],
+["Pollux", 7.755, 28.03, 33.78, 1.16],
+["Arcturus", 14.261, 19.18, 36.72, -0.05],
+["Capella", 5.278, 46.0, 42.8, 0.08],
+["Castor", 7.577, 31.89, 50.87, 1.58],
+["Aldebaran", 4.599, 16.51, 66.64, 0.87],
+["Regulus", 10.14, 11.97, 79.3, 1.36],
+["Gacrux", 12.519, -57.11, 88.56, 1.59],
+["Achernar", 1.629, -57.24, 139.0, 0.45],
+["Spica", 13.42, -11.16, 250.0, 0.98],
+["Mimosa", 12.795, -59.69, 279.0, 1.25],
+["Canopus", 6.399, -52.7, 309.0, -0.62],
+["Acrux", 12.443, -63.1, 322.0, 0.77],
+["Hadar", 14.064, -60.37, 392.0, 0.61],
+["Adhara", 6.977, -28.97, 405.0, 1.5],
+["Betelgeuse", 5.92, 7.41, 498.0, 0.45],
+["Antares", 16.49, -26.43, 554.0, 1.06],
+["Rigel", 5.242, -8.2, 863.0, 0.18],
+["Deneb", 20.691, 45.28, 1412.0, 1.25]
 ];
-// Distanze di riferimento nel Sistema Solare, in secondi luce
-const MARKS=[['moon',384400/C],['sun',AU_S],['nep',30.07*AU_S]];
-const enc=new TextEncoder();
+// Distanze di riferimento: [secondi luce]
+const RINGS=[384400/C,AU_S,30.07*AU_S,86400,LY_S,100*LY_S];
+const LOG_MIN=Math.log10(1.5*LS_PC),LOG_START=Math.log10(3*LS_PC),LOG_HOME=Math.log10(4.3),LOG_MAX=Math.log10(320);
 
 const $=id=>document.getElementById(id);
-const slab=$('slab'),cv=$('cv'),cx=cv.getContext('2d'),cry=$('cry'),form=$('composer');
+const slab=$('slab'),cry=$('cry'),form=$('composer');
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const store={
   get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 let lang=store.get('sos-lang',null)||((navigator.language||'en').toLowerCase().startsWith('it')?'it':'en');
-let stars=store.get(KEY,[]);if(!Array.isArray(stars))stars=[];
+let cries=store.get(KEY,[]);if(!Array.isArray(cries))cries=[];
 let state='idle',last=null,timers=[];
 const later=(fn,ms)=>{timers.push(setTimeout(fn,ms))};
 const clearTimers=()=>{timers.forEach(clearTimeout);timers=[]};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
+// Rumore morbido a una dimensione: dà al respiro e alla fiamma un ritmo vivo, mai meccanico
+const hash=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+const noise=t=>{const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return hash(i)*(1-u)+hash(i+1)*u};
 
 /* S.O.S. in Morse: nove accensioni */
 const ONS=[];
 {let t=0;[[1,1,1],[3,3,3],[1,1,1]].forEach((sym,li)=>{sym.forEach((n,si)=>{ONS.push([t,t+n*U]);t+=n*U+(si<2?U:0)});if(li<2)t+=3*U})}
 const TOTAL=ONS[ONS.length-1][1];
 function morseLevel(e){let m=0;for(const[a,b]of ONS){if(e<a)break;const v=Math.min(1,(e-a)/ATT)*Math.max(0,Math.min(1,1-(e-b)/REL));if(v>m)m=v}return m}
-/* Battiti mentre tieni premuto: sempre più vicini, come un cuore che si sveglia */
 const TICKS=[];
 {let t=0,g=230;while(t<HOLD_MS){TICKS.push(t);t+=g;g=Math.max(90,g*.8)}}
 
 function setState(s){state=s;slab.dataset.state=s}
 function say(t){$('status').textContent=t}
 
-/* ---------- Vibrazione (Android). Su iPhone non esiste: restano onde di luce e suono ---------- */
+/* ---------- Vibrazione (Android). Su iPhone non esiste: restano luce e suono ---------- */
 const canVibe=typeof navigator.vibrate==='function';
 function buzz(p){if(canVibe)try{navigator.vibrate(p)}catch(e){}}
 
-/* ---------- Suono: lo accende la persona ---------- */
-let ac=null,master=null,hum=null,sound=false,holdOsc=null;
+/* ---------- Suono: la voce dell'essere di luce. Parte al primo tocco, si spegne con il pulsante ---------- */
+let ac=null,master=null,hum=null,humOsc=[],sound=true,holdOsc=null,noiseBuf=null;
 function audioStart(){
+  if(!sound)return;
   try{
     if(!ac){
       ac=new (window.AudioContext||window.webkitAudioContext)();
       master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
       hum=ac.createGain();hum.gain.value=0;hum.connect(master);
-      // Ronzio di fondo: una quinta che batte piano. Note abbastanza alte da sentirsi su un telefono.
-      [[196,1],[196.7,1],[294,.4]].forEach(([f,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(hum);o.start()});
+      [[196,1],[196.7,1],[294,.4]].forEach(([f,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(hum);o.start();humOsc.push([o,f])});
+      noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     }
     if(ac.state==='suspended')ac.resume();
-    hum.gain.setTargetAtTime(sound?.04:0,ac.currentTime,.8);
+    hum.gain.setTargetAtTime(.03,ac.currentTime,.8);
   }catch(e){ac=null}
 }
-function tone(f0,f1,dur,vol,delay=0){
+function audioMute(){if(ac)hum.gain.setTargetAtTime(0,ac.currentTime,.2)}
+// Una nota che scivola: il mattone di ogni verso
+function note(f0,f1,dur,vol,delay=0,type='triangle'){
   if(!ac||!sound)return;
   const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;
-  o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
   o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
 }
+// I versi: brevi, come quelli di un piccolo robot curioso, ma senza parole
+const voice={
+  hello(){note(660,990,.09,.07);note(990,1320,.13,.07,.1)},
+  curious(){note(520,780,.12,.05);note(700,1040,.15,.05,.16)},
+  startle(){note(1500,900,.06,.06)},
+  happy(){[784,988,1175,1568].forEach((f,i)=>note(f,f*1.03,.09,.06,i*.07))},
+  sigh(){note(392,196,.7,.035,0,'sine')},
+  key(b){const st=[0,2,4,7,9][b%5]+12*((b>>5)%2);note(660*2**(st/12),660*2**(st/12),.045,.03)},
+  mark(i){const f=880/1.32**i;note(f,f,1.1,.05,0,'sine');note(f/2,f/2,1.4,.04,0,'sine')}
+};
 function holdToneStart(){
   if(!ac||!sound)return;
   const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
-  o.frequency.setValueAtTime(196,t);o.frequency.exponentialRampToValueAtTime(392,t+HOLD_MS/1000);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+HOLD_MS/1000);
+  o.type='triangle';o.frequency.setValueAtTime(196,t);o.frequency.exponentialRampToValueAtTime(392,t+HOLD_MS/1000);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+HOLD_MS/1000);
   o.connect(g);g.connect(master);o.start();holdOsc={o,g};
 }
 function holdToneStop(done){
   if(!holdOsc)return;
   const{o,g}=holdOsc,t=ac.currentTime;holdOsc=null;
-  g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.setTargetAtTime(0,t,done?.25:.05);o.stop(t+(done?1.4:.4));
+  g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.setTargetAtTime(0,t,done?.2:.05);o.stop(t+(done?1.2:.4));
 }
+// Il Morse: una nota pura e, sotto, il crepitio della fiamma
 function morseSound(delayMs){
   if(!ac||!sound)return;
-  const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+delayMs/1000;
-  o.frequency.value=660;g.gain.value=0;
+  const t0=ac.currentTime+delayMs/1000,o=ac.createOscillator(),g=ac.createGain(),n=ac.createBufferSource(),f=ac.createBiquadFilter(),ng=ac.createGain();
+  o.frequency.value=660;g.gain.value=0;n.buffer=noiseBuf;n.loop=true;f.type='bandpass';f.frequency.value=2600;f.Q.value=.7;ng.gain.value=0;
   for(const[a,b]of ONS){
-    g.gain.setValueAtTime(0,t0+a/1000);g.gain.linearRampToValueAtTime(.09,t0+a/1000+.012);
-    g.gain.setValueAtTime(.09,t0+b/1000);g.gain.linearRampToValueAtTime(0,t0+b/1000+.02);
+    for(const[p,v]of[[g.gain,.09],[ng.gain,.035]]){p.setValueAtTime(0,t0+a/1000);p.linearRampToValueAtTime(v,t0+a/1000+.012);p.setValueAtTime(v,t0+b/1000);p.linearRampToValueAtTime(0,t0+b/1000+.03)}
   }
-  o.connect(g);g.connect(master);o.start(t0);o.stop(t0+TOTAL/1000+.2);
+  o.connect(g);g.connect(master);n.connect(f);f.connect(ng);ng.connect(master);
+  o.start(t0);o.stop(t0+TOTAL/1000+.2);n.start(t0);n.stop(t0+TOTAL/1000+.2);
 }
 
 /* ---------- Torcia vera: solo Android con Chrome, sito HTTPS, permesso della fotocamera ---------- */
@@ -350,125 +376,155 @@ async function torchOpen(){
 function torchSet(v){if(torchTrack)torchTrack.applyConstraints({advanced:[{torch:v}]}).catch(()=>{})}
 function torchClose(){if(torchTrack){const t=torchTrack;torchTrack=null;t.applyConstraints({advanced:[{torch:false}]}).catch(()=>{}).then(()=>t.stop())}}
 
-/* ---------- Schermo sempre acceso durante la trasmissione ---------- */
 let lock=null;
 function lockOn(){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{lock=l}).catch(()=>{})}catch(e){}}
 function lockOff(){try{lock&&lock.release()}catch(e){}lock=null}
 
 /* ---------- Testi sullo schermo ---------- */
+const loc=()=>lang==='it'?'it-IT':'en-GB';
+const num=(v,n)=>v.toLocaleString(loc(),{minimumFractionDigits:n,maximumFractionDigits:n});
+const fmt=n=>Math.floor(n).toLocaleString(loc());
 function words(){
   const t=T[lang];
   $('hintMain').textContent=t.hint;$('hintSub').textContent=t.sub;
   $('cryLabel').textContent=t.label;cry.placeholder=t.ph;
   $('cancel').textContent=t.cancel;$('send').textContent=t.send;$('again').textContent=t.again;
-  $('note').textContent=t.note;$('txLabel').textContent=t.tx;$('gloss').textContent=t.gloss;
+  $('note').textContent=t.note;$('gloss').textContent=t.gloss;$('cap').textContent=t.cap;
   $('snd').textContent=sound?t.sndOn:t.sndOff;$('torch').textContent=torchOn?t.torchOn:t.torchOff;
+  $('view').textContent=onCry?t.viewAll:t.viewCry;
   $('info').setAttribute('aria-label',t.info);$('closeAbout').textContent=t.close;
   $('lang').textContent=lang==='it'?'EN':'IT';$('lang').setAttribute('aria-label',lang==='it'?'English':'Italiano');
   slab.setAttribute('aria-label',t.aria);
   $('aboutBody').replaceChildren(...t.about.map(s=>{const p=document.createElement('p');p.textContent=s;return p}));
-  document.documentElement.lang=lang;
-  $('msg').textContent='';
-  drawBits();readout(true);
+  document.documentElement.lang=lang;$('msg').textContent='';
+  meta();readout(true);
 }
-const fmt=n=>Math.floor(n).toLocaleString(lang==='it'?'it-IT':'en-GB');
 let kmShown=0;
 function readout(all){
   if(!last)return;
   const t=T[lang],now=Date.now();
   if(all||!still.matches||now-kmShown>=1000){
-    kmShown=now;const sec=(now-last.t)/1000,km=sec*C,p=n=>String(Math.floor(n)).padStart(2,'0'),dd=Math.floor(sec/86400);
-    $('kmN').textContent=fmt(km)+' km';
-    // Tempo dal lancio e distanza in unità astronomiche (1 UA = distanza Terra-Sole)
-    $('tele').textContent=`T+ ${dd?dd+t.day+' ':''}${p(sec%86400/3600)}:${p(sec%3600/60)}:${p(sec%60)} · ${(km/149597870.7).toLocaleString(lang==='it'?'it-IT':'en-GB',{minimumFractionDigits:4,maximumFractionDigits:4})} ${t.au}`;
+    kmShown=now;const sec=(now-last.t)/1000,p=n=>String(Math.floor(n)).padStart(2,'0'),dd=Math.floor(sec/86400);
+    $('kmN').textContent=fmt(sec*C)+' km';
+    $('tele').textContent=`T+ ${dd?dd+t.day+' ':''}${p(sec%86400/3600)}:${p(sec%3600/60)}:${p(sec%60)} · ${fmt(C)} km/s`;
   }
   if(!all)return;
   $('kmLab').textContent=t.kmLab;
   $('eta').textContent=t.eta(new Date(last.t+LY*YEAR_MS).getFullYear(),new Date(last.t+2*LY*YEAR_MS).getFullYear());
 }
-/* Il grido come dato: ogni carattere diventa i suoi byte, ogni byte otto bit */
-const bytesOf=c=>c.bytes||(Object.defineProperty(c,'bytes',{value:enc.encode(c.text||''),enumerable:false}),c.bytes);
-function drawBits(){
-  const cvb=$('bits'),r=cvb.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),b=enc.encode(cry.value);
-  cvb.width=Math.max(1,Math.round(r.width*d));cvb.height=Math.max(1,Math.round(r.height*d));
-  const g=cvb.getContext('2d'),cw=cvb.width/Math.max(140,b.length),ch=cvb.height/8;
-  for(let i=0;i<b.length;i++)for(let k=0;k<8;k++){g.fillStyle=(b[i]>>(7-k))&1?'rgba(255,214,160,.95)':'rgba(255,214,160,.13)';g.fillRect(i*cw,k*ch,Math.max(1,cw-.6),Math.max(1,ch-1))}
-  $('meta').textContent=T[lang].meta([...cry.value].length,b.length);
-  $('hex').textContent=[...b].map(v=>v.toString(16).toUpperCase().padStart(2,'0')).join(' ');
-}
+/* Il grido come dato: ogni carattere diventa i suoi byte, ogni byte otto bit, ogni bit un punto su una sfera */
+const enc=new TextEncoder();
+let bits=new Uint8Array(0),bitsDirty=true;
+function meta(){const b=enc.encode(cry.value);$('meta').textContent=T[lang].meta([...cry.value].length,b.length)}
+function setBits(text){const b=enc.encode(text);bits=new Uint8Array(b.length*8);for(let i=0;i<b.length;i++)for(let k=0;k<8;k++)bits[i*8+k]=(b[i]>>(7-k))&1;bitsDirty=true}
+
+/* ---------- L'essere di luce: senza faccia, ma vivo ---------- */
+const B={x:.5,y:.5,vx:0,vy:0,tx:.5,ty:.5,s:1,sv:0,st:1,breath:0,energy:1,next:0,touched:0,lean:null,asleep:false};
+let composeY=.47;                   // mentre si scrive, il centro sta appena sotto il riquadro del testo
+function placeCompose(){const s=slab.getBoundingClientRect(),c=form.getBoundingClientRect();if(c.height)composeY=clamp((c.bottom-s.top)/s.height+.1,.4,.72)}
+let oy=.37;                         // dove sta il centro dell'universo sullo schermo (si sposta mentre si scrive)
+function nudge(){B.touched=performance.now();if(B.asleep){B.asleep=false;voice.hello();buzz([12,40,12])}}
 
 /* ---------- Il gesto: tenere premuto ---------- */
-let hold=null,glow=0,gx=.5,gy=.5,ripples=[],bloom=null;
+let hold=null,glow=0,gx=.5,gy=.5,ripples=[];
+const ptrs=new Map();let pinch=0;
 function point(e){const r=slab.getBoundingClientRect();gx=(e.clientX-r.left)/r.width;gy=(e.clientY-r.top)/r.height}
-let sel='Proxima Centauri',lastPts=[];
-slab.dataset.sel=sel;
 slab.addEventListener('pointerdown',e=>{
-  if(state==='readout'&&!e.target.closest('button')){
-    const r=slab.getBoundingClientRect(),k=cv.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;
-    let best=null,bd=34*k;for(const p of lastPts){const q=Math.hypot(p.x-x,p.y-y);if(q<bd){bd=q;best=p}}
-    if(best){sel=best.name;slab.dataset.sel=sel;buzz(15)}
-    return;
-  }
-  if(state!=='idle'||e.button||e.target.closest('button,#about'))return;
-  if(sound)audioStart();
+  if(e.target.closest('button,textarea,#about'))return;
+  audioStart();nudge();
+  if(state==='readout'){ptrs.set(e.pointerId,[e.clientX,e.clientY]);try{slab.setPointerCapture(e.pointerId)}catch(_){}pinch=0;return}
+  if(state!=='idle'||e.button)return;
   point(e);hold={t:performance.now(),tick:0};
   try{slab.setPointerCapture(e.pointerId)}catch(_){}
   const pat=[];TICKS.forEach((t,i)=>{if(i)pat.push(t-TICKS[i-1]-18);pat.push(18)});buzz(pat);
   holdToneStart();
 });
-slab.addEventListener('pointermove',e=>{if(hold)point(e)});
-function release(){if(!hold)return;hold=null;buzz(0);holdToneStop(false)}
+slab.addEventListener('pointermove',e=>{
+  if(hold)point(e);
+  if(state!=='readout'||!ptrs.has(e.pointerId))return;
+  const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===1){V.yaw+=(e.clientX-prev[0])*.006;V.pitch=clamp(V.pitch+(e.clientY-prev[1])*.005,-1.2,1.2);V.spin=0}
+  else if(ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoomTo(V.target-Math.log10(d/pinch));pinch=d}
+});
+function release(e){
+  ptrs.delete(e.pointerId);pinch=0;
+  if(!hold)return;
+  const short=performance.now()-hold.t<260;hold=null;buzz(0);holdToneStop(false);
+  // Un tocco breve: l'essere sobbalza, poi si sporge a guardare
+  if(short&&!still.matches){B.vx+=(B.x-gx)*5;B.vy+=(B.y-gy)*5-.6;B.lean={x:gx,y:gy,until:performance.now()+1400};voice.startle();later(()=>voice.curious(),260);buzz(14)}
+}
 slab.addEventListener('pointerup',release);
 slab.addEventListener('pointercancel',release);
 slab.addEventListener('contextmenu',e=>e.preventDefault());
-slab.addEventListener('keydown',e=>{if(e.target===slab&&state==='idle'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(sound)audioStart();gx=.5;gy=.5;wake()}});
+slab.addEventListener('wheel',e=>{if(state==='readout'){e.preventDefault();zoomTo(V.target+e.deltaY*.0025)}},{passive:false});
+slab.addEventListener('keydown',e=>{if(e.target===slab&&state==='idle'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();audioStart();nudge();gx=.5;gy=.5;wake()}});
 
 function wake(){
-  hold=null;glow=1;bloom={t:performance.now()};
-  holdToneStop(true);tone(392,588,.9,.06);buzz([40,70,110]);
-  setState('compose');say(T[lang].stWake);drawBits();
+  hold=null;glow=1;
+  holdToneStop(true);voice.happy();buzz([30,50,30,50,90]);
+  B.sv+=7;V.log=V.target=LOG_HOME;V.alpha=0;
+  setBits('');setState('compose');say(T[lang].stWake);meta();placeCompose();
   try{cry.focus({preventScroll:true})}catch(e){}
 }
 function toIdle(){
   clearTimers();torchClose();lockOff();
-  cry.value='';$('count').textContent='0/140';$('send').disabled=true;pending=null;
+  cry.value='';$('count').textContent='0/140';$('send').disabled=true;pending=null;journey=null;onCry=false;
   document.querySelectorAll('.rv').forEach(el=>el.classList.remove('in'));
-  setState('idle');
+  setState('idle');words();
 }
-cry.addEventListener('input',()=>{$('count').textContent=cry.value.length+'/140';$('send').disabled=!cry.value.trim();drawBits()});
-$('cancel').addEventListener('click',()=>{toIdle();slab.focus()});
+cry.addEventListener('input',e=>{
+  $('count').textContent=cry.value.length+'/140';$('send').disabled=!cry.value.trim();meta();setBits(cry.value);placeCompose();
+  // Ogni tasto: una nota scelta dal byte, un battito di luce, un tocco nella mano
+  const b=enc.encode(cry.value);if(b.length){voice.key(b[b.length-1]);B.sv+=1.6;buzz(6)}
+});
+$('cancel').addEventListener('click',()=>{toIdle();voice.sigh();slab.focus()});
 $('again').addEventListener('click',()=>{toIdle();slab.focus()});
 form.addEventListener('submit',e=>{
   e.preventDefault();
   const text=cry.value.trim();if(!text||state!=='compose')return;
-  cry.blur();
-  transmit({t:0,text});
+  cry.blur();setBits(text);transmit({t:0,text});
 });
 
-/* ---------- Trasmissione: S.O.S. con luce, vibrazione, suono (e torcia, se accesa) ---------- */
+/* ---------- Trasmissione: S.O.S. con una fiamma di luce bianca, vibrazione, suono (e torcia, se accesa) ---------- */
 let txStart=0,pending=null;
-async function transmit(cryData){
-  pending=cryData;setState('transmit');say(T[lang].stTx);lockOn();
+async function transmit(c){
+  pending=c;setState('transmit');say(T[lang].stTx);lockOn();
   if(torchOn)await Promise.race([torchOpen().catch(()=>{}),wait(1500)]);
-  const lead=350;txStart=performance.now()+lead;
+  const lead=450;txStart=performance.now()+lead;
   const pat=[];ONS.forEach(([a,b],i)=>{if(i)pat.push(a-ONS[i-1][1]);pat.push(b-a)});
   later(()=>buzz(pat),lead);
   morseSound(lead);
   if(torchTrack)for(const[a,b]of ONS){later(()=>torchSet(true),lead+a);later(()=>torchSet(false),lead+b)}
-  later(()=>{txStart=0;slab.style.setProperty('--m',0);torchClose();launch(cryData)},lead+TOTAL+450);
+  later(()=>{txStart=0;slab.style.setProperty('--m',0);torchClose();launch(c)},lead+TOTAL+500);
 }
-// Il grido parte: da qui la sua distanza è solo tempo trascorso per la velocità della luce
+/* ---------- Il viaggio: il grido si allarga alla velocità della luce, lo sguardo si allontana molto più in fretta ---------- */
+let journey=null,onCry=false;
+const J_WAIT=2600,J_FLY=15000;
 function launch(c){
-  pending=null;c.t=Date.now();stars.push(c);if(stars.length>500)stars=stars.slice(-500);store.set(KEY,stars);
-  last=c;buzz(120);tone(330,1320,3,.05);
-  setState('readout');say(T[lang].stLand);readout(true);
-  const steps=still.matches?[0,0,0]:[100,2200,5200];
-  document.querySelectorAll('.rv').forEach((el,i)=>later(()=>el.classList.add('in'),steps[i]));
+  pending=null;c.t=Date.now();cries.push(c);if(cries.length>500)cries=cries.slice(-500);store.set(KEY,cries);
+  last=c;buzz(120);note(330,1320,2.4,.05,0,'sine');
+  V.log=V.target=LOG_START;V.alpha=1;V.spin=1;
+  setState('journey');say(T[lang].stGo);readout(true);
+  if(still.matches){V.log=V.target=LOG_MAX;later(arrive,900);return}
+  journey={t:performance.now(),mark:0};
 }
+function arrive(){
+  journey=null;setState('readout');say(T[lang].stLand);
+  const steps=still.matches?[0,0,0,0]:[100,1600,3600,5200];
+  document.querySelectorAll('.rv').forEach((el,i)=>later(()=>el.classList.add('in'),steps[i]));
+  later(()=>{voice.happy();B.sv+=5;buzz([20,40,20])},steps[2]);
+}
+function zoomTo(l){V.target=clamp(l,LOG_MIN,LOG_MAX)}
+$('view').addEventListener('click',()=>{
+  onCry=!onCry;
+  zoomTo(onCry?Math.log10(Math.max(2,2.5*(Date.now()-last.t)/1000)*LS_PC):LOG_MAX);
+  if(still.matches)V.log=V.target;
+  voice.curious();words();
+});
 
 /* ---------- Comandi ---------- */
 $('lang').addEventListener('click',()=>{lang=lang==='it'?'en':'it';store.set('sos-lang',lang);words()});
-$('snd').addEventListener('click',()=>{sound=!sound;audioStart();if(sound)tone(294,392,.5,.05);words()});
+$('snd').addEventListener('click',()=>{sound=!sound;if(sound){audioStart();voice.hello()}else audioMute();words()});
 if(torchEligible)$('torch').hidden=false;
 $('torch').addEventListener('click',async()=>{
   if(torchOn){torchOn=false;words();return}
@@ -479,167 +535,242 @@ $('info').addEventListener('click',()=>{$('about').hidden=false;$('closeAbout').
 $('closeAbout').addEventListener('click',()=>{$('about').hidden=true;$('info').focus()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('about').hidden)$('closeAbout').click()});
 
-/* ---------- Disegno: tutto quello che si vede è un dato ---------- */
-const W=[255,214,160],K=[214,230,255];
-const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
-function size(){const r=slab.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d))}
+/* ---------- Il cielo in tre dimensioni ---------- */
+const V={log:LOG_HOME,target:LOG_HOME,yaw:.6,pitch:.32,alpha:0,spin:1};
+const glc=$('gl'),hudc=$('hud'),hx=hudc.getContext('2d');
+let gl=null,prog=null,loc3={},bufStars=null,nStars=0,bufShell=null,nShell=0,bufRing=null;
+const VS=`attribute vec3 aPos;attribute vec2 aMc;uniform mat3 uRot;uniform float uInv,uAsp,uPx,uAlpha,uSize,uCy;varying vec3 vCol;varying float vA;
+void main(){vec3 p=uRot*aPos*uInv;float r=length(p);float w=2.6-p.z;
+gl_Position=vec4(p.x*1.9,p.y*1.9*uAsp+uCy*w,0.,w);
+float lum=clamp(1.25-aMc.x*.085,.25,1.6);
+gl_PointSize=max(1.,uPx*uSize*lum*2.6/w);
+vA=uAlpha*smoothstep(4.5,2.2,r)*clamp(lum,.3,1.);
+if(w<.25||r>4.5){gl_PointSize=0.;vA=0.;}
+float t=clamp(aMc.y,0.,1.);
+vCol=mix(vec3(.70,.80,1.),vec3(1.,.97,.93),smoothstep(.12,.42,t));vCol=mix(vCol,vec3(1.,.74,.52),smoothstep(.5,.9,t));}`;
+const FS=`precision mediump float;varying vec3 vCol;varying float vA;uniform float uLine;
+void main(){float a=uLine>0.5?1.:smoothstep(.5,.05,length(gl_PointCoord-.5));gl_FragColor=vec4(vCol*a*vA,1.);}`;
+function glInit(){
+  try{gl=glc.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'})}catch(e){gl=null}
+  slab.dataset.gl=gl?'1':'0';if(!gl)return;
+  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
+  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){gl=null;slab.dataset.gl='0';return}
+  gl.useProgram(prog);
+  for(const n of['uRot','uInv','uAsp','uPx','uAlpha','uSize','uCy','uLine'])loc3[n]=gl.getUniformLocation(prog,n);
+  loc3.aPos=gl.getAttribLocation(prog,'aPos');loc3.aMc=gl.getAttribLocation(prog,'aMc');
+  gl.enableVertexAttribArray(loc3.aPos);gl.enableVertexAttribArray(loc3.aMc);
+  gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+  // Un cerchio unitario sul piano dell'eclittica, per le distanze di riferimento
+  const ring=[],eps=23.44*Math.PI/180;for(let i=0;i<160;i++){const a=i/160*Math.PI*2;ring.push(Math.cos(a),Math.sin(a)*Math.cos(eps),Math.sin(a)*Math.sin(eps),-2,.3)}
+  bufRing=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufRing);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ring),gl.STATIC_DRAW);
+  bufShell=gl.createBuffer();
+}
+// Le stelle vere: 109.400, lette dal file binario preparato da dati/estrai_cielo.py
+function loadStars(){
+  slab.dataset.stars='0';
+  fetch('dati/stelle.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>{
+    const dv=new DataView(ab),n=ab.byteLength/8|0,f=new Float32Array(n*5);
+    for(let i=0;i<n;i++){
+      const o=i*8,ra=dv.getUint16(o,true)/65536*Math.PI*2,dec=(dv.getUint16(o+2,true)/65535*180-90)*Math.PI/180,d=10**(dv.getUint16(o+4,true)/65535*5-.5);
+      f[i*5]=d*Math.cos(dec)*Math.cos(ra);f[i*5+1]=d*Math.cos(dec)*Math.sin(ra);f[i*5+2]=d*Math.sin(dec);
+      f[i*5+3]=dv.getUint8(o+6)/8-10;f[i*5+4]=dv.getUint8(o+7)/250;
+    }
+    nStars=n;slab.dataset.stars=String(n);
+    if(gl){bufStars=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufStars);gl.bufferData(gl.ARRAY_BUFFER,f,gl.STATIC_DRAW)}
+  }).catch(()=>{slab.dataset.stars='errore'});
+}
+function shellBuffer(){
+  bitsDirty=false;nShell=bits.length;if(!gl||!nShell)return;
+  const f=new Float32Array(nShell*5);
+  for(let i=0;i<nShell;i++){const y=1-2*(i+.5)/nShell,r=Math.sqrt(1-y*y),a=i*2.399963;f[i*5]=Math.cos(a)*r;f[i*5+1]=Math.sin(a)*r;f[i*5+2]=y;f[i*5+3]=bits[i]?-3:12.5;f[i*5+4]=.3}
+  gl.bindBuffer(gl.ARRAY_BUFFER,bufShell);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);
+}
+let rot=[1,0,0,0,1,0,0,0,1];
+function setRot(){const cy=Math.cos(V.yaw),sy=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch);rot=[cy,sp*sy,-cp*sy,-sy,sp*cy,-cp*cy,0,cp,sp]}
+// Dove cade sullo schermo un punto dello spazio (in parsec)
+function project(x,y,z,inv,w,h){
+  const X=(rot[0]*x+rot[3]*y+rot[6]*z)*inv,Y=(rot[1]*x+rot[4]*y+rot[7]*z)*inv,Z=(rot[2]*x+rot[5]*y+rot[8]*z)*inv,wv=2.6-Z;
+  return{x:(X*1.9/wv*.5+.5)*w,y:(1-((Y*1.9*(w/h)/wv+(1-2*oy))*.5+.5))*h,ok:wv>.25};
+}
+const NPOS=NAMED.map(([name,ra,dec,ly,mag])=>{const d=ly*LY_PC,a=ra/24*Math.PI*2,b=dec*Math.PI/180;return{name,ly,mag,d,x:d*Math.cos(b)*Math.cos(a),y:d*Math.cos(b)*Math.sin(a),z:d*Math.sin(b)}});
+function size(){
+  const r=slab.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
+  for(const c of[glc,hudc]){c.width=w;c.height=h}
+  if(gl)gl.viewport(0,0,w,h);
+}
 new ResizeObserver(size).observe(slab);
+function drawObj(buf,n,mode,inv,alpha,sizeK,line){
+  if(!n||alpha<=.004)return;
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(loc3.aPos,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(loc3.aMc,2,gl.FLOAT,false,20,12);
+  gl.uniform1f(loc3.uInv,inv);gl.uniform1f(loc3.uAlpha,alpha);gl.uniform1f(loc3.uSize,sizeK);gl.uniform1f(loc3.uLine,line?1:0);
+  gl.drawArrays(mode,0,n);
+}
+function unit(pc){
+  const s=pc/LS_PC,t=T[lang].units;
+  if(s<60)return num(s,1)+' '+t[1];if(s<3600)return num(s/60,1)+' '+t[2];if(s<86400)return num(s/3600,1)+' '+t[3];
+  if(s<LY_S*.5)return num(s/86400,s<864000?1:0)+' '+t[4];const ly=s/LY_S;return num(ly,ly<10?1:0)+' '+t[5];
+}
 const glyphs=[...document.querySelectorAll('#glyphs i:not(.gap)')];
-function disc(x,y,r,rgb,a){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
-
-// Geometria della mappa. In alto: distanza lineare da 1 a 13 anni luce, le stelle vere.
-// In basso: righello logaritmico del tempo-luce, da un decimo di secondo a un anno. In fondo: la Terra.
-const LOGSPAN=Math.log10(LY_S)+1;
-function geo(w,h,d){const top=Math.max(h*.13,80*d),base=h*.60,H=base-top;return{top,base,yB0:top,yB1:top+H*.50,yA0:top+H*.56,yA1:base,xl:w*.06,xr:w*.94}}
-function yOf(g,s){
-  if(s>=LY_S)return g.yB1-(Math.min(LYMAX,s/LY_S)-1)/(LYMAX-1)*(g.yB1-g.yB0);
-  return g.yA1-(Math.log10(Math.max(s,.1))+1)/LOGSPAN*(g.yA1-g.yA0);
-}
-const warmth=s=>Math.max(0,Math.min(1,(Math.log10(Math.max(s,.1))+1)/LOGSPAN));   // 0 = Terra, 1 = un anno luce o più
-const SPECT={O:'207,224,255',B:'207,224,255',A:'214,230,255',F:'244,241,255',G:'255,240,200',K:'255,217,163',M:'255,185,138',D:'232,238,255'};
-const starRgb=sp=>SPECT[(sp.match(/[OBAFGKMD]/)||['M'])[0]];
-function dur(s,loc){
-  const n=(v,f)=>v.toLocaleString(loc,{minimumFractionDigits:f,maximumFractionDigits:f});
-  if(s<60)return n(s,2)+' s';
-  if(s<3600)return Math.floor(s/60)+' min '+Math.round(s%60)+' s';
-  return n(s/3600,1)+' h';
-}
-function chart(w,h,d,a){
-  if(a<=.01)return;
-  const g=geo(w,h,d),t=T[lang],loc=lang==='it'?'it-IT':'en-GB',f=10*d;
-  cx.save();cx.globalAlpha=a;cx.font=`${f}px ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace`;cx.textBaseline='middle';cx.lineWidth=1;
-  const line=(y,al,dash)=>{cx.strokeStyle=`rgba(239,231,218,${al})`;cx.setLineDash(dash||[]);cx.beginPath();cx.moveTo(g.xl,Math.round(y)+.5);cx.lineTo(g.xr,Math.round(y)+.5);cx.stroke();cx.setLineDash([])};
-  const placed=[];
-  const lab=(txt,x,y,al,align,keep)=>{
-    cx.fillStyle=`rgba(185,176,162,${al})`;cx.textAlign=align||'left';cx.fillText(txt,x,y);
-    if(keep){const tw=cx.measureText(txt).width,x0=align==='right'?x-tw:x;placed.push([x0-2*d,y-f*.7,x0+tw+2*d,y+f*.7])}
-  };
-  const up=x=>x.toUpperCase(),tick=(y,len,al)=>{cx.strokeStyle=`rgba(239,231,218,${al})`;cx.beginPath();cx.moveTo(g.xl,Math.round(y)+.5);cx.lineTo(g.xl+len,Math.round(y)+.5);cx.stroke()};
-  // Cornice dello strumento
-  cx.strokeStyle='rgba(239,231,218,.5)';const c=8*d;
-  for(const[x,y,sx,sy]of[[g.xl,g.top,1,1],[g.xr,g.top,-1,1]]){cx.beginPath();cx.moveTo(x+.5,y+sy*c);cx.lineTo(x+.5,y+.5);cx.lineTo(x+sx*c,y+.5);cx.stroke()}
-  // Asse dell'ascensione retta: cresce verso sinistra, come nel cielo
-  for(const hr of[24,18,12,6,0]){
-    const x=g.xl+(1-hr/24)*(g.xr-g.xl);
-    cx.strokeStyle='rgba(239,231,218,.06)';cx.beginPath();cx.moveTo(Math.round(x)+.5,g.yB0);cx.lineTo(Math.round(x)+.5,g.yB1);cx.stroke();
-    lab((hr===24?t.ra+' ':'')+hr+'h',x,g.top-f*.95,.6,hr===24?'left':hr===0?'right':'center');
-  }
-  // Le stelle vicine: una tacca per ogni anno luce, righe a 5 e 10
-  for(let ly=1;ly<=LYMAX;ly++)tick(yOf(g,ly*LY_S),(ly%5?3:6)*d,.4);
-  for(const ly of[5,10]){const y=yOf(g,ly*LY_S);line(y,.07);lab(`${ly} ${up(t.ly)}`,g.xl+9*d,y-f*.75,.6,'left',true)}
-  // Il salto di scala a un anno luce
-  line(g.yB1,.2,[2*d,4*d]);line(g.yA0,.2,[2*d,4*d]);lab(up(t.lyear),g.xl+9*d,(g.yB1+g.yA0)/2,.75);
-  // Il righello del tempo-luce: scala logaritmica, nove tacche per ogni decina
-  for(let k=-1;k<8;k++)for(let m=1;m<10;m++){const v=m*10**k;if(v<LY_S)tick(yOf(g,v),(m===1?6:3)*d,m===1?.45:.22)}
-  [1,60,3600,86400].forEach((s,i)=>{const y=yOf(g,s);line(y,.07);lab(up(t.ticks[i]),g.xl+9*d,y-f*.75,.6)});
-  for(const[k,s]of MARKS){const y=yOf(g,s);cx.strokeStyle='rgba(255,214,160,.7)';cx.beginPath();cx.moveTo(g.xr-10*d,Math.round(y)+.5);cx.lineTo(g.xr,Math.round(y)+.5);cx.stroke();lab(`${up(t[k])} ${dur(s,loc)}`,g.xr-14*d,y,.85,'right')}
-  line(g.base,.45);lab(up(t.earth),g.xr,g.base+f*.95,.85,'right');
-  // Le stelle, alla loro ascensione retta e alla loro distanza
-  const pts=STARS.map(([name,ra,dec,ly,mag,sp])=>({name,ra,dec,ly,mag,sp,x:g.xl+(1-ra/24)*(g.xr-g.xl),y:yOf(g,ly*LY_S),r:Math.max(.9,Math.min(3,2.6-mag*.16))*d,rgb:starRgb(sp)}));
-  lastPts=pts;
-  for(const p of pts){
-    if(p.mag<6)disc(p.x,p.y,p.r*4,p.rgb,.22);
-    cx.fillStyle=`rgba(${p.rgb},.95)`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
-  }
-  // Nomi: prima la stella in mira, poi Proxima, poi le più luminose. Se non c'è posto, il nome si accorcia o non compare.
-  const hit=b=>b[0]<g.xl-1||b[2]>g.xr+1||placed.some(p=>b[0]<p[2]&&b[2]>p[0]&&b[1]<p[3]&&b[3]>p[1]);
-  const rank=p=>p.name===sel?0:p.name==='Proxima Centauri'?1:2;
-  const num=(v,n)=>v.toLocaleString(loc,{minimumFractionDigits:n,maximumFractionDigits:n});
-  for(const p of pts.filter(p=>p.name===sel||!/^G[lJ] /.test(p.name)).sort((a,b)=>rank(a)-rank(b)||a.mag-b.mag)){
-    const aim=p.name===sel,dist=num(p.ly,2);
-    const forms=[p.name+' '+dist+(last?' · '+new Date(last.t+p.ly*YEAR_MS).getFullYear():''),p.name+' '+dist,p.name];
-    // La stella in mira mostra anche le sue coordinate, il tipo spettrale e la magnitudine
-    let extra=[''];
-    if(aim){
-      const rh=Math.floor(p.ra),rm=Math.round((p.ra-rh)*60),ad=Math.abs(p.dec),dg=Math.floor(ad),dm=Math.round((ad-dg)*60);
-      const co=`${t.ra} ${rh}h ${String(rm).padStart(2,'0')}m · DEC ${p.dec<0?'−':'+'}${dg}° ${String(dm).padStart(2,'0')}′`,sp=p.sp.replace(/\s+/g,'').replace(/\.+$/,'');
-      extra=[`${co} · ${sp} · MAG ${num(p.mag,2)}`,`${co} · ${sp}`,co,''];
-      const q=7*d,e=3*d;cx.strokeStyle='rgba(255,214,160,1)';cx.lineWidth=1.2*d;
-      for(const[sx,sy]of[[1,1],[1,-1],[-1,1],[-1,-1]]){cx.beginPath();cx.moveTo(p.x+sx*q,p.y+sy*(q-e));cx.lineTo(p.x+sx*q,p.y+sy*q);cx.lineTo(p.x+sx*(q-e),p.y+sy*q);cx.stroke()}
-      cx.lineWidth=1;
-    }
-    const off=(aim?11:6)*d;
-    done:for(const txt of forms)for(const ex of extra)for(const side of[1,-1]){
-      const tw=Math.max(cx.measureText(txt).width,cx.measureText(ex).width),bx=side>0?p.x+off:p.x-off-tw,box=[bx-2*d,p.y-f*.7,bx+tw+2*d,p.y+f*(ex?2.1:.7)];
-      if(hit(box))continue;
-      placed.push(box);lab(txt,bx,p.y,aim||p.name==='Proxima Centauri'?1:.72);if(ex)lab(ex,bx,p.y+f*1.4,.75);break done;
-    }
-  }
-  cx.restore();
-}
-// Un grido: una riga di bit alta otto celle, all'altezza della distanza che ha davvero percorso
-function strip(c,w,h,d,y,rgb,alpha,full){
-  const g=geo(w,h,d),b=bytesOf(c),cw=(g.xr-g.xl)/Math.max(140,b.length),x0=(w-b.length*cw)/2;
-  if(full){
-    const ch=2*d;
-    for(let i=0;i<b.length;i++)for(let k=0;k<8;k++){cx.fillStyle=`rgba(${rgb},${((b[i]>>(7-k))&1?.95:.12)*alpha})`;cx.fillRect(x0+i*cw,y-8*ch+k*ch,Math.max(1,cw-.5),ch-.5)}
-  }else{
-    for(let i=0;i<b.length;i++){let n=0;for(let v=b[i];v;v>>=1)n+=v&1;cx.fillStyle=`rgba(${rgb},${(.15+.1*n)*alpha})`;cx.fillRect(x0+i*cw,y-d,Math.max(1,cw-.5),d)}
-  }
-}
-let chartA=0;
+let prevT=0;
 // Se un fotogramma fallisce, il successivo parte lo stesso: l'opera non si ferma mai.
 function frame(now){requestAnimationFrame(frame);try{draw(now)}catch(e){}}
 function draw(now){
-  const w=cv.width,h=cv.height,d=Math.min(2,devicePixelRatio||1),calm=still.matches,g=geo(w,h,d);
-  cx.fillStyle='#020203';cx.fillRect(0,0,w,h);
+  const w=hudc.width,h=hudc.height,d=Math.min(2,devicePixelRatio||1),calm=still.matches,dt=Math.min(.05,(now-prevT)/1000||.016);prevT=now;
+  const wall=Date.now(),t=now/1000;
 
-  // La luce sotto il dito rivela la mappa
+  /* --- stato del gesto --- */
   if(hold){
     const e=now-hold.t;glow=Math.min(1,e/HOLD_MS);
     while(hold.tick<TICKS.length&&e>=TICKS[hold.tick]){hold.tick++;if(!calm)ripples.push({t:now,x:gx,y:gy})}
-    if(glow>=1){chartA=1;wake()}
-  }else if(state==='idle')glow=Math.max(0,glow-.035);
-  else glow=Math.max(0,glow-.02);
-  const target=state==='idle'?0:state==='compose'?.3:1;
-  chartA+=(target-chartA)*(calm?1:.07);
-  if(hold&&glow>0){cx.save();cx.beginPath();cx.arc(gx*w,gy*h,calm?Math.hypot(w,h):glow*glow*Math.hypot(w,h)*.9,0,7);cx.clip();chart(w,h,d,calm?glow:1);cx.restore()}
-  else chart(w,h,d,chartA);
+    if(glow>=1)wake();
+  }else glow=Math.max(0,glow-(state==='idle'?.035:.02));
 
-  // I gridi già lanciati da questo telefono: ognuno alla sua distanza vera, adesso
-  const wall=Date.now();
-  for(const c of stars){
-    if(c===last&&state==='readout')continue;
-    const s=(wall-c.t)/1000;strip(c,w,h,d,yOf(g,s),mix(W,K,warmth(s)).join(),state==='idle'?.8:.5,false);
+  /* --- il viaggio: prima fermi a guardare il grido che supera la Luna, poi via --- */
+  if(journey){
+    const e=now-journey.t,k=clamp((e-J_WAIT)/J_FLY,0,1),ease=k*k*k*(k*(k*6-15)+10);
+    V.log=V.target=LOG_START+(LOG_MAX-LOG_START)*ease;
+    const R=10**V.log/LS_PC;
+    while(journey.mark<RINGS.length&&R>RINGS[journey.mark]*1.25){voice.mark(journey.mark);buzz(10);B.sv+=1.2;journey.mark++}
+    if(humOsc.length&&ac)humOsc.forEach(([o,f])=>o.frequency.setTargetAtTime(f*(1-.45*ease),ac.currentTime,.3));
+    if(e>J_WAIT+J_FLY+500)arrive();
+  }else{
+    V.log+=(V.target-V.log)*(calm?1:Math.min(1,dt*3.2));
+    if(humOsc.length&&ac&&state==='idle')humOsc.forEach(([o,f])=>o.frequency.setTargetAtTime(f,ac.currentTime,.5));
   }
-  if(last&&state==='readout'){
-    const s=(wall-last.t)/1000,y=yOf(g,s),rgb=mix(W,K,warmth(s)).join();
-    cx.fillStyle=`rgba(${rgb},.28)`;cx.fillRect(g.xl,Math.round(y),g.xr-g.xl,1);
-    strip(last,w,h,d,y,rgb,1,true);
-  }
-  if(pending){const m=txStart?Math.max(0,calm?.6:morseLevel(now-txStart)):0;strip(pending,w,h,d,g.base,W.join(),.3+.7*m,true)}
+  if(!calm&&!ptrs.size)V.yaw+=dt*.045*V.spin;
+  V.spin+=(1-V.spin)*dt*.4;
+  const aT=state==='idle'?(hold?glow*glow:0):state==='compose'?.55:state==='transmit'?.5:1;
+  V.alpha+=(aT-V.alpha)*(calm?1:Math.min(1,dt*4));
+  oy+=((state==='compose'?composeY:.37)-oy)*(calm?1:Math.min(1,dt*4));
+  setRot();
+  const R=10**V.log,inv=1/R,cryS=last?(wall-last.t)/1000:0;
+  slab.dataset.field=V.log.toFixed(2);
 
-  if(glow>0)disc(gx*w,gy*h,w*(calm?.55:.16+.5*glow),W.join(),.5*glow*(state==='idle'?1:.5));
-  if(hold){
-    const x=gx*w,y=gy*h,R=46*d;
-    cx.lineWidth=1;cx.strokeStyle=`rgba(${W.join()},.25)`;cx.beginPath();cx.arc(x,y,R,0,7);cx.stroke();
-    for(let i=0;i<4;i++){const a=i*Math.PI/2;cx.beginPath();cx.moveTo(x+Math.cos(a)*(R+5*d),y+Math.sin(a)*(R+5*d));cx.lineTo(x+Math.cos(a)*(R+12*d),y+Math.sin(a)*(R+12*d));cx.stroke()}
-    cx.lineWidth=2*d;cx.strokeStyle=`rgba(${W.join()},.95)`;cx.beginPath();cx.arc(x,y,R,-Math.PI/2,-Math.PI/2+Math.PI*2*glow);cx.stroke();
+  /* --- WebGL: stelle, cerchi di riferimento, sfera del grido --- */
+  if(gl){
+    gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniformMatrix3fv(loc3.uRot,false,rot);gl.uniform1f(loc3.uAsp,w/h);gl.uniform1f(loc3.uPx,d);gl.uniform1f(loc3.uCy,1-2*oy);
+    if(bufStars)drawObj(bufStars,nStars,gl.POINTS,inv,V.alpha*clamp(1.12-.2*Math.max(0,V.log),.34,1),1,false);
+    if(state==='journey'||state==='readout')for(const s of RINGS){const k=s*LS_PC*inv;if(k>.03&&k<3.6)drawObj(bufRing,160,gl.LINE_LOOP,k,.5*V.alpha*smooth(.03,.12,k)*smooth(3.6,1.6,k),1,true)}
+    if(bitsDirty)shellBuffer();
+    if(state==='compose'||state==='transmit'){
+      const m=txStart?Math.max(0,calm?.6:morseLevel(now-txStart)):0;
+      drawObj(bufShell,nShell,gl.POINTS,(state==='compose'?.25:.34)*(1+.03*Math.sin(t*1.7)+.12*m),.85+.15*m,1.5,false);
+    }else if(last&&(state==='journey'||state==='readout')){
+      const k=Math.max(cryS,.02)*LS_PC*inv;
+      drawObj(bufShell,nShell,gl.POINTS,Math.min(k,3.4),k<3.4?1:0,k<.02?2.2:1.5,false);
+    }
   }
-  // Onde: quello che su Android si sente nella mano, qui si vede
+
+  /* --- sovrimpressione: nomi, righello, essere di luce, fiamma --- */
+  hx.clearRect(0,0,w,h);
+  const f=10*d;hx.font=`${f}px ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace`;hx.textBaseline='middle';
+  const lab=(txt,x,y,a,align,warm)=>{
+    const tw=hx.measureText(txt).width,x0=align==='right'?x-tw:x;hx.fillStyle=`rgba(0,0,0,${.6*Math.min(1,a*1.5)})`;hx.fillRect(x0-3*d,y-f*.72,tw+6*d,f*1.44);
+    hx.fillStyle=warm?`rgba(255,207,143,${a})`:`rgba(244,242,238,${a})`;hx.textAlign=align||'left';hx.fillText(txt,x,y);
+  };
+  if(V.alpha>.05&&(state==='journey'||state==='readout')){
+    const tt=T[lang],placed=[],xl=w*.05,xr=w*.95;
+    const hit=b=>b[0]<xl||b[2]>xr||b[1]<h*.1||b[3]>h*.62||placed.some(p=>b[0]<p[2]&&b[2]>p[0]&&b[1]<p[3]&&b[3]>p[1]);
+    // Il centro: da lì è partito tutto
+    const o=project(0,0,0,inv,w,h),here=cryS*LS_PC*inv<.05;
+    if(here){const txt=tt.you.toUpperCase(),tw=hx.measureText(txt).width;placed.push([o.x-12*d,o.y-12*d,o.x+11*d+tw,o.y+12*d]);lab(txt,o.x+9*d,o.y,V.alpha*.85,'left',true)}
+    // Le distanze di riferimento
+    RINGS.forEach((s,i)=>{
+      const k=s*LS_PC*inv,a=smooth(.06,.16,k)*smooth(1.5,1.05,k)*V.alpha;if(a<.03)return;
+      const eps=23.44*Math.PI/180,rr=s*LS_PC,ang=-V.yaw+.9,p=project(Math.cos(ang)*rr,Math.sin(ang)*Math.cos(eps)*rr,Math.sin(ang)*Math.sin(eps)*rr,inv,w,h);
+      const txt=tt.rings[i].toUpperCase(),tw=hx.measureText(txt).width,bx=Math.min(p.x+6*d,xr-tw),box=[bx-2*d,p.y-f*.7,bx+tw+2*d,p.y+f*.7];
+      if(!hit(box)){placed.push(box);lab(txt,bx,p.y,a)}
+    });
+    // Le stelle con un nome: prima Proxima, poi le più luminose
+    for(const s of NPOS.slice().sort((a,b)=>(b.name==='Proxima Centauri')-(a.name==='Proxima Centauri')||a.mag-b.mag)){
+      const k=s.d*inv,a=smooth(.1,.22,k)*smooth(1.3,.95,k)*V.alpha;if(a<.03||placed.length>9)continue;
+      const p=project(s.x,s.y,s.z,inv,w,h);if(!p.ok)continue;
+      const dist=num(s.ly,s.ly<30?2:0)+' '+tt.ly;
+      const forms=[s.name+' '+dist+(last&&s.ly<30?' · '+new Date(last.t+s.ly*YEAR_MS).getFullYear():''),s.name+' '+dist,s.name];
+      done:for(const txt of forms)for(const side of[1,-1]){
+        const tw=hx.measureText(txt).width,bx=side>0?p.x+7*d:p.x-7*d-tw,box=[bx-2*d,p.y-f*.7,bx+tw+2*d,p.y+f*.7];
+        if(hit(box))continue;
+        placed.push(box);
+        hx.strokeStyle=`rgba(244,242,238,${a*.8})`;hx.lineWidth=1;hx.beginPath();hx.arc(p.x,p.y,3.5*d,0,7);hx.stroke();
+        lab(txt,bx,p.y,a*(s.name==='Proxima Centauri'?1:.8));break done;
+      }
+    }
+    // Il righello delle distanze: dove arriva lo sguardo e dove è davvero il grido
+    if(state==='journey'||state==='readout'){
+      const y0=h*.57,y1=h*.14,yOf=l=>y0-(l-LOG_MIN)/(LOG_MAX-LOG_MIN)*(y0-y1),a=V.alpha*.9;
+      hx.strokeStyle=`rgba(244,242,238,${a*.35})`;hx.lineWidth=1;hx.beginPath();hx.moveTo(xl+.5,y0);hx.lineTo(xl+.5,y1);hx.stroke();
+      [1,60,3600,86400,LY_S,10*LY_S,100*LY_S,1000*LY_S].forEach((s,i)=>{const y=Math.round(yOf(Math.min(LOG_MAX,Math.log10(s*LS_PC))))+.5;hx.beginPath();hx.moveTo(xl,y);hx.lineTo(xl+5*d,y);hx.stroke();lab(tt.ruler[i],xl+8*d,y,a*.55)});
+      const yv=yOf(V.log);hx.fillStyle=`rgba(244,242,238,${a})`;hx.beginPath();hx.moveTo(xl-1*d,yv);hx.lineTo(xl-7*d,yv-4*d);hx.lineTo(xl-7*d,yv+4*d);hx.fill();
+      if(last){const yc=yOf(clamp(Math.log10(Math.max(cryS,.01)*LS_PC),LOG_MIN,LOG_MAX));hx.fillStyle=`rgba(255,207,143,${a})`;hx.fillRect(xl-3*d,Math.round(yc)-d,14*d,2*d);lab(tt.cry.toUpperCase(),xl+14*d,yc,a,'left',true)}
+      lab(`${tt.field.toUpperCase()} ${unit(R).toUpperCase()}`,xl,h*.115,a);
+    }
+  }
+
+  /* --- l'essere di luce --- */
+  const idleFor=now-B.touched;
+  if(state==='idle'&&!hold&&!B.asleep&&idleFor>45000){B.asleep=true;voice.sigh()}
+  B.energy+=((B.asleep?.4:1)-B.energy)*dt*1.5;
+  B.breath+=dt*(Math.PI*2/8)*(B.asleep?.55:1)*(.8+.4*noise(t*.13));
+  let tx=.5,ty=oy,st=.34;
+  if(state==='idle'){
+    ty=.5;st=1;
+    if(!calm){tx=.5+.07*(noise(t*.21)-.5)*2;ty=.5+.05*(noise(t*.17+40)-.5)*2}
+    if(B.lean&&now<B.lean.until){tx+=(B.lean.x-tx)*.45;ty+=(B.lean.y-ty)*.45}
+    if(hold){tx=gx;ty=gy;st=1+1.1*glow}
+    // Ogni tanto fa qualcosa da solo: un saltello, uno sguardo di lato
+    if(!calm&&!hold&&!B.asleep&&now>B.next){
+      if(B.next){if(hash(now)>.5){B.vy-=.9;B.sv+=2.5}else B.lean={x:hash(now+1),y:.35+.3*hash(now+2),until:now+1500};if(hash(now+3)>.6)voice.curious()}
+      B.next=now+5000+6000*hash(now+4);
+    }
+  }else if(state==='compose')st=.5;
+  else if(state==='transmit')st=.8;
+  if(calm){B.x=tx;B.y=ty;B.s=st;B.vx=B.vy=B.sv=0}
+  else{
+    B.vx+=((tx-B.x)*38-B.vx*9)*dt;B.vy+=((ty-B.y)*38-B.vy*9)*dt;B.x+=B.vx*dt;B.y+=B.vy*dt;
+    B.sv+=((st-B.s)*90-B.sv*11)*dt;B.s+=B.sv*dt;
+  }
+  slab.style.setProperty('--b',calm?'.4':(B.energy*(.14+.5*(.5+.5*Math.sin(B.breath)))).toFixed(3));
+  const bx=B.x*w,by=B.y*h,sp=Math.hypot(B.vx,B.vy),str=calm?0:Math.min(.5,sp*.9);
+  const r0=w*.05*Math.max(.1,B.s)*(1+(calm?0:.07*Math.sin(B.breath)));
+  const blob=(x,y,r,a)=>{const g=hx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.25,`rgba(255,255,255,${a*.55})`);g.addColorStop(1,'rgba(255,255,255,0)');hx.fillStyle=g;hx.beginPath();hx.arc(x,y,r,0,7);hx.fill()};
+  if(state!=='journey'||cryS*LS_PC*inv<.5){
+    hx.save();hx.translate(bx,by);hx.rotate(Math.atan2(B.vy,B.vx||1e-6));hx.scale(1+str,1-str*.55);
+    const e=B.energy*(state==='journey'||state==='readout'?.8:1);
+    blob(0,0,r0*5.5,.28*e);blob(0,0,r0*1.8,.95*e);
+    hx.restore();
+  }
+  // Onde e arco mentre tieni premuto: l'arco è il tempo di pressione
   ripples=ripples.filter(r=>now-r.t<900);
-  for(const r of ripples){const k=Math.max(0,(now-r.t)/900);cx.strokeStyle=`rgba(${W.join()},${.45*(1-k)})`;cx.lineWidth=d;cx.beginPath();cx.arc(r.x*w,r.y*h,w*(.06+.5*k),0,7);cx.stroke()}
-  if(bloom){const k=Math.max(0,(now-bloom.t)/1100);if(k>=1)bloom=null;else if(!calm){cx.strokeStyle=`rgba(${W.join()},${.5*(1-k)})`;cx.lineWidth=1.5*d;cx.beginPath();cx.arc(gx*w,gy*h,Math.hypot(w,h)*k,0,7);cx.stroke()}}
+  for(const r of ripples){const k=Math.max(0,(now-r.t)/900);hx.strokeStyle=`rgba(255,255,255,${.4*(1-k)})`;hx.lineWidth=d;hx.beginPath();hx.arc(r.x*w,r.y*h,w*(.06+.5*k),0,7);hx.stroke()}
+  if(hold){
+    const x=gx*w,y=gy*h,Rr=46*d;
+    hx.lineWidth=1;hx.strokeStyle='rgba(255,255,255,.25)';hx.beginPath();hx.arc(x,y,Rr,0,7);hx.stroke();
+    hx.lineWidth=2*d;hx.strokeStyle='rgba(255,255,255,.95)';hx.beginPath();hx.arc(x,y,Rr,-Math.PI/2,-Math.PI/2+Math.PI*2*glow);hx.stroke();
+  }
 
-  // Morse: la luce parte dalla Terra, morbida, mai più di 2,3 lampi al secondo. Sotto, il segnale disegnato.
+  /* --- la fiamma elettronica: tutta bianca, fa · e – e trema appena --- */
   if(txStart){
     const e=now-txStart,m=e<0?0:calm?.5*Math.min(1,e/500):morseLevel(e);
-    if(m>0){const gr=cx.createRadialGradient(w/2,g.base,0,w/2,g.base,Math.max(w,h)*.8);gr.addColorStop(0,`rgba(${W.join()},${.5*m})`);gr.addColorStop(1,`rgba(${W.join()},${.12*m})`);cx.fillStyle=gr;cx.fillRect(0,0,w,h)}
-    slab.style.setProperty('--m',m.toFixed(3));
+    const fl=calm?1:1-FLICKER*noise(t*13),a=m*fl;
+    if(a>0){
+      const cx=.5*w,cy=oy*h,D=Math.hypot(w,h),wob=calm?1:1+.06*(noise(t*5.1)-.5);
+      const g=hx.createRadialGradient(cx,cy,0,cx,cy,D*(.3+.9*m)*wob);
+      g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.5,`rgba(255,255,255,${a*.96})`);g.addColorStop(1,`rgba(255,255,255,${a*smooth(.55,1,m)})`);
+      hx.fillStyle=g;hx.fillRect(0,0,w,h);
+      // Lingue di fiamma: salgono e si muovono, senza cambiare la luce totale
+      if(!calm)for(let i=0;i<4;i++){const nx=noise(t*2.3+i*17)-.5,ny=noise(t*1.9+i*31);blob(cx+nx*w*.7,cy-ny*h*.3,w*(.35+.25*noise(t*3+i*7)),a*.35)}
+    }
+    slab.style.setProperty('--m',m.toFixed(3));slab.dataset.mt=now.toFixed(1);
     glyphs.forEach((el,i)=>el.classList.toggle('on',e>=ONS[i][0]&&e<ONS[i][1]+REL));
-    const n=ONS.filter(([a])=>e>=a).length,txt=`${T[lang].tx} · ${T[lang].pulse} ${n}/9`;if($('txLabel').textContent!==txt)$('txLabel').textContent=txt;
-    const ty=h*.70,amp=16*d;
-    cx.strokeStyle='rgba(239,231,218,.18)';cx.lineWidth=1;cx.beginPath();cx.moveTo(g.xl,ty+.5);cx.lineTo(g.xr,ty+.5);cx.stroke();
-    cx.strokeStyle=`rgba(${W.join()},.95)`;cx.lineWidth=1.5*d;cx.beginPath();
-    const end=Math.min(TOTAL+REL,Math.max(0,e));
-    for(let q=0;q<=end;q+=8){const x=g.xl+(g.xr-g.xl)*q/(TOTAL+REL),y=ty-morseLevel(q)*amp;q?cx.lineTo(x,y):cx.moveTo(x,y)}
-    cx.stroke();
+    const n=ONS.filter(([a0])=>e>=a0).length,txt=`${T[lang].tx} · ${T[lang].pulse} ${n}/9`;if($('txLabel').textContent!==txt)$('txLabel').textContent=txt;
   }
 
-  if(state==='readout')readout(false);
+  if(state==='readout'||state==='journey')readout(false);
 }
 
-words();size();requestAnimationFrame(frame);
+glInit();loadStars();words();size();B.touched=performance.now();requestAnimationFrame(frame);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
