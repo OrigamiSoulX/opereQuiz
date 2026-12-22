@@ -10,12 +10,12 @@ in `immagini/`, due suoni in `suoni/`), senza server e senza risorse esterne.
 
 ## L'esperienza
 
-1. Schermo nero. Una luce bianca con un alone di colori respira, si guarda intorno, ogni tanto fa un verso. L'invito "Tieni premuto" compare nell'alfabeto di bit e si traduce da solo, prima in una lingua e poi nell'altra. Se la tocchi appena, sobbalza e si sporge a guardare. Se nessuno la tocca, si addormenta.
-2. Tieni premuto per 1,2 secondi: la luce corre sotto il dito, cresce, il telefono fa le fusa. Un arco si chiude intorno al dito. Poi si sveglia, e intorno compaiono le stelle.
-3. Scrivi il tuo grido d'aiuto (massimo 140 caratteri). Ogni carattere diventa i suoi bit, ogni bit un punto su una sfera. Ogni tasto ha una nota.
-4. Il telefono trasmette "S.O.S." in Morse: nove impulsi di luce che fanno punto e linea e tremano appena. Ogni impulso accende un'immagine: il mare che fiorisce, un fiume nella foresta, un'aurora, le piramidi, i campi coltivati, le città di notte, un'orma sulla Luna, la Terra che sorge, il puntino azzurro. Insieme partono suono, vibrazione e, se accesa, la torcia vera.
-5. La sfera di bit si allarga alla velocità della luce: supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta della luce: Sole, orbita di Nettuno, un giorno luce, un anno luce di vuoto, Proxima Centauri, cento, mille anni luce. Il grido resta un punto al centro.
-6. Contatore dei km percorsi (299.792 km/s), anno in cui il grido sarà lontano quanto Proxima Centauri (4,2465 anni luce), anno prima del quale una risposta non può arrivare. Poi: **DON'T PANIC**.
+1. Schermo nero. Al centro vive un segno del nostro alfabeto: un quadratino di 3×3 celle che dice S·O·S una lettera alla volta, si sposta, sobbalza se lo tocchi appena, si addormenta se nessuno lo tocca. L'invito "Tieni premuto" compare solo dopo qualche secondo, e si traduce da solo da una lingua all'altra.
+2. Tieni premuto per 1,2 secondi: il segno corre sotto il dito e le sue otto celle si accendono una dopo l'altra. Il telefono fa le fusa. Poi una goccia dal bordo iridescente si apre dal dito e mostra la scena nuova.
+3. Compare la nostra tastiera, non quella del telefono. Scrivi il tuo grido d'aiuto (massimo 140 caratteri). Sotto ogni lettera c'è il suo segno; sotto il testo, il grido nell'alfabeto di bit; al centro, una sfera con un punto per ogni bit. Ogni tasto ha una nota.
+4. Il telefono trasmette "S.O.S." in Morse: nove impulsi di luce, e a ogni impulso un'immagine. Le immagini sono 427, in nove capitoli, e a ogni grido se ne sceglie una per capitolo: il mare, la terra e il cielo, gli animali, le prime opere dell'uomo, l'arte e il lavoro, le città e le ferite, la Luna, la Terra da lontano, i pianeti.
+5. La sfera di bit si allarga alla velocità della luce e supera la distanza della Luna in 1,28 secondi. Poi lo sguardo si allontana molto più in fretta: Sole, orbita di Nettuno, un anno luce di vuoto, le stelle vicine, mille anni luce. Sullo schermo ci sono solo il cielo e i nomi dei luoghi. Al centro passano tre frasi, una alla volta, e svaniscono.
+6. Alla fine, al centro: **DON'T PANIC**, e sotto "niente panico" in sei lingue. Poi anche questo svanisce e resta il cielo, con accanto al centro i km percorsi dal grido (299.792 km/s).
 
 Dopo si può esplorare: un dito per ruotare il cielo, due dita per avvicinarsi o allontanarsi, "Trova il grido" per tornare a vederlo.
 
@@ -29,6 +29,11 @@ orario da in alto a sinistra, sono accese dove il bit del carattere vale 1. Le s
 in questo alfabeto e poi si traducono, una lettera alla volta. Sotto il testo che scrivi compare il tuo
 grido in questi segni, uno per byte. Alla fine "niente panico" fa il giro delle lingue: italiano,
 francese, tedesco, spagnolo, portoghese, inglese.
+
+La tastiera è nostra: lettere senza cornice, ognuna con sotto il suo segno. Il campo di testo resta
+quello vero, con `inputmode="none"`: così il telefono non apre la sua tastiera, ma una tastiera fisica
+e i lettori di schermo funzionano lo stesso. Tenendo premuta una vocale arriva l'accento. Dal secondo
+strato (tasto 123) si può richiamare la tastiera del telefono, per chi scrive in un altro alfabeto.
 
 ## Scheda di stile
 
@@ -55,8 +60,8 @@ le immagini raccolte dall'artista su Pinterest (la goccia morbida con il bordo i
 | I cerchi | distanza della Luna (384.400 km), del Sole (1 unità astronomica), orbita di Nettuno (30,07 UA), 1 giorno luce, 1 anno luce, 100 anni luce | valori astronomici noti |
 | La sfera di punti | il testo del grido in bit (UTF-8): un punto per bit, acceso se vale 1 | quello che la persona scrive |
 | Il raggio della sfera | secondi passati dal lancio × velocità della luce, in tempo reale | orologio del telefono |
-| Il righello a sinistra | scala logaritmica delle distanze: il triangolo è fin dove arriva lo sguardo, il segno ambra è dove si trova davvero il grido | calcolo |
-| L'arco intorno al dito | il tempo di pressione: un giro = 1,2 secondi | il gesto |
+| La scritta accanto al centro | i km percorsi dal grido, in tempo reale | orologio del telefono |
+| Le celle del segno mentre tieni premuto | il tempo di pressione: otto celle = 1,2 secondi | il gesto |
 
 Scelte fatte a mano, dichiarate: Proxima Centauri è a 4,2465 anni luce (il catalogo dice 4,227); una
 stella senza nome (HIP 82724) non viene nominata; tre nomi sono resi più riconoscibili (Alpha Centauri,
@@ -71,9 +76,9 @@ le stelle ci sono ma non sono nel catalogo.
 
 | Momento | Luce | Suono | Vibrazione (Android) |
 | --- | --- | --- | --- |
-| Riposo | respiro irregolare, piccoli spostamenti, saltelli | un verso curioso ogni tanto | — |
+| Riposo | il segno dice S·O·S, respira, si sposta, saltella | un verso curioso ogni tanto | — |
 | Tocco breve | sobbalza, poi si sporge verso il dito | verso di spavento, poi di curiosità | un tocco |
-| Tenere premuto | corre sotto il dito, cresce, onde, arco | tono che sale | battiti che accelerano |
+| Tenere premuto | corre sotto il dito, le otto celle si accendono, onde | tono che sale | battiti che accelerano |
 | Risveglio | scatto, compaiono le stelle | quattro note che salgono | cinque colpi |
 | Scrivere | un battito a ogni tasto, la sfera cresce | una nota scelta dal byte | un tocco |
 | Morse | nove immagini luminose, una per impulso | nota pura e crepitio | S.O.S. |
@@ -82,19 +87,34 @@ le stelle ci sono ma non sono nel catalogo.
 
 ## Crediti di immagini e suoni
 
-| N. | Impulso | Immagine | Fonte (identificativo NASA) |
-| --- | --- | --- | --- |
-| 1 | punto | fioritura di fitoplancton al largo del Sudafrica | NASA/GSFC, `GSFC_20171208_Archive_e001794` |
-| 2 | punto | fiumi e foresta in Brasile dalla Stazione Spaziale | NASA/JSC, `iss009e15488` |
-| 3 | punto | aurora boreale dalla Stazione Spaziale | NASA/JSC, `iss072e159172` |
-| 4 | linea | Giza e le piramidi dalla Stazione Spaziale | NASA/JSC, `iss032e009123` |
-| 5 | linea | campi irrigati a cerchio in Arabia Saudita | NASA/JSC, `s32-96-032` |
-| 6 | linea | città di notte dalla Stazione Spaziale | NASA/JSC, `iss067e302248` |
-| 7 | punto | orma di un astronauta sulla Luna, Apollo 11 | NASA/JSC, `as11-40-5877` |
-| 8 | punto | la Terra che sorge sulla Luna, Apollo 8 | NASA/JSC, `as08-14-2383` |
-| 9 | punto | "Pale Blue Dot Revisited", Voyager 1 | NASA/JPL-Caltech, `PIA23645` |
+Le immagini sono 427, tutte da archivi che le rilasciano senza diritti o in pubblico dominio. L'elenco
+completo, con titolo, autore, licenza e pagina di origine di ognuna, è in `immagini/elenco.json`.
 
-Le immagini vengono dalla libreria images.nasa.gov, sono ritagliate in verticale e schiarite mentre lampeggiano.
+| Fonte | Quante | Cosa | Licenza |
+| --- | --- | --- | --- |
+| NASA (images.nasa.gov) | 224 | la Terra dallo spazio, la Luna, i pianeti | pubblico dominio, secondo le linee guida NASA |
+| Cleveland Museum of Art, Open Access | 112 | opere di molte culture: maschere, Buddha, vasi greci, mosaici, miniature, dipinti, incisioni | CC0 |
+| Library of Congress | 53 | fotografie storiche: lavoro minorile, tempeste di polvere, rovine di guerra, baraccopoli, fabbriche, grattacieli, ponti, piramidi | raccolte FSA/OWI, National Child Labor Committee, Detroit Publishing, Bain, Matson, Civil War: pubblico dominio o senza restrizioni note |
+| iNaturalist | 38 | animali, piante, funghi | solo fotografie CC0 |
+
+| Capitolo | Impulso | Tema | Immagini |
+| --- | --- | --- | --- |
+| 1 | punto | il mare | 26 |
+| 2 | punto | la terra e il cielo | 66 |
+| 3 | punto | gli animali | 24 |
+| 4 | linea | le prime opere dell'uomo | 73 |
+| 5 | linea | l'arte e il lavoro | 78 |
+| 6 | linea | le città e le ferite | 92 |
+| 7 | punto | la Luna | 26 |
+| 8 | punto | la Terra da lontano | 19 |
+| 9 | punto | i pianeti | 23 |
+
+Dentro ci sono cose belle e cose brutte: un leopardo che mangia la preda, una carcassa dipinta, la Morte
+di Dürer, i dannati, rovine di guerra, trincee, corazzate, bambini al lavoro in fabbrica, baraccopoli,
+campi distrutti dall'erosione. Non ci sono fotografie di cadaveri né di violenza su persone
+riconoscibili: negli archivi consultati non le ho cercate, perché qui un'immagine lampeggia per meno
+di un secondo, senza contesto, e il telefono può essere in mano a un bambino. È una scelta di cura, e
+l'artista può cambiarla. Le immagini vengono ritagliate in verticale e schiarite mentre lampeggiano.
 
 Suoni del viaggio (pagina "A Universe of Sound" di Chandra, chandra.si.edu/sound):
 - `suoni/perseo.mp3`: sonificazione dell'ammasso di Perseo (le onde di pressione intorno al buco nero, riportate a note udibili), primi 30 secondi;
@@ -142,6 +162,7 @@ verificare solo su telefoni reali.
 - Link pubblico (GitHub Pages va attivato dalle impostazioni del repository).
 - Prova su un Android e un iPhone veri.
 - Due schermi collegati (telefono e computer o proiezione): da fare, serve un piccolo servizio di collegamento.
+- Immagini: mancano gli animali del mare e una bomba atomica; gli archivi raggiungibili da qui non li avevano in pubblico dominio.
 - Conferma di Vito Lecci e del Parco Astronomico Sidereus: finché manca, i testi dicono "prototipo".
 - Video di 1–2 minuti per il bando A MAZE. Awards 2027 (scadenza 10 gennaio 2027).
 - Fase 2, installazione fisica: lastra nera 1:4:9 alta circa 90 cm con un telefono incassato.
