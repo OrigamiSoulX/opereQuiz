@@ -150,8 +150,8 @@ Le stelle vengono dal catalogo HYG v4.1 (astronexus/HYG-Database).
 cd prova && node prova.js <cartella di uscita>
 ```
 
-38 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, gesto, 140 caratteri, bit, alfabeto di bit,
-nove immagini nel Morse,
+41 controlli su telefoni simulati: 3D avviato, 109.400 stelle caricate, gesto, tastiera nostra, 140 caratteri, alfabeto di bit,
+nove immagini nel Morse, frasi al centro che svaniscono,
 9 impulsi S.O.S., mai 3 lampi al secondo, salita di almeno 70 ms, vibrazione in Morse, contatore,
 sguardo da 3 secondi luce a mille anni luce, anni, "Trova il grido", inglese, schermo piccolo,
 "riduci movimento", tastiera, nessuna risorsa esterna. Vibrazione, torcia e suono veri si possono
