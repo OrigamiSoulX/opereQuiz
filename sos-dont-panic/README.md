@@ -262,7 +262,7 @@ python3 video/lampi.py /tmp/sos-video/video.mp4
 - Due schermi collegati (telefono e computer o proiezione): da fare, serve un piccolo servizio di collegamento.
 - Immagini: manca una bomba atomica; pochi animali del mare.
 - Controllo dei lampi con uno strumento riconosciuto, prima di mostrare l'opera in pubblico.
-- Conferma di Vito Lecci e del Parco Astronomico Sidereus: finché manca, i testi dicono "prototipo".
+- Trasmissione vera nello spazio: nessun partner confermato. Finché manca, i testi dicono "prototipo".
 - Open Badge vero: servono un ente che lo rilascia, un servizio che lo firma e la trasmissione vera (vedi "L'attestato").
 - Video di 1–2 minuti per il bando A MAZE. Awards 2027 (scadenza 10 gennaio 2027).
 - Fase 2, installazione fisica: lastra nera 1:4:9 alta circa 90 cm con un telefono incassato.
