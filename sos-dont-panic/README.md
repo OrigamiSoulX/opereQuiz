@@ -265,9 +265,11 @@ python3 video/lampi.py /tmp/sos-video/video.mp4
 - Trasmissione vera nello spazio: nessun partner confermato. Finché manca, i testi dicono "prototipo".
 - Open Badge vero: servono un ente che lo rilascia, un servizio che lo firma e la trasmissione vera (vedi "L'attestato").
 - Video di 1–2 minuti per il bando A MAZE. Awards 2027 (scadenza 10 gennaio 2027).
-- Restituzione fisica, proposta in corso: cubo nero opaco di 7 cm con il QR sui quattro lati, sospeso in un cubo
-  trasparente di 15 cm. Simulazioni: `media/cubo-iridescente.jpg` e `media/cubo-trasparente.jpg`. Il QR si stampa
-  solo dopo il link definitivo.
+- Restituzione fisica, proposta in corso: "buco nero", cubo nero di 84 mm sospeso in un cubo trasparente di 15 cm.
+  La luce viola esce dai segni del QR, disegnati a gocce. Simulazioni: `media/buco-nero-1.jpg` e `-2.jpg`; disegno dei
+  fori: `media/buco-nero-fori.svg` (link di prova, da rifare con quello definitivo); generatore: `dati/buco-nero.py`.
+  I fori tondi separati non si leggono da vicino. È un QR chiaro su nero: da provare su più telefoni prima di tagliare.
+  Prima versione con etichette: `media/cubo-iridescente.jpg` e `media/cubo-trasparente.jpg`.
 - Fase 2, installazione fisica: lastra nera 1:4:9 alta circa 90 cm con un telefono incassato.
 
 La prima versione del progetto (monolite alto 225 cm con LED e scheda ESP32) è archiviata in `../sos-monolite/`.
